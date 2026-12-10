@@ -107,6 +107,12 @@
       "price": 29.99,
       "title": "Liquidificador portátil mini USB sem fio, pode ser agitado, com 6 lâminas, liquidificador elétrico recarregável",
       "category": "liquidificador"
+    },
+    "45315387109": {
+      "postedAt": "2026-12-10T21:10:02.911Z",
+      "price": 419.9,
+      "title": "Jogo de Panelas 11 Peças Antiaderente Marrom Estampada Premium Panela de Pressão 4,3L Kit Panela Conjunto De Panela",
+      "category": "jogo de panelas"
     }
   },
   "queue": [
@@ -153,15 +159,37 @@
       "lastPrice": 59.88,
       "lastCheckedAt": "2026-12-10T16:40:04.636Z",
       "sourceDetail": "api"
+    },
+    {
+      "id": "shopee:58005697371",
+      "source": "shopee",
+      "itemId": "58005697371",
+      "title": "Jogo de Panelas 5 Peças Conjunto de Panela Antiaderente Panelas de cerâmica frigideira antiaderente",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81ztc-mkijs3rz0q9t4a",
+      "price": 263.52,
+      "originalPrice": 398.98,
+      "discountPct": 34,
+      "rating": 4.8,
+      "sold": 71,
+      "commissionRate": 14.000000000000002,
+      "commission": 36.8928,
+      "affiliateUrl": "https://s.shopee.com.br/5fqzgVTVXM",
+      "keyword": "jogo de panelas",
+      "category": "jogo de panelas",
+      "score": 63,
+      "firstSeenAt": "2026-12-10T21:10:07.626Z",
+      "lastPrice": 263.52,
+      "lastCheckedAt": "2026-12-10T21:10:07.626Z",
+      "sourceDetail": "api"
     }
   ],
-  "failures": 1,
+  "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-10",
-    "count": 18
+    "count": 19
   },
-  "lastRunAt": "2026-12-10T20:40:12.440Z",
+  "lastRunAt": "2026-12-10T21:10:02.911Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -270,7 +298,13 @@
         "price": 29.99,
         "at": "2026-12-10T20:10:01.406Z"
       }
+    ],
+    "45315387109": [
+      {
+        "price": 419.9,
+        "at": "2026-12-10T21:10:02.911Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-10T20:46:01.406Z"
+  "nextPostAfter": "2026-12-10T21:44:02.911Z"
 }
