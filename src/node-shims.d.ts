@@ -13,12 +13,18 @@
 declare module 'node:fs' {
   export function readFileSync(path: string, encoding: 'utf-8'): string;
   export function writeFileSync(path: string, data: string, encoding: 'utf-8'): void;
+  /** Escrita binária (ex.: imagem baixada da Shopee para a página de pacotes). */
+  export function writeFileSync(path: string, data: Uint8Array): void;
   export function renameSync(oldPath: string, newPath: string): void;
   export function mkdirSync(path: string, options?: { recursive?: boolean }): void;
+  export function existsSync(path: string): boolean;
+  export function readdirSync(path: string): string[];
+  export function rmSync(path: string, options?: { force?: boolean }): void;
 }
 
 declare module 'node:path' {
   export function resolve(...paths: string[]): string;
+  export function join(...paths: string[]): string;
   export function dirname(path: string): string;
 }
 

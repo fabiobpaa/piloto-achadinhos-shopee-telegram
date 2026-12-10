@@ -116,6 +116,29 @@ jobs:
           git commit -m "chore: estado do piloto $(date -u +%Y-%m-%dT%H:%M:%SZ)" || { echo "::warning::Não consegui commitar o estado."; exit 0; }
           git push origin main || { git fetch origin main && git rebase origin/main && git push origin main; } || echo "::warning::Não consegui persistir o estado; o próximo ciclo recomeça do último estado commitado."
 
+      # EVOLUÇÃO 2026-12-10 (Fase 1 WhatsApp "hands-off"): a página de
+      # pacotes (zappa/pacotes/) deixa o encaminhamento ao canal num só
+      # toque — imagem + texto juntos via Web Share API. É gerada a cada
+      # ciclo a partir da fila atual, com as imagens baixadas para a
+      # mesma origem (zappa/pacotes/img/) e as obsoletas removidas.
+      # Passos best-effort: se a geração ou a publicação falhar, o ciclo
+      # e a postagem no Telegram NÃO são afetados — a página só fica
+      # desatualizada até o próximo ciclo.
+      - name: Gerar página de pacotes do WhatsApp (best-effort)
+        if: always()
+        run: |
+          node dist/whatsapp-page.js || echo "::warning::Não consegui gerar a página de pacotes do WhatsApp; o ciclo e o Telegram não foram afetados."
+
+      - name: Publicar página de pacotes do WhatsApp (best-effort)
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]" || true
+          git config user.email "github-actions[bot]@users.noreply.github.com" || true
+          git add zappa/pacotes || { echo "::warning::Não consegui preparar a página de pacotes para commit."; exit 0; }
+          if git diff --cached --quiet; then echo "Página de pacotes sem mudanças."; exit 0; fi
+          git commit -m "chore: página de pacotes WhatsApp $(date -u +%Y-%m-%dT%H:%M:%SZ)" || { echo "::warning::Não consegui commitar a página de pacotes."; exit 0; }
+          git push origin main || { git fetch origin main && git rebase origin/main && git push origin main; } || echo "::warning::Não consegui publicar a página de pacotes; o próximo ciclo tenta de novo."
+
   health-check:
     # Roda SÓ no cron semanal. Valida o token sem postar nada (getMe) e
     # garante que o workflow e os segredos continuam íntegros.

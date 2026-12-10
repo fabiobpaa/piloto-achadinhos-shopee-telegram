@@ -275,13 +275,28 @@ só deixa o encaminhamento pronto:
    (`utm_source=whatsapp&utm_medium=channel`) e a URL da imagem.
    O link curto de afiliado vai intacto — os UTMs entram só como query
    string, sem quebrar o redirect nem a comissão.
-3. Copie o pacote e encaminhe ao canal no aplicativo. O painel
-   (`npm run serve`) mostra o pacote da próxima oferta; o terminal
-   mostra com:
+3. **Encaminhar num só toque — página de pacotes:**
+   https://fabiobpaa.github.io/piloto-achadinhos-shopee-telegram/zappa/pacotes/
+   Abra no celular: cada oferta da fila é um cartão com a imagem e o
+   texto. Toque em **"Compartilhar no WhatsApp"** — a imagem e o texto
+   vão juntos (Web Share API). Depois, no WhatsApp, mande para você
+   mesmo (conversa "Mensagens para mim") e encaminhe para o canal
+   (segure a mensagem → Encaminhar → canal "Zappa — Ofertas Shopee").
+   O compartilhamento direto do sistema para o canal não existe:
+   canais não aparecem como destino no seletor de compartilhamento —
+   o caminho do admin é compartilhar para si e encaminhar para o
+   canal. Se o compartilhamento falhar, a página cai para compartilhar
+   só o texto e, em último caso, copia o texto (botão "Copiar texto").
+   A página é regenerada a cada ciclo do piloto (imagens baixadas para
+   a mesma origem, obsoletas removidas); geração best-effort — nunca
+   derruba o ciclo nem o Telegram.
+4. Alternativas manuais (sem a página): o painel (`npm run serve`)
+   mostra o pacote da próxima oferta; o terminal mostra com:
 
 ```bash
 npm run whatsapp-pack        # pacote da próxima oferta da fila
 npm run whatsapp-pack -- --all  # pacotes de todas as ofertas da fila
+npm run whatsapp-page        # regenera a página de pacotes localmente
 ```
 
 O comando é somente leitura: não altera a fila nem o estado, não
