@@ -105,19 +105,39 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
   let offers: Offer[] = [];
 
   // 1. Coleta via Open API (ou modo manual se não houver credenciais).
+  // Busca N páginas de 50 ofertas (default 1): mais candidatos para os
+  // mesmos filtros/score — o filtro não muda, só o tamanho da amostra.
+  // CORREÇÃO 2026-12-10: com 1 página, keywords como "eletrônicos" e
+  // "carregador" devolviam 50 ofertas e 0 passava nos filtros — a fila
+  // secava e o canal não chegava a 10 posts. Com 3 páginas, o ciclo
+  // avalia 150 ofertas e enfileira as que passam.
   if (hasShopeeCredentials(cfg)) {
-    try {
-      offers = await client.searchOffers(keyword, 1, 50);
-      log(`[piloto] Shopee: ${offers.length} ofertas para "${keyword}".`);
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      log(`[piloto] ERRO na busca Shopee: ${msg}`);
-      recordFailure(state, cfg);
-      // CORREÇÃO 2026-12-10: a busca falhar (ex.: [10000] intermitente,
-      // mesmo após os 3 retries) NÃO pode travar a postagem da fila — as
-      // ofertas enfileiradas já passaram pelos filtros e são revalidadas
-      // (getOffer) segundos antes de postar. O ciclo continua com
-      // offers=[] e tenta postar da fila em vez de abortar aqui.
+    const pages = Math.max(1, Math.min(5, cfg.shopeeSearchPages || 1));
+    const seenIds = new Set<string>();
+    for (let page = 1; page <= pages; page++) {
+      try {
+        const pageOffers = await client.searchOffers(keyword, page, 50);
+        log(`[piloto] Shopee: ${pageOffers.length} ofertas para "${keyword}" (página ${page}/${pages}).`);
+        for (const o of pageOffers) {
+          if (!seenIds.has(o.itemId)) {
+            seenIds.add(o.itemId);
+            offers.push(o);
+          }
+        }
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        if (page === 1) {
+          log(`[piloto] ERRO na busca Shopee: ${msg}`);
+          recordFailure(state, cfg);
+          // CORREÇÃO 2026-12-10: a busca falhar (ex.: [10000] intermitente,
+          // mesmo após os 3 retries) NÃO pode travar a postagem da fila — as
+          // ofertas enfileiradas já passaram pelos filtros e são revalidadas
+          // (getOffer) segundos antes de postar. O ciclo continua com
+          // offers=[] e tenta postar da fila em vez de abortar aqui.
+        } else {
+          log(`[piloto] ERRO na busca Shopee (página ${page}): ${msg} — segue com ${offers.length} oferta(s) das páginas anteriores.`);
+        }
+      }
     }
   } else {
     log('[piloto] Sem credenciais Shopee (SHOPEE_APP_ID/SHOPEE_APP_SECRET) — modo manual.');

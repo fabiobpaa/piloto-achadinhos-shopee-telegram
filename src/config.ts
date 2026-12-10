@@ -37,6 +37,8 @@ export interface PilotConfig {
   minSold: number;
   /** Score mínimo (0–100) para entrar na fila. */
   minScore: number;
+  /** Páginas de 50 ofertas buscadas por ciclo na Shopee (default 1). */
+  shopeeSearchPages: number;
   /** Intervalo entre posts, em minutos (sorteado a cada post). */
   minIntervalMinutes: number;
   maxIntervalMinutes: number;
@@ -114,6 +116,7 @@ export function loadConfig(envObj: Record<string, string | undefined> = process.
     minRating: Number(envObj['MIN_RATING'] ?? '4.0'),
     minSold: getInt('MIN_SOLD', 50),
     minScore: getInt('MIN_SCORE', 60),
+    shopeeSearchPages: getInt('SHOPEE_SEARCH_PAGES', 1),
     minIntervalMinutes: getInt('MIN_INTERVAL_MINUTES', 25),
     maxIntervalMinutes: getInt('MAX_INTERVAL_MINUTES', 45),
     maxConsecutiveFailures: getInt('MAX_CONSECUTIVE_FAILURES', 3),
