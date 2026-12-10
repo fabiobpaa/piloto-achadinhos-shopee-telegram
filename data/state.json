@@ -39,31 +39,14 @@
       "postedAt": "2026-12-10T15:33:47.678Z",
       "price": 49.57,
       "title": "Faixa De Luz De Grade LED Ultrafina 60W Neblina Branca Amarela De Cor Dupla Para UTV ATV Off-Road"
+    },
+    "25974859495": {
+      "postedAt": "2026-12-10T15:36:49.147Z",
+      "price": 17.02,
+      "title": "Kit De Luz Interior LED Atualizado -Mapa Combinado Branco , Cúpula , Porta-Malas , Lâmpadas De Placa De"
     }
   },
   "queue": [
-    {
-      "id": "shopee:25974859495",
-      "source": "shopee",
-      "itemId": "25974859495",
-      "title": "Kit De Luz Interior LED Atualizado -Mapa Combinado Branco , Cúpula , Porta-Malas , Lâmpadas De Placa De",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-823pm-mp4mqmmma5fvab",
-      "price": 17.02,
-      "originalPrice": 48.17,
-      "discountPct": 59,
-      "rating": 4.8,
-      "sold": 223,
-      "commissionRate": 7.000000000000001,
-      "commission": 1.1914,
-      "affiliateUrl": "https://s.shopee.com.br/8KrkU6V1lw",
-      "keyword": "eletrônicos",
-      "category": "eletrônicos",
-      "score": 66,
-      "firstSeenAt": "2026-12-10T15:30:47.380Z",
-      "lastPrice": 17.02,
-      "lastCheckedAt": "2026-12-10T15:30:47.380Z",
-      "sourceDetail": "api"
-    },
     {
       "id": "shopee:52756087079",
       "source": "shopee",
@@ -135,9 +118,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-10",
-    "count": 8
+    "count": 9
   },
-  "lastRunAt": "2026-12-10T15:33:47.678Z",
+  "lastRunAt": "2026-12-10T15:36:49.147Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -186,7 +169,13 @@
         "price": 49.57,
         "at": "2026-12-10T15:33:47.678Z"
       }
+    ],
+    "25974859495": [
+      {
+        "price": 17.02,
+        "at": "2026-12-10T15:36:49.147Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-10T15:35:47.678Z"
+  "nextPostAfter": "2026-12-10T15:38:49.147Z"
 }
