@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+data/state.json
+data/manual-links.json
+.telegram-offset.json
+*.log
+.DS_Store

@@ -1,0 +1,323 @@
+/**
+ * Ciclo do piloto — orquestra coleta -> filtro -> score -> dedup -> fila -> postagem.
+ *
+ * Regras duras:
+ * - Em dry-run (default), apenas LOGA o que seria postado. Nunca chama o
+ *   Telegram, nunca marca nada como postado.
+ * - Postagem real só se POSTING_ENABLED='true' E DRY_RUN='false' E token
+ *   presente — e mesmo assim delegada a um `sender` injetável (o agente de
+ *   Telegram implementa o envio; sem sender, nada é enviado). O main()
+ *   injeta o sender (createOfferSender) quando as condições são atendidas.
+ * - Intervalo entre posts: após cada post, `state.nextPostAfter` é sorteado
+ *   (25–45 min); o ciclo não posta antes dele, mesmo com o cron de 15 min.
+ * - Repost por queda de preço sai com a mensagem de queda (preço anterior
+ *   real passado ao sender), não com a mensagem normal.
+ * - Revalidação: o preço é conferido segundos antes de postar (getOffer);
+ *   se o preço subiu ou o desconto sumiu, a oferta é descartada e registrada.
+ * - Sem credenciais da Shopee, nenhuma oferta é inventada: o ciclo usa só o
+ *   modo manual — e ofertas manuais sem preço validado nunca são postadas.
+ * - Nenhuma chamada ao Telegram é feita neste arquivo.
+ */
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { canPostReally, config as defaultConfig, hasShopeeCredentials, loadKeywords, type PilotConfig } from './config.js';
+import { dedupReason } from './dedup.js';
+import { loadManualOffers } from './manual.js';
+import { enqueue, dequeue } from './queue.js';
+import { canPostNow, isRepostEligible, nextPostTime, recordFailure } from './scheduler.js';
+import { scoreOffer } from './scoring.js';
+import { ShopeeClient } from './shopee.js';
+import { loadState, markPosted, recordPrice, resetDailyCounterIfNeeded, saveState, DEFAULT_STATE_PATH } from './state.js';
+import { createOfferSender } from './telegram.js';
+import type { Offer, OfferSender, RunCycleOptions, RunCycleResult } from './types.js';
+
+export const DEFAULT_KEYWORDS_PATH = resolve('data/keywords.json');
+export const DEFAULT_MANUAL_LINKS_PATH = resolve('data/manual-links.json');
+
+/** Escolhe a keyword do ciclo por rodízio (dia + nº de posts do dia). */
+export function pickKeyword(keywords: string[], statePostsToday: number, now = new Date()): string {
+  if (keywords.length === 0) return 'achadinhos';
+  const dayNumber = Math.floor(now.getTime() / (24 * 60 * 60 * 1000));
+  return keywords[(dayNumber + statePostsToday) % keywords.length];
+}
+
+/** Filtros de qualidade do piloto (config). Devolve o motivo do descarte ou null. */
+export function filterReason(offer: Offer, cfg: PilotConfig): string | null {
+  if (offer.price < cfg.minPrice || offer.price > cfg.maxPrice) {
+    return `preço R$ ${offer.price.toFixed(2)} fora da faixa R$ ${cfg.minPrice}–R$ ${cfg.maxPrice}`;
+  }
+  if (offer.discountPct < cfg.minDiscountPct) {
+    return `desconto ${offer.discountPct}% abaixo do mínimo ${cfg.minDiscountPct}%`;
+  }
+  if (offer.rating < cfg.minRating) return `avaliação ${offer.rating} abaixo de ${cfg.minRating}`;
+  if (offer.sold < cfg.minSold) return `vendas ${offer.sold} abaixo de ${cfg.minSold}`;
+  if (!offer.affiliateUrl) return 'sem URL de afiliado';
+  return null;
+}
+
+export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResult> {
+  const log = opts.log ?? ((msg: string) => console.log(msg));
+  const cfg = opts.cfg ?? defaultConfig;
+  const dryRun = opts.dryRun ?? cfg.dryRun;
+  const statePath = opts.statePath ?? DEFAULT_STATE_PATH;
+  const keywordsPath = opts.keywordsPath ?? DEFAULT_KEYWORDS_PATH;
+  const manualLinksPath = opts.manualLinksPath ?? DEFAULT_MANUAL_LINKS_PATH;
+  // "Agora" injetável (testes usam relógio simulado); produção usa o relógio real.
+  const now = opts.now ?? new Date();
+
+  const state = loadState(statePath);
+  resetDailyCounterIfNeeded(state, now);
+  const result: RunCycleResult = {
+    keyword: '',
+    found: 0,
+    filtered: 0,
+    queued: 0,
+    posted: 0,
+    discarded: 0,
+    dryRun,
+    paused: state.paused,
+    failures: state.failures,
+    at: now.toISOString(),
+  };
+
+  if (state.paused) {
+    log('[piloto] Pausado — nenhuma coleta neste ciclo. Use /agora ou intervenção manual para retomar.');
+    state.lastRunAt = now.toISOString();
+    saveState(state, statePath);
+    return result;
+  }
+
+  const keywords = loadKeywords(keywordsPath);
+  const keyword = opts.keyword ?? pickKeyword(keywords, state.postsToday.count, now);
+  result.keyword = keyword;
+
+  const client = opts.client ?? new ShopeeClient(cfg);
+  let offers: Offer[] = [];
+
+  // 1. Coleta via Open API (ou modo manual se não houver credenciais).
+  if (hasShopeeCredentials(cfg)) {
+    try {
+      offers = await client.searchOffers(keyword, 1, 50);
+      log(`[piloto] Shopee: ${offers.length} ofertas para "${keyword}".`);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      log(`[piloto] ERRO na busca Shopee: ${msg}`);
+      recordFailure(state, cfg);
+      state.lastRunAt = now.toISOString();
+      saveState(state, statePath);
+      result.failures = state.failures;
+      result.paused = state.paused;
+      return result;
+    }
+  } else {
+    log('[piloto] Sem credenciais Shopee (SHOPEE_APP_ID/SHOPEE_APP_SECRET) — modo manual.');
+  }
+
+  // 2. Links manuais entram no mesmo pipeline (nunca com preço inventado).
+  const manualOffers = loadManualOffers(manualLinksPath, now);
+  if (manualOffers.length > 0) {
+    log(`[piloto] Manual: ${manualOffers.length} link(s) em data/manual-links.json.`);
+    const seen = new Set(offers.map((o) => o.itemId));
+    for (const m of manualOffers) {
+      if (!seen.has(m.itemId)) offers.push(m);
+    }
+  }
+
+  result.found = offers.length;
+
+  // 3. Filtro + score + dedup + enfileiramento.
+  // Títulos conhecidos: posts antigos (guardados no estado desde a v0.2,
+  // com compatibilidade retroativa) + fila viva. Antes o dedup por título
+  // só valia contra a fila viva — posts antigos com outro itemId passavam.
+  const postedTitles = Object.values(state.posted)
+    .filter((p) => typeof p.title === 'string' && p.title !== '')
+    .map((p) => ({ title: p.title as string, postedAt: p.postedAt }));
+  const queuedTitles = state.queue.map((o) => ({ title: o.title, postedAt: o.lastCheckedAt }));
+  const knownTitles = [...postedTitles, ...queuedTitles];
+  const toQueue: Offer[] = [];
+  for (const raw of offers) {
+    const scored: Offer = { ...raw, score: scoreOffer(raw) };
+    const reason = filterReason(scored, cfg);
+    if (reason) {
+      result.filtered += 1;
+      log(`[piloto] Descartada "${scored.title.slice(0, 60)}": ${reason}.`);
+      continue;
+    }
+    if (scored.score < cfg.minScore) {
+      result.filtered += 1;
+      log(`[piloto] Descartada "${scored.title.slice(0, 60)}": score ${scored.score} < ${cfg.minScore}.`);
+      continue;
+    }
+    // Repost por queda de preço contorna o dedup por itemId.
+    const repost = isRepostEligible(scored, state, cfg, now);
+    const block = repost ? null : dedupReason(scored, state, knownTitles, cfg.dedupDays, now);
+    if (block) {
+      result.filtered += 1;
+      log(`[piloto] Descartada "${scored.title.slice(0, 60)}": dedup — ${block}.`);
+      continue;
+    }
+    if (repost) log(`[piloto] Repost por queda de preço: "${scored.title.slice(0, 60)}".`);
+    toQueue.push(scored);
+  }
+
+  state.queue = enqueue(state.queue, toQueue);
+  result.queued = toQueue.length;
+  log(`[piloto] Fila: ${state.queue.length} oferta(s); ${toQueue.length} nova(s) neste ciclo.`);
+
+  // 4. Postagem: 1 oferta por ciclo (o intervalo 25–45 min é o ritmo do cron).
+  const block = canPostNow(state, cfg, now);
+  if (block) {
+    log(`[piloto] Sem postagem neste ciclo: ${block}.`);
+  } else if (state.queue.length === 0) {
+    log('[piloto] Fila vazia — nada para postar.');
+  } else {
+    const { next, rest } = dequeue(state.queue);
+    if (next) {
+      const posted = await tryPostOffer(next, { cfg, client, state, dryRun, sender: opts.sender, log, now });
+      if (posted === 'posted') {
+        state.queue = rest;
+        result.posted = 1;
+        // Intervalo 25–45 min até o próximo post (sorteado; respeita a janela).
+        state.nextPostAfter = nextPostTime(cfg, now).toISOString();
+      } else if (posted === 'discarded') {
+        state.queue = rest;
+        result.discarded = 1;
+      } else {
+        // 'skipped' (dry-run) ou 'failed': mantém na fila (failed já registou a falha).
+        state.queue = [next, ...rest];
+        if (posted === 'failed') {
+          result.failures = state.failures;
+          result.paused = state.paused;
+        }
+      }
+    }
+  }
+
+  state.lastRunAt = now.toISOString();
+  saveState(state, statePath);
+  return result;
+}
+
+type PostOutcome = 'posted' | 'discarded' | 'skipped' | 'failed';
+
+async function tryPostOffer(
+  offer: Offer,
+  ctx: {
+    cfg: PilotConfig;
+    client: { getOffer(itemId: string, keyword?: string): Promise<Offer | null>; generateShortLink(url: string, keyword?: string): Promise<string> };
+    state: ReturnType<typeof loadState>;
+    dryRun: boolean;
+    sender?: (offer: Offer, opts?: { priceDropFrom?: number }) => Promise<void>;
+    log: (msg: string) => void;
+    now: Date;
+  },
+): Promise<PostOutcome> {
+  const { cfg, client, state, log, now } = ctx;
+
+  // Revalidação segundos antes de postar.
+  let fresh: Offer | null = null;
+  if (hasShopeeCredentials(cfg)) {
+    try {
+      fresh = await client.getOffer(offer.itemId, offer.keyword);
+    } catch (err) {
+      log(`[piloto] Revalidação falhou para ${offer.itemId}: ${err instanceof Error ? err.message : String(err)} — oferta mantida na fila.`);
+      return 'failed';
+    }
+    if (!fresh) {
+      log(`[piloto] Descartada "${offer.title.slice(0, 60)}": item sumiu da API na revalidação.`);
+      return 'discarded';
+    }
+    if (fresh.price > offer.price || fresh.discountPct < cfg.minDiscountPct) {
+      log(
+        `[piloto] Descartada "${offer.title.slice(0, 60)}": preço subiu R$ ${offer.price.toFixed(2)} -> R$ ${fresh.price.toFixed(2)} ou desconto sumiu (${fresh.discountPct}%).`,
+      );
+      recordPrice(state, offer.itemId, fresh.price, now.toISOString());
+      return 'discarded';
+    }
+    // Preço caiu desde a coleta: usa o preço fresco.
+    offer = { ...fresh, score: offer.score, firstSeenAt: offer.firstSeenAt };
+  } else if (offer.sourceDetail === 'manual' && offer.price <= 0) {
+    // Oferta manual sem preço validado: nunca posta.
+    log(`[piloto] Oferta manual ${offer.itemId} sem preço validado — mantida na fila até haver credenciais Shopee.`);
+    return 'skipped';
+  }
+
+  // Short link (só com credenciais; sem elas, usa a URL original).
+  if (hasShopeeCredentials(cfg) && offer.affiliateUrl && !offer.shortUrl) {
+    try {
+      offer.shortUrl = await client.generateShortLink(offer.affiliateUrl, offer.keyword);
+    } catch {
+      // Falha no encurtador não bloqueia: usa o link longo.
+    }
+  }
+
+  if (ctx.dryRun) {
+    log(
+      `[dry-run] POSTARIA: "${offer.title}" | R$ ${offer.price.toFixed(2)} (de R$ ${offer.originalPrice.toFixed(2)}, -${offer.discountPct}%) | score ${offer.score} | ${offer.shortUrl ?? offer.affiliateUrl}`,
+    );
+    return 'skipped';
+  }
+
+  if (!cfg.postingEnabled || !cfg.telegramBotToken) {
+    log('[piloto] Postagem real bloqueada: POSTING_ENABLED=false ou sem TELEGRAM_BOT_TOKEN.');
+    return 'skipped';
+  }
+  if (!ctx.sender) {
+    log('[piloto] Postagem real bloqueada: nenhum sender (agente de Telegram) injetado neste ciclo.');
+    return 'skipped';
+  }
+
+  try {
+    // Repost por queda de preço: o sender usa a mensagem de queda, com o
+    // preço anterior real (nunca inventado) — ver templates.ts.
+    const postedEntry = state.posted[offer.itemId];
+    const priceDropFrom =
+      postedEntry && isRepostEligible(offer, state, cfg, now) ? postedEntry.price : undefined;
+    await ctx.sender(offer, priceDropFrom !== undefined ? { priceDropFrom } : undefined);
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    log(`[piloto] Falha ao enviar "${offer.title.slice(0, 60)}": ${msg}`);
+    recordFailure(state, cfg);
+    return 'failed';
+  }
+
+  markPosted(state, { ...offer, postedAt: now.toISOString() }, now.toISOString());
+  log(`[piloto] POSTADO: "${offer.title}" | R$ ${offer.price.toFixed(2)} | score ${offer.score}.`);
+  return 'posted';
+}
+
+/** Ponto de entrada CLI: `node dist/run.js --once [--dry-run]`. */
+export function main(argv: string[] = process.argv.slice(2)): Promise<RunCycleResult> {
+  const once = argv.includes('--once');
+  const dryRun = argv.includes('--dry-run') ? true : undefined;
+  return runCycle({ once, dryRun, sender: resolveSender(defaultConfig, dryRun) });
+}
+
+/**
+ * Decide se o ciclo pode enviar de verdade e, se sim, cria o sender do
+ * Telegram. Regra dura (a mesma do motor): POSTING_ENABLED='true' E
+ * DRY_RUN='false' E token E chat presentes. Em qualquer outro caso,
+ * devolve undefined e o ciclo só loga (dry-run) — o comportamento
+ * default não muda: sem autorização explícita, nada é enviado.
+ */
+export function resolveSender(cfg: PilotConfig, dryRunOverride?: boolean): OfferSender | undefined {
+  const effectiveDryRun = dryRunOverride ?? cfg.dryRun;
+  const effectiveCfg: PilotConfig = { ...cfg, dryRun: effectiveDryRun };
+  if (!canPostReally(effectiveCfg) || cfg.telegramChatId === '') return undefined;
+  return createOfferSender(cfg.telegramBotToken, cfg.telegramChatId);
+}
+
+const isMain = process.argv[1] !== undefined &&
+  fileURLToPath(import.meta.url) === resolve(process.argv[1]);
+
+if (isMain) {
+  main()
+    .then((r) => {
+      console.log(`[piloto] Ciclo concluído: keyword="${r.keyword}" encontradas=${r.found} enfileiradas=${r.queued} postadas=${r.posted} descartadas=${r.discarded} dryRun=${r.dryRun} pausado=${r.paused}`);
+      process.exit(0);
+    })
+    .catch((err) => {
+      console.error('[piloto] Ciclo falhou:', err instanceof Error ? err.message : err);
+      process.exit(1);
+    });
+}

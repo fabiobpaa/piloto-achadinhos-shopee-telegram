@@ -1,0 +1,47 @@
+# Keep-alive do cron do piloto.
+#
+# POR QUÊ: o GitHub DESLIGA workflows agendados (cron) de repositórios sem
+# nenhuma atividade (commit, push, etc.) por 60 dias. Como o piloto roda
+# sozinho via Actions — sem commits frequentes — o cron morreria em silêncio
+# depois de dois meses parado.
+#
+# O QUE FAZ: uma vez por mês, verifica há quantos dias foi o último commit.
+# Se for >= 40 dias, cria um commit vazio ("chore: keep-alive") para manter
+# o repositório ativo e o cron ligado. Se houve atividade recente, não faz
+# nada — zero ruído no histórico.
+#
+# Permissão mínima: só `contents: write` para o push do commit vazio.
+
+name: keep-alive-pilot-cron
+
+on:
+  schedule:
+    - cron: '0 0 1 * *' # dia 1 de cada mês, 00:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Commit vazio se o repo está parado há 40+ dias
+        run: |
+          last_commit_ts=$(git log -1 --format=%ct)
+          now_ts=$(date +%s)
+          days=$(( (now_ts - last_commit_ts) / 86400 ))
+          echo "Último commit há ${days} dia(s)."
+          if [ "$days" -lt 40 ]; then
+            echo "Repo ativo recentemente — nada a fazer."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "chore: keep-alive — mantém o cron do piloto ativo"
+          git push
+          echo "Commit de keep-alive enviado."

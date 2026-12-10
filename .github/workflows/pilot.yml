@@ -1,0 +1,89 @@
+# Piloto Shopee → Telegram (Fase 1) — ciclo a cada 15 min + health-check semanal.
+#
+# COMO RODA:
+# - O job `pilot` executa `node dist/run.js --once` (build via `npm run build`).
+#   O motor usa TypeScript estrito com zero dependências de runtime
+#   (só `typescript` como devDependency); `npm ci` usa o package-lock.json.
+# - DRY_RUN=true e POSTING_ENABLED=false por padrão: o workflow NUNCA posta
+#   de verdade até o Fábio autorizar explicitamente. A postagem real só
+#   acontece quando o main() do run.ts injeta o sender do Telegram
+#   (createOfferSender) — o que só ocorre com POSTING_ENABLED=true,
+#   DRY_RUN=false, TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID presentes.
+#
+# O cron do GitHub usa UTC. 15 min é o intervalo do piloto; o scheduler
+# interno (janela 09–22h America/Sao_Paulo, teto 20/dia) decide se posta.
+
+name: pilot-shopee-telegram
+
+on:
+  schedule:
+    - cron: '*/15 * * * *' # ciclo do piloto
+    - cron: '0 9 * * 0' # health-check semanal (domingo 09:00 UTC = 06:00 -03)
+  workflow_dispatch: # execução manual (para testes)
+
+permissions:
+  contents: read
+
+jobs:
+  pilot:
+    # Roda no cron de 15 min e em execuções manuais; NÃO no cron semanal.
+    if: github.event_name != 'schedule' || github.event.schedule == '*/15 * * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: America/Sao_Paulo
+      DRY_RUN: 'true'
+      POSTING_ENABLED: 'false'
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      TELEGRAM_ADMIN_IDS: ${{ secrets.TELEGRAM_ADMIN_IDS }}
+      SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+      SHOPEE_APP_SECRET: ${{ secrets.SHOPEE_APP_SECRET }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Verificar segredos vazados
+        run: bash scripts/check-secrets.sh
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Typecheck + build
+        run: |
+          npm run typecheck
+          npm run build
+
+      - name: Rodar um ciclo do piloto
+        run: node dist/run.js --once
+
+  health-check:
+    # Roda SÓ no cron semanal. Valida o token sem postar nada (getMe) e
+    # garante que o workflow e os segredos continuam íntegros.
+    if: github.event_name == 'schedule' && github.event.schedule == '0 9 * * 0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verificar segredos vazados
+        run: bash scripts/check-secrets.sh
+
+      - name: Validar token do Telegram (getMe — não posta nada)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ]; then
+            echo "::warning::TELEGRAM_BOT_TOKEN não configurado nos Secrets — health-check de token pulado."
+            exit 0
+          fi
+          resp=$(curl -sS "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getMe")
+          echo "$resp" | grep -q '"ok":true' || { echo "::error::getMe falhou: $resp"; exit 1; }
+          echo "Token válido: $(echo "$resp" | grep -o '"username":"[^"]*"' | head -1)"
