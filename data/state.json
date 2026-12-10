@@ -77,6 +77,12 @@
       "price": 24.99,
       "title": "Jogo de Lençol SOLTEIRO 2 peças CAMA BOX 100% ALGODÃO PERCAL 200 Fios - Lençol Casal - Lencol Queen",
       "category": "jogo de lençol"
+    },
+    "58209659729": {
+      "postedAt": "2026-12-10T16:05:51.855Z",
+      "price": 39.99,
+      "title": "CHENXIAOHONG Bolsa De Ombro Feminina Bolsa Transversal Bolsa De Ombro Bolsa Feminina Grande Bag Bolsas Mochilas Casual",
+      "category": "bolsa feminina"
     }
   },
   "queue": [
@@ -107,9 +113,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-10",
-    "count": 13
+    "count": 14
   },
-  "lastRunAt": "2026-12-10T16:02:59.374Z",
+  "lastRunAt": "2026-12-10T16:05:51.855Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -188,7 +194,13 @@
         "price": 24.99,
         "at": "2026-12-10T16:02:59.374Z"
       }
+    ],
+    "58209659729": [
+      {
+        "price": 39.99,
+        "at": "2026-12-10T16:05:51.855Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-10T16:04:59.374Z"
+  "nextPostAfter": "2026-12-10T16:07:51.855Z"
 }
