@@ -1,0 +1,137 @@
+{
+  "posted": {
+    "58202078013": {
+      "postedAt": "2026-12-10T14:42:32.721Z",
+      "price": 58.89,
+      "title": "SPOETRY M16 Fone de ouvido Bluetooth Fone de ouvido sem fio Fone de ouvido Bluetooth com redução de ruído estéreo"
+    }
+  },
+  "queue": [
+    {
+      "id": "shopee:22794343999",
+      "source": "shopee",
+      "itemId": "22794343999",
+      "title": "2026 X96 Fones de ouvido sem fio Bluetooth Fones de ouvido esportivos abertos Fones de ouvido para jogos",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mhll9im7785e4f",
+      "price": 39.9,
+      "originalPrice": 51.9,
+      "discountPct": 60,
+      "rating": 4.8,
+      "sold": 246,
+      "commissionRate": 8,
+      "commission": 3.192,
+      "affiliateUrl": "https://s.shopee.com.br/6VQ6F7QsxV",
+      "keyword": "fone de ouvido",
+      "category": "fone de ouvido",
+      "score": 74,
+      "firstSeenAt": "2026-12-10T14:42:37.540Z",
+      "lastPrice": 39.9,
+      "lastCheckedAt": "2026-12-10T14:42:37.540Z",
+      "sourceDetail": "api"
+    },
+    {
+      "id": "shopee:23594275171",
+      "source": "shopee",
+      "itemId": "23594275171",
+      "title": "X98 TWS Fones de ouvido sem fio Bluetooth Fones ouvido esportivos abertos Fones de ouvido para jogos",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ls-mpb02le2w9vped",
+      "price": 46.9,
+      "originalPrice": 46.9,
+      "discountPct": 53,
+      "rating": 4.8,
+      "sold": 55,
+      "commissionRate": 7.000000000000001,
+      "commission": 3.283,
+      "affiliateUrl": "https://s.shopee.com.br/5LE8qyVKKM",
+      "keyword": "fone de ouvido",
+      "category": "fone de ouvido",
+      "score": 67,
+      "firstSeenAt": "2026-12-10T14:42:37.540Z",
+      "lastPrice": 46.9,
+      "lastCheckedAt": "2026-12-10T14:42:37.540Z",
+      "sourceDetail": "api"
+    },
+    {
+      "id": "shopee:58256124290",
+      "source": "shopee",
+      "itemId": "58256124290",
+      "title": "Fones De Ouvido Sem Fio X22 Bluetooth 5.3  Controle Por Toque Fones De Ouvido Com LED Fones De Ouvido Esportivos VIVA",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8260b-mldcca7ksj60c7",
+      "price": 31.99,
+      "originalPrice": 34.99,
+      "discountPct": 60,
+      "rating": 4.8,
+      "sold": 185,
+      "commissionRate": 3,
+      "commission": 0.9597,
+      "affiliateUrl": "https://s.shopee.com.br/6AnFqVS9dT",
+      "keyword": "fone de ouvido",
+      "category": "fone de ouvido",
+      "score": 65,
+      "firstSeenAt": "2026-12-10T14:42:37.540Z",
+      "lastPrice": 31.99,
+      "lastCheckedAt": "2026-12-10T14:42:37.540Z",
+      "sourceDetail": "api"
+    },
+    {
+      "id": "shopee:58206140286",
+      "source": "shopee",
+      "itemId": "58206140286",
+      "title": "Fones De Ouvido Sem Fio X22 Bluetooth 5.3  Controle Por Toque Fones De Ouvido Com LED Fones De Ouvido Esportivos",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8261b-mldbvrm7cqgxa1",
+      "price": 31.99,
+      "originalPrice": 34.99,
+      "discountPct": 60,
+      "rating": 4.8,
+      "sold": 67,
+      "commissionRate": 3,
+      "commission": 0.9597,
+      "affiliateUrl": "https://s.shopee.com.br/5qAPRtTQJR",
+      "keyword": "fone de ouvido",
+      "category": "fone de ouvido",
+      "score": 63,
+      "firstSeenAt": "2026-12-10T14:42:37.540Z",
+      "lastPrice": 31.99,
+      "lastCheckedAt": "2026-12-10T14:42:37.540Z",
+      "sourceDetail": "api"
+    },
+    {
+      "id": "shopee:58265809500",
+      "source": "shopee",
+      "itemId": "58265809500",
+      "title": "Fones de ouvido Bluetooth Q71 Fones de ouvido esportivos Bluetooth 5.3 Fones de ouvido com cancelamento de ruído Chamada",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lp-mrmsczkn26fb86",
+      "price": 45.9,
+      "originalPrice": 45.9,
+      "discountPct": 50,
+      "rating": 4.9,
+      "sold": 224,
+      "commissionRate": 3,
+      "commission": 1.377,
+      "affiliateUrl": "https://s.shopee.com.br/5fqzFaU3eO",
+      "keyword": "fone de ouvido",
+      "category": "fone de ouvido",
+      "score": 63,
+      "firstSeenAt": "2026-12-10T14:42:37.540Z",
+      "lastPrice": 45.9,
+      "lastCheckedAt": "2026-12-10T14:42:37.540Z",
+      "sourceDetail": "api"
+    }
+  ],
+  "failures": 0,
+  "paused": false,
+  "postsToday": {
+    "date": "2026-12-10",
+    "count": 1
+  },
+  "lastRunAt": "2026-12-10T14:42:32.721Z",
+  "priceHistory": {
+    "58202078013": [
+      {
+        "price": 58.89,
+        "at": "2026-12-10T14:42:32.721Z"
+      }
+    ]
+  },
+  "nextPostAfter": "2026-12-10T15:11:32.721Z"
+}
