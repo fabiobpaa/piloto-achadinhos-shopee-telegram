@@ -288,14 +288,15 @@ ${imgHtml}
   <img class="logo" src="../logo-zappa.webp?v=2" alt="Zappa — etiqueta preta com raio amarelo">
   <div class="brand">Zappa — Ofertas Shopee</div>
   <h1>Pacotes prontos para o WhatsApp</h1>
-  <p class="sub">Um toque por oferta: a imagem e o texto vão juntos para o WhatsApp. Depois é só encaminhar para o canal.</p>
+  <p class="sub">Um toque por oferta: a imagem e o texto vão juntos para o WhatsApp. Não vai direto para o canal — o WhatsApp não mostra o canal na tela de compartilhamento, então o caminho é mandar para você mesmo e encaminhar (2 minutos).</p>
 
   <div class="howto">
     <h2>Como postar no canal</h2>
     <ol>
       <li><b>1.</b> Toque em <b>Compartilhar no WhatsApp</b> no cartão da oferta.</li>
-      <li><b>2.</b> Escolha o WhatsApp e mande para você mesmo (conversa “Mensagens para mim”).</li>
-      <li><b>3.</b> No WhatsApp, segure a mensagem, toque em <b>Encaminhar</b> e escolha o canal <b>Zappa — Ofertas Shopee</b>.</li>
+      <li><b>2.</b> O WhatsApp abre uma lista de conversas — o canal <b>não aparece</b> nessa lista. Toque na conversa com você mesmo, <b>“Mensagens para mim”</b>, e envie.</li>
+      <li><b>3.</b> No WhatsApp, segure a mensagem que chegou, toque em <b>Encaminhar</b> e escolha o canal <b>Zappa — Ofertas Shopee</b>.</li>
+      <li><b>4.</b> Pronto — a oferta entra no canal como uma única mensagem, com foto e texto.</li>
     </ol>
   </div>
 
