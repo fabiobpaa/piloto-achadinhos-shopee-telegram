@@ -83,7 +83,7 @@ export function unixTimestampSeconds(now = new Date()): number {
 }
 
 const PRODUCT_OFFER_QUERY = `
-  query ProductOfferV2($keyword: String, $listType: Int, $sortType: Int, $itemId: Int, $page: Int, $limit: Int) {
+  query ProductOfferV2($keyword: String, $listType: Int, $sortType: Int, $itemId: Int64, $page: Int, $limit: Int) {
     productOfferV2(keyword: $keyword, listType: $listType, sortType: $sortType, itemId: $itemId, page: $page, limit: $limit) {
       nodes {
         itemId
