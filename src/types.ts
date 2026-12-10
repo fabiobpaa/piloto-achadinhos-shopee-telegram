@@ -53,11 +53,14 @@ export interface ManualOfferInput {
 /** Estado persistente em data/state.json. */
 export interface PilotState {
   /**
-   * Itens já postados: itemId -> { postedAt, price, title? }.
+   * Itens já postados: itemId -> { postedAt, price, title?, category? }.
    * `title` é opcional para compatibilidade retroativa: estados antigos
    * sem título continuam carregando (o dedup por título só ignora esses).
+   * `category` (desde 2026-12-10) alimenta a regra de diversidade: no
+   * máximo 2 posts da mesma categoria por dia. Estados antigos sem
+   * categoria contam como '' e são ignorados pela contagem.
    */
-  posted: Record<string, { postedAt: string; price: number; title?: string }>;
+  posted: Record<string, { postedAt: string; price: number; title?: string; category?: string }>;
   queue: Offer[];
   failures: number;
   paused: boolean;

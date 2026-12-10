@@ -258,6 +258,57 @@ desenho, nunca posta sem eles.
 | `.github/workflows/pilot.yml` | Ciclo a cada 15 min + health-check semanal |
 | `.github/workflows/keep-alive.yml` | Mantém o cron do GitHub ativo |
 
+## O que o piloto busca: o que vende (não só o maior desconto)
+
+Regra do Fábio (2026-12-10): manter os DOIS critérios juntos — o sistema
+já pesa vendas e avaliação e não posta produto encalhado (isso continua),
+E caça também o que está vendendo agora e compra por impulso. Desconto
+real + avaliação boa + vendas comprovadas continuam obrigatórios; nunca se
+baixa o piso de qualidade para perseguir tendência.
+
+**Piso de qualidade (obrigatório, não muda):** desconto real ≥ 20%,
+avaliação ≥ 4,0, vendas ≥ 50, score ≥ 60, preço revalidado segundos antes
+de postar. Produto sem venda comprovada não entra, por maior que seja o
+desconto.
+
+**Por cima do piso, a seleção prioriza tendência e impulso:**
+
+- **Score reponderado (2026-12-10):** vendas valem 30 pontos (antes 20),
+  desconto 35 (antes 40), comissão 20 (antes 25), avaliação 15. Total 100.
+  Um produto com milhares de vendas e desconto real passa na frente de um
+  com desconto maior e quase nenhuma venda.
+- **Keywords "o que vende" (pesquisa 2026-12-10, fontes públicas — Mapa
+  Shopee 2026, levantamento anual da Shopee, Nuvemshop, HunterHub, Tray,
+  Loja Integrada):** as categorias que mais vendem no Brasil são celulares
+  e acessórios, casa e utilidades, eletrodomésticos de cozinha, moda
+  feminina, beleza e fitness/pet. O perfil que converte é sempre o mesmo:
+  ticket R$ 20–80, utilidade imediata, desejo imediato, apelo visual.
+  O item mais vendido de 2025 foi o jogo de lençol casal 400 fios (11M+
+  de buscas). A lista em `data/keywords.json` começa por essas categorias
+  (air fryer, smartwatch, fone de ouvido, caixa de som, jogo de lençol,
+  lip tint, bolsa, óculos de sol, liquidificador, mini processador, jogo
+  de panelas, tênis, capinha, kit de pincéis...) e só depois traz as
+  demais. O rodízio passa por todas, mas as de tendência vêm primeiro.
+
+## Regra de diversidade (vale sempre)
+
+Regra do Fábio (2026-12-10): o canal NUNCA pode repetir produtos nem
+focar num só tipo. Vale para o lote inicial e para sempre, e está gravada
+no código (não é só um cuidado manual):
+
+- **Dedup por título vale também dentro do mesmo lote:** duas ofertas
+  idênticas encontradas na mesma busca não entram juntas na fila (antes
+  disso, a mesma barra de LED foi postada duas vezes seguidas, msgs 10 e
+  11 de 2026-12-10).
+- **No máximo 2 ofertas da mesma categoria na fila viva.**
+- **No máximo 2 posts da mesma categoria por dia** (a categoria do post
+  fica guardada no estado desde 2026-12-10).
+- **O post nunca repete a categoria do post anterior** quando há outra
+  categoria na fila.
+
+Categoria = a keyword que originou a oferta (ex.: "fone de ouvido",
+"air fryer", "garrafa térmica").
+
 ## Limitações conhecidas
 
 1. **Endpoint/campos da Shopee não verificados sem credenciais.**
@@ -284,7 +335,7 @@ desenho, nunca posta sem eles.
 ## Testes
 
 ```bash
-npm test   # compila (tsc) e roda os 100 testes contra o dist/
+npm test   # compila (tsc) e roda os 122 testes contra o dist/
 ```
 
 Relatório completo da última rodada (2026-12-09, 100/100 passando,

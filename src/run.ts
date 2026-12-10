@@ -23,13 +23,13 @@ import { fileURLToPath } from 'node:url';
 import { canPostReally, config as defaultConfig, hasShopeeCredentials, loadKeywords, type PilotConfig } from './config.js';
 import { dedupReason } from './dedup.js';
 import { loadManualOffers } from './manual.js';
-import { enqueue, dequeue } from './queue.js';
+import { categoryOf, countByCategory, dequeueDiverse, enqueue, MAX_PER_CATEGORY, MAX_PER_CATEGORY_PER_DAY } from './queue.js';
 import { canPostNow, isRepostEligible, nextPostTime, recordFailure } from './scheduler.js';
 import { scoreOffer } from './scoring.js';
 import { isTransientShopeeError, ShopeeClient } from './shopee.js';
-import { loadState, markPosted, recordPrice, resetDailyCounterIfNeeded, saveState, DEFAULT_STATE_PATH } from './state.js';
+import { loadState, markPosted, recordPrice, resetDailyCounterIfNeeded, saveState, todayInSaoPaulo, DEFAULT_STATE_PATH } from './state.js';
 import { createOfferSender } from './telegram.js';
-import type { Offer, OfferSender, RunCycleOptions, RunCycleResult } from './types.js';
+import type { Offer, OfferSender, PilotState, RunCycleOptions, RunCycleResult } from './types.js';
 
 export const DEFAULT_KEYWORDS_PATH = resolve('data/keywords.json');
 export const DEFAULT_MANUAL_LINKS_PATH = resolve('data/manual-links.json');
@@ -49,6 +49,45 @@ export function pickKeyword(keywords: string[], statePostsToday: number, now = n
   const dayNumber = Math.floor(now.getTime() / (24 * 60 * 60 * 1000));
   const hour = now.getHours();
   return keywords[(dayNumber * 24 + hour + statePostsToday) % keywords.length];
+}
+
+/**
+ * Conjuntos da regra de diversidade para a seleção do post deste ciclo.
+ * - blockedCategories: categorias com MAX_PER_CATEGORY_PER_DAY posts
+ *   hoje (data de America/Sao_Paulo) — não postam mais hoje.
+ * - avoidCategories: categoria do post mais recente — evitada quando há
+ *   alternativa na fila (o canal nunca repete o tipo do post anterior).
+ * Posts antigos sem `category` no estado são ignorados.
+ */
+export function diversitySets(
+  state: PilotState,
+  now = new Date(),
+): { blockedCategories: Set<string>; avoidCategories: Set<string> } {
+  const today = todayInSaoPaulo(now);
+  const perCategory = new Map<string, number>();
+  let lastCategory = '';
+  let lastAt = 0;
+  for (const entry of Object.values(state.posted)) {
+    if (!entry.category) continue;
+    const at = new Date(entry.postedAt).getTime();
+    if (Number.isNaN(at)) continue;
+    if (at > lastAt) {
+      lastAt = at;
+      lastCategory = entry.category;
+    }
+    if (todayInSaoPaulo(new Date(entry.postedAt)) === today) {
+      perCategory.set(entry.category, (perCategory.get(entry.category) ?? 0) + 1);
+    }
+  }
+  const blockedCategories = new Set(
+    [...perCategory.entries()]
+      .filter(([, n]) => n >= MAX_PER_CATEGORY_PER_DAY)
+      .map(([c]) => c),
+  );
+  return {
+    blockedCategories,
+    avoidCategories: lastCategory ? new Set([lastCategory]) : new Set(),
+  };
 }
 
 /** Filtros de qualidade do piloto (config). Devolve o motivo do descarte ou null. */
@@ -164,6 +203,15 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
     .map((p) => ({ title: p.title as string, postedAt: p.postedAt }));
   const queuedTitles = state.queue.map((o) => ({ title: o.title, postedAt: o.lastCheckedAt }));
   const knownTitles = [...postedTitles, ...queuedTitles];
+  // CORREÇÃO 2026-12-10: o dedup por título só valia contra títulos
+  // conhecidos ANTES do ciclo — duas ofertas idênticas no MESMO lote
+  // passavam juntas (foi o que postou a mesma barra de LED duas vezes,
+  // msgs 10 e 11). Os títulos aceitos neste ciclo entram no conjunto.
+  const batchTitles = [...knownTitles];
+  // REGRA DE DIVERSIDADE (Fábio, 2026-12-10): no máximo 2 ofertas da
+  // mesma categoria na fila viva (conta a fila atual + o que já entrou
+  // neste ciclo). O canal nunca pode focar num só tipo de produto.
+  const categoryCounts = countByCategory(state.queue);
   const toQueue: Offer[] = [];
   for (const raw of offers) {
     const scored: Offer = { ...raw, score: scoreOffer(raw) };
@@ -180,14 +228,22 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
     }
     // Repost por queda de preço contorna o dedup por itemId.
     const repost = isRepostEligible(scored, state, cfg, now);
-    const block = repost ? null : dedupReason(scored, state, knownTitles, cfg.dedupDays, now);
+    const block = repost ? null : dedupReason(scored, state, batchTitles, cfg.dedupDays, now);
     if (block) {
       result.filtered += 1;
       log(`[piloto] Descartada "${scored.title.slice(0, 60)}": dedup — ${block}.`);
       continue;
     }
+    const cat = categoryOf(scored);
+    if (!repost && (categoryCounts.get(cat) ?? 0) >= MAX_PER_CATEGORY) {
+      result.filtered += 1;
+      log(`[piloto] Descartada "${scored.title.slice(0, 60)}": diversidade — categoria "${cat}" já tem ${MAX_PER_CATEGORY} na fila.`);
+      continue;
+    }
     if (repost) log(`[piloto] Repost por queda de preço: "${scored.title.slice(0, 60)}".`);
     toQueue.push(scored);
+    batchTitles.push({ title: scored.title, postedAt: now.toISOString() });
+    categoryCounts.set(cat, (categoryCounts.get(cat) ?? 0) + 1);
   }
 
   state.queue = enqueue(state.queue, toQueue);
@@ -201,8 +257,13 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
   } else if (state.queue.length === 0) {
     log('[piloto] Fila vazia — nada para postar.');
   } else {
-    const { next, rest } = dequeue(state.queue);
-    if (next) {
+    // REGRA DE DIVERSIDADE: categorias com 2 posts hoje estão bloqueadas;
+    // a categoria do post anterior é evitada quando há alternativa.
+    const { blockedCategories, avoidCategories } = diversitySets(state, now);
+    const { next, rest } = dequeueDiverse(state.queue, blockedCategories, avoidCategories);
+    if (!next) {
+      log('[piloto] Sem postagem neste ciclo: diversidade — categorias na fila já atingiram o limite do dia.');
+    } else {
       const posted = await tryPostOffer(next, { cfg, client, state, dryRun, sender: opts.sender, log, now });
       if (posted === 'posted') {
         state.queue = rest;

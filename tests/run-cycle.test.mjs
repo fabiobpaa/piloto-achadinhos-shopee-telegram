@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { resolveSender, runCycle } from '../dist/run.js';
+import { diversitySets, resolveSender, runCycle } from '../dist/run.js';
 import { emptyState, loadState, saveState } from '../dist/state.js';
 import {
   MockShopeeClient,
@@ -256,4 +256,70 @@ test('pickKeyword roda por hora: mesma keyword travada era o bug de 2026-12-10',
   assert.equal(pickKeyword(kws, 0, base), h12);
   assert.ok(kws.includes(h12));
   assert.equal(pickKeyword([], 0, base), 'achadinhos');
+});
+
+test('dedup no MESMO lote: dois títulos idênticos na mesma busca — só 1 entra na fila', async () => {
+  const dir = makeTempDir();
+  const paths = setupPaths(dir);
+  const titulo = 'Faixa De Luz De Grade LED Ultrafina 60W Neblina Branca';
+  const a = makeOffer({ itemId: '41', title: titulo });
+  const b = makeOffer({ itemId: '42', title: titulo });
+  const c = makeOffer({ itemId: '43', title: 'Garrafa térmica inox 1 litro preta' });
+  const client = new MockShopeeClient({ search: [a, b, c] });
+  const sender = makeMockSender();
+  const result = await runCycle({ ...paths, now: NOW, log: silent, cfg: testConfig(), client, sender });
+  // 2 entram na fila (o duplicado é filtrado); 1 é postado no ciclo.
+  assert.equal(result.queued, 2);
+  assert.equal(result.filtered, 1);
+  assert.equal(result.posted, 1);
+  assert.equal(loadState(paths.statePath).queue.length, 1);
+});
+
+test('diversidade: no máximo 2 ofertas da mesma categoria entram na fila', async () => {
+  const dir = makeTempDir();
+  const paths = setupPaths(dir);
+  const fones = [51, 52, 53].map((n) =>
+    makeOffer({ itemId: String(n), title: `Fone modelo ${n} bluetooth sem fio`, category: 'fone de ouvido', keyword: 'fone de ouvido' }),
+  );
+  const client = new MockShopeeClient({ search: fones });
+  const sender = makeMockSender();
+  const result = await runCycle({ ...paths, now: NOW, log: silent, cfg: testConfig(), client, sender });
+  assert.equal(result.queued, 2);
+  assert.equal(result.filtered, 1); // o 3º fone cai pela diversidade
+  assert.equal(result.posted, 1);
+});
+
+test('diversidade: categoria com 2 posts hoje não posta mais hoje; outra categoria sai', async () => {
+  const dir = makeTempDir();
+  const paths = setupPaths(dir);
+  const state = emptyState();
+  const umaHoraAtras = new Date(NOW.getTime() - 60 * 60 * 1000).toISOString();
+  state.posted['61'] = { postedAt: umaHoraAtras, price: 50, title: 'Fone A', category: 'fone de ouvido' };
+  state.posted['62'] = { postedAt: umaHoraAtras, price: 40, title: 'Fone B', category: 'fone de ouvido' };
+  const fone = makeOffer({ itemId: '63', title: 'Fone C bluetooth', category: 'fone de ouvido', keyword: 'fone de ouvido', score: 90 });
+  const mochila = makeOffer({ itemId: '64', title: 'Mochila impermeável viagem', category: 'mochila', keyword: 'mochila', score: 70 });
+  state.queue = [fone, mochila];
+  saveState(state, paths.statePath);
+  const client = new MockShopeeClient({
+    search: [],
+    revalidate: new Map([['63', fone], ['64', mochila]]),
+  });
+  const sender = makeMockSender();
+  const result = await runCycle({ ...paths, now: NOW, log: silent, cfg: testConfig(), client, sender });
+  assert.equal(result.posted, 1);
+  assert.equal(sender.calls.length, 1);
+  assert.equal(sender.calls[0].offer.itemId, '64'); // a mochila, não o fone
+  assert.deepEqual(loadState(paths.statePath).queue.map((o) => o.itemId), ['63']);
+});
+
+test('diversitySets: bloqueia categoria com 2 posts hoje; evita a do último post', () => {
+  const state = emptyState();
+  const umaHoraAtras = new Date(NOW.getTime() - 60 * 60 * 1000).toISOString();
+  const ontem = new Date(NOW.getTime() - 26 * 60 * 60 * 1000).toISOString();
+  state.posted['71'] = { postedAt: umaHoraAtras, price: 50, title: 'Fone A', category: 'fone de ouvido' };
+  state.posted['72'] = { postedAt: umaHoraAtras, price: 40, title: 'Fone B', category: 'fone de ouvido' };
+  state.posted['73'] = { postedAt: ontem, price: 30, title: 'Mochila X', category: 'mochila' };
+  const { blockedCategories, avoidCategories } = diversitySets(state, NOW);
+  assert.deepEqual([...blockedCategories], ['fone de ouvido']);
+  assert.deepEqual([...avoidCategories], ['fone de ouvido']);
 });

@@ -1,32 +1,38 @@
 /**
  * Scoring de ofertas — função pura, testável, sem I/O.
- * Score 0–100: desconto (até 40) + comissão (até 25) + vendas (até 20)
+ * Score 0–100: desconto (até 35) + comissão (até 20) + vendas (até 30)
  * + avaliação (até 15). Limiar mínimo 60 para entrar na fila.
  *
  * Reimplementado do zero a partir do desenho (pesos documentados na
  * auditoria). Nenhum código copiado dos repos auditados.
+ *
+ * PESOS 2026-12-10 (regra do Fábio: "o piloto está buscando O QUE VENDE?"):
+ * vendas valem 30 (antes 20) — velocidade de vendas e compra por impulso
+ * pesam mais que desconto puro; desconto 35 (antes 40), comissão 20
+ * (antes 25), avaliação 15. O piso de qualidade NÃO muda: desconto real
+ * >= 20% e avaliação >= 4,0 continuam obrigatórios nos filtros.
  */
 import type { Offer } from './types.js';
 
 export const MIN_SCORE_DEFAULT = 60;
 
-/** Pontos pelo desconto (0–40). Escala linear até 70% de desconto. */
+/** Pontos pelo desconto (0–35). Escala linear até 70% de desconto. */
 export function discountPoints(discountPct: number): number {
   if (!Number.isFinite(discountPct) || discountPct <= 0) return 0;
-  return Math.min(40, (discountPct / 70) * 40);
+  return Math.min(35, (discountPct / 70) * 35);
 }
 
-/** Pontos pela comissão estimada em BRL (0–25). Escala logarítmica suave. */
+/** Pontos pela comissão estimada em BRL (0–20). Escala logarítmica suave. */
 export function commissionPoints(commission: number): number {
   if (!Number.isFinite(commission) || commission <= 0) return 0;
-  // R$ 0,50 -> ~4,4 pts; R$ 2 -> ~11,9; R$ 5 -> ~19,4; R$ 10+ -> 25.
-  return Math.min(25, Math.log10(commission + 1) * 25);
+  // R$ 0,50 -> ~3,5 pts; R$ 2 -> ~9,5; R$ 5 -> ~15,6; R$ 10+ -> 20.
+  return Math.min(20, Math.log10(commission + 1) * 20);
 }
 
-/** Pontos pelas vendas (0–20). Escala logarítmica: 50 vendas ~ 8 pts. */
+/** Pontos pelas vendas (0–30). Escala logarítmica: 50 vendas ~ 12,8 pts. */
 export function soldPoints(sold: number): number {
   if (!Number.isFinite(sold) || sold <= 0) return 0;
-  return Math.min(20, (Math.log10(sold + 1) / Math.log10(10001)) * 20);
+  return Math.min(30, (Math.log10(sold + 1) / Math.log10(10001)) * 30);
 }
 
 /** Pontos pela avaliação (0–15). Só avaliações >= 4.0 pontuam. */

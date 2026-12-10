@@ -11,26 +11,26 @@ import {
   soldPoints,
 } from '../dist/scoring.js';
 
-test('desconto: 0% = 0, 35% = 20, 70% = 40 (teto), 100% continua 40', () => {
+test('desconto: 0% = 0, 35% = 17,5, 70% = 35 (teto), 100% continua 35', () => {
   assert.equal(discountPoints(0), 0);
-  assert.equal(discountPoints(35), 20);
-  assert.equal(discountPoints(70), 40);
-  assert.equal(discountPoints(100), 40);
+  assert.equal(discountPoints(35), 17.5);
+  assert.equal(discountPoints(70), 35);
+  assert.equal(discountPoints(100), 35);
   assert.equal(discountPoints(-5), 0);
   assert.equal(discountPoints(Number.NaN), 0);
 });
 
-test('comissão: 0 = 0, R$ 0,50 ~ 4,4, R$ 5 ~ 19,4, R$ 10+ = 25 (teto)', () => {
+test('comissão: 0 = 0, R$ 0,50 ~ 3,5, R$ 5 ~ 15,6, R$ 10+ = 20 (teto)', () => {
   assert.equal(commissionPoints(0), 0);
-  assert.ok(commissionPoints(0.5) > 4 && commissionPoints(0.5) < 5);
-  assert.ok(commissionPoints(5) > 19 && commissionPoints(5) < 20);
-  assert.equal(commissionPoints(10), 25);
-  assert.equal(commissionPoints(100), 25);
+  assert.ok(commissionPoints(0.5) > 3 && commissionPoints(0.5) < 4);
+  assert.ok(commissionPoints(5) > 15 && commissionPoints(5) < 16);
+  assert.equal(commissionPoints(10), 20);
+  assert.equal(commissionPoints(100), 20);
 });
 
-test('vendas: 50 ~ 8,5 pts; 10000 = 20 (teto)', () => {
-  assert.ok(soldPoints(50) > 8 && soldPoints(50) < 9);
-  assert.equal(soldPoints(10000), 20);
+test('vendas: 50 ~ 12,8 pts; 10000 = 30 (teto)', () => {
+  assert.ok(soldPoints(50) > 12 && soldPoints(50) < 13);
+  assert.equal(soldPoints(10000), 30);
   assert.equal(soldPoints(0), 0);
 });
 

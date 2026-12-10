@@ -90,9 +90,15 @@ export function recordPrice(
 
 /** Marca uma oferta como postada (posted + histórico + contador do dia).
  *  Guarda também o título, para o dedup por título valer contra posts
- *  antigos (antes só valia contra a fila viva). */
+ *  antigos (antes só valia contra a fila viva), e a categoria, para a
+ *  regra de diversidade (máx. 2 posts da mesma categoria por dia). */
 export function markPosted(state: PilotState, offer: Offer, at = new Date().toISOString()): void {
-  state.posted[offer.itemId] = { postedAt: at, price: offer.price, title: offer.title };
+  state.posted[offer.itemId] = {
+    postedAt: at,
+    price: offer.price,
+    title: offer.title,
+    category: offer.category ?? offer.keyword ?? '',
+  };
   recordPrice(state, offer.itemId, offer.price, at);
   resetDailyCounterIfNeeded(state, new Date(at));
   state.postsToday.count += 1;

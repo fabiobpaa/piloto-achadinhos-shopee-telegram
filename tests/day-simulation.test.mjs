@@ -86,11 +86,21 @@ const TITULOS = [
 /** Pool simulado: 40 ofertas fortes (passam filtro+score) e 20 fracas (não passam). */
 function buildPool() {
   const rand = mulberry32(20261209);
+  // Categorias variadas (20): a regra de diversidade (máx. 2 por categoria
+  // na fila e por dia) precisa de um pool realista — um pool de categoria
+  // única travaria o dia em 2 posts, o que não representa a operação real.
+  const CATEGORIAS = [
+    'garrafa térmica', 'fone de ouvido', 'iluminação', 'mochila', 'fitness',
+    'cozinha', 'beleza', 'smartwatch', 'organizador', 'eletrônicos',
+    'panela', 'tênis', 'casa', 'café', 'ferramentas',
+    'pet', 'decoração', 'livros', 'papelaria', 'brinquedos',
+  ];
   const pool = [];
   for (let i = 0; i < 40; i++) {
     const price = 50 + Math.floor(rand() * 250);
     const rate = 10 + Math.floor(rand() * 6);
     const originalPrice = Math.round(price / (1 - (0.4 + rand() * 0.2)));
+    const categoria = CATEGORIAS[i % CATEGORIAS.length];
     pool.push(makeOffer({
       itemId: String(1000 + i),
       title: TITULOS[i],
@@ -101,6 +111,8 @@ function buildPool() {
       sold: 1000 + Math.floor(rand() * 19000),
       commissionRate: rate,
       commission: Math.round(((price * rate) / 100) * 100) / 100,
+      keyword: categoria,
+      category: categoria,
     }));
   }
   for (let i = 0; i < 20; i++) {
