@@ -65,39 +65,22 @@
       "price": 218,
       "title": "JIOYE Smartwatch Relogio Chamada Bluetooth à Prova d'Água Fitness Esporte Relógio Smartwatch Redondo",
       "category": "smartwatch"
+    },
+    "58252533641": {
+      "postedAt": "2026-12-10T15:59:55.001Z",
+      "price": 124,
+      "title": "ZL02 Relógio Inteligente Smartwatch Relogio Relógio Smartwatch Feminino à Prova d'Água Frete Grátis",
+      "category": "smartwatch"
     }
   },
-  "queue": [
-    {
-      "id": "shopee:58252533641",
-      "source": "shopee",
-      "itemId": "58252533641",
-      "title": "ZL02 Relógio Inteligente Smartwatch Relogio Relógio Smartwatch Feminino à Prova d'Água Frete Grátis",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81ztc-mjezcx59qtc355",
-      "price": 124,
-      "originalPrice": 124,
-      "discountPct": 54,
-      "rating": 4.8,
-      "sold": 576,
-      "commissionRate": 18,
-      "commission": 22.32,
-      "affiliateUrl": "https://s.shopee.com.br/2gDNlTlQdC",
-      "keyword": "smartwatch",
-      "category": "smartwatch",
-      "score": 80,
-      "firstSeenAt": "2026-12-10T15:56:50.416Z",
-      "lastPrice": 124,
-      "lastCheckedAt": "2026-12-10T15:56:50.416Z",
-      "sourceDetail": "api"
-    }
-  ],
+  "queue": [],
   "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-10",
-    "count": 11
+    "count": 12
   },
-  "lastRunAt": "2026-12-10T15:56:43.509Z",
+  "lastRunAt": "2026-12-10T15:59:55.001Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -164,7 +147,13 @@
         "price": 218,
         "at": "2026-12-10T15:56:43.509Z"
       }
+    ],
+    "58252533641": [
+      {
+        "price": 124,
+        "at": "2026-12-10T15:59:55.001Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-10T15:58:43.509Z"
+  "nextPostAfter": "2026-12-10T16:01:55.001Z"
 }
