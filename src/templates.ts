@@ -89,6 +89,23 @@ export function offerLink(offer: Offer): string {
     : offer.affiliateUrl;
 }
 
+/**
+ * Hashtags do post (SEO/busca dentro do Telegram): no Telegram, posts de
+ * canal com hashtag são encontráveis pela busca e a hashtag é clicável.
+ * Fixas do canal + 1 derivada da keyword (só letras/números, sem acento).
+ * Nenhuma hashtag inventa produto, preço ou desconto — só o canal e o tema.
+ */
+export function offerHashtags(offer: Offer): string {
+  const tags = ['#ofertas', '#shopee', '#achadinhos', '#desconto'];
+  const kw = (offer.keyword ?? '')
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '');
+  if (kw !== '' && !tags.includes(`#${kw}`)) tags.push(`#${kw}`);
+  return tags.join(' ');
+}
+
 function isHttpUrl(url: string): boolean {
   return /^https?:\/\//i.test(url);
 }
@@ -112,9 +129,10 @@ export function formatOfferMessage(
   const link = offerLink(offer);
 
   // O título é a única parte flexível: encolhe até a legenda caber.
-  let titleBudget = 180;
+  // (for com fim garantido: o while antigo com Math.max(40, …) podia
+  // repetir para sempre com o mesmo titleBudget se nada coubesse.)
   let caption = '';
-  while (titleBudget >= 40) {
+  for (const titleBudget of [180, 150, 120, 90, 60, 40]) {
     const lines: string[] = [];
     lines.push(`<b>${escapeHtml(hook)}</b>`);
     lines.push('');
@@ -134,9 +152,10 @@ export function formatOfferMessage(
     if (social.length > 0) lines.push(social.join(' · '));
     lines.push('');
     lines.push(`${BRAND_VERIFIED_SEAL} · Preço verificado antes do envio · pode mudar na loja`);
+    lines.push('');
+    lines.push(offerHashtags(offer));
     caption = lines.join('\n');
     if (caption.length <= maxLength) break;
-    titleBudget = Math.max(40, titleBudget - 30);
   }
   // Último recurso: corta a legenda no limite (nunca estoura o do Telegram).
   if (caption.length > TELEGRAM_CAPTION_LIMIT) {

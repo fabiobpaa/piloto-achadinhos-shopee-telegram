@@ -161,3 +161,87 @@ test('ShopeeApiError carrega o status HTTP', () => {
   assert.equal(err.status, 500);
   assert.equal(err.name, 'ShopeeApiError');
 });
+
+test('retry: erro [10000] transitório é retentado até dar certo (3 tentativas)', async () => {
+  const original = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async () => {
+    calls += 1;
+    if (calls < 3) {
+      return new Response(JSON.stringify({ errors: [{ message: 'error [10000]: System Error' }] }), {
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+    return new Response(
+      JSON.stringify({ data: { productOfferV2: { nodes: [{ itemId: '7', productName: 'Fone', priceMin: 50, priceMax: 100, priceDiscountRate: 50, sales: 100, ratingStar: 4.5, offerLink: 'https://shopee.com.br/x' }] } } }),
+      { headers: { 'Content-Type': 'application/json' } },
+    );
+  };
+  try {
+    const client = new ShopeeClient(CFG_COM_CREDS);
+    const offers = await client.searchOffers('fone');
+    assert.equal(calls, 3, 'duas falhas [10000] + 1 sucesso');
+    assert.equal(offers.length, 1);
+    assert.equal(offers[0].itemId, '7');
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
+test('sem retry: erro [10020] de auth falha na 1ª tentativa', async () => {
+  const original = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async () => {
+    calls += 1;
+    return new Response(JSON.stringify({ errors: [{ message: 'error [10020]: Invalid Credential' }] }), {
+      headers: { 'Content-Type': 'application/json' },
+    });
+  };
+  try {
+    const client = new ShopeeClient(CFG_COM_CREDS);
+    await assert.rejects(() => client.searchOffers('fone'), /10020/);
+    assert.equal(calls, 1, 'auth não retenta');
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
+test('retry: HTTP 500 é transitório; HTTP 400 não retenta', async () => {
+  const original = globalThis.fetch;
+  let calls500 = 0;
+  globalThis.fetch = async () => {
+    calls500 += 1;
+    if (calls500 < 2) return new Response('erro', { status: 500 });
+    return new Response(JSON.stringify({ data: { productOfferV2: { nodes: [] } } }), {
+      headers: { 'Content-Type': 'application/json' },
+    });
+  };
+  try {
+    const client = new ShopeeClient(CFG_COM_CREDS);
+    assert.deepEqual(await client.searchOffers('fone'), []);
+    assert.equal(calls500, 2, '500 retenta 1 vez e dá certo');
+  } finally {
+    globalThis.fetch = original;
+  }
+  let calls400 = 0;
+  globalThis.fetch = async () => {
+    calls400 += 1;
+    return new Response('bad request', { status: 400 });
+  };
+  try {
+    const client = new ShopeeClient(CFG_COM_CREDS);
+    await assert.rejects(() => client.searchOffers('fone'), /HTTP 400/);
+    assert.equal(calls400, 1, '400 não retenta');
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
+test('isTransientShopeeError classifica [10000]/5xx/rede como transitório e 10020/4xx como não', async () => {
+  const { isTransientShopeeError } = await import('../dist/shopee.js');
+  assert.equal(isTransientShopeeError(new ShopeeApiError('Shopee Open API erro GraphQL: error [10000]: System Error')), true);
+  assert.equal(isTransientShopeeError(new ShopeeApiError('Shopee Open API erro GraphQL: error [10020]: Invalid Credential')), false);
+  assert.equal(isTransientShopeeError(new ShopeeApiError('HTTP 500', 500)), true);
+  assert.equal(isTransientShopeeError(new ShopeeApiError('HTTP 400', 400)), false);
+  assert.equal(isTransientShopeeError(new TypeError('fetch failed')), true);
+});

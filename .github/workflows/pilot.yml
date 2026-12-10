@@ -13,6 +13,11 @@
 #
 # O cron do GitHub usa UTC. 15 min é o intervalo do piloto; o scheduler
 # interno (janela 09–22h America/Sao_Paulo, teto 20/dia) decide se posta.
+#
+# ATENÇÃO 2026-12-10: o cron do GitHub NUNCA disparou sozinho (0 runs com
+# event=schedule até 11:31, workflow ativo). Garantia: scripts/watchdog-
+# dispatch.sh, rodado por cron na VM a cada 15 min (2,17,32,47), dispara
+# workflow_dispatch só se nenhum ciclo rodou nos últimos 25 min.
 
 name: pilot-shopee-telegram
 
@@ -21,6 +26,11 @@ on:
     - cron: '*/15 * * * *' # ciclo do piloto
     - cron: '0 9 * * 0' # health-check semanal (domingo 09:00 UTC = 06:00 -03)
   workflow_dispatch: # execução manual (para testes)
+    inputs:
+      keyword:
+        description: 'Keyword para buscar neste ciclo (vazio = rodízio automático)'
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -31,10 +41,14 @@ jobs:
     if: github.event_name != 'schedule' || github.event.schedule == '*/15 * * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # contents: write SÓ para persistir data/state.json (dedup/contadores).
+    permissions:
+      contents: write
     env:
       TZ: America/Sao_Paulo
       DRY_RUN: 'false'
       POSTING_ENABLED: 'true'
+      PILOT_KEYWORD: ${{ inputs.keyword }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       TELEGRAM_ADMIN_IDS: ${{ secrets.TELEGRAM_ADMIN_IDS }}
@@ -43,6 +57,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Histórico completo: o passo de persistir o estado faz rebase/push.
+          fetch-depth: 0
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
@@ -63,6 +80,21 @@ jobs:
 
       - name: Rodar um ciclo do piloto
         run: node dist/run.js --once
+
+      # CORREÇÃO 2026-12-10: o runner é efêmero — sem este passo, o
+      # data/state.json morria com o runner e dedup/contador do dia/
+      # intervalo entre posts nunca funcionavam (o rodízio de keyword
+      # ficava travado e a mesma oferta podia ser repostada todo ciclo).
+      # O commit de estado NÃO dispara o workflow (só schedule/dispatch).
+      - name: Persistir estado do piloto (dedup/contadores)
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/state.json
+          if git diff --cached --quiet; then echo "Estado sem mudanças."; exit 0; fi
+          git commit -m "chore: estado do piloto $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push origin main || { git fetch origin main && git rebase origin/main && git push origin main; } || echo "::warning::Não consegui persistir o estado; o próximo ciclo recomeça do último estado commitado."
 
   health-check:
     # Roda SÓ no cron semanal. Valida o token sem postar nada (getMe) e

@@ -34,11 +34,21 @@ import type { Offer, OfferSender, RunCycleOptions, RunCycleResult } from './type
 export const DEFAULT_KEYWORDS_PATH = resolve('data/keywords.json');
 export const DEFAULT_MANUAL_LINKS_PATH = resolve('data/manual-links.json');
 
-/** Escolhe a keyword do ciclo por rodízio (dia + nº de posts do dia). */
+/**
+ * Escolhe a keyword do ciclo por rodízio (dia + hora + nº de posts do dia).
+ *
+ * CORREÇÃO 2026-12-10: o rodízio antigo usava só (dia + posts do dia).
+ * Como o estado não persistia entre execuções do GitHub Actions, os posts
+ * do dia eram sempre 0 e TODOS os ciclos buscavam a mesma keyword
+ * ("brinquedos") — cujas 50 ofertas eram todas descartadas pelos filtros.
+ * A hora entra no rodízio para a keyword mudar a cada hora mesmo sem
+ * estado persistido; os posts do dia continuam variando dentro da hora.
+ */
 export function pickKeyword(keywords: string[], statePostsToday: number, now = new Date()): string {
   if (keywords.length === 0) return 'achadinhos';
   const dayNumber = Math.floor(now.getTime() / (24 * 60 * 60 * 1000));
-  return keywords[(dayNumber + statePostsToday) % keywords.length];
+  const hour = now.getHours();
+  return keywords[(dayNumber * 24 + hour + statePostsToday) % keywords.length];
 }
 
 /** Filtros de qualidade do piloto (config). Devolve o motivo do descarte ou null. */
@@ -286,11 +296,17 @@ async function tryPostOffer(
   return 'posted';
 }
 
-/** Ponto de entrada CLI: `node dist/run.js --once [--dry-run]`. */
+/**
+ * Ponto de entrada CLI: `node dist/run.js --once [--dry-run]`.
+ * PILOT_KEYWORD (env, vindo do input `keyword` do workflow_dispatch)
+ * força a keyword deste ciclo — para testar uma keyword específica sem
+ * esperar o rodízio. Vazio = rodízio automático.
+ */
 export function main(argv: string[] = process.argv.slice(2)): Promise<RunCycleResult> {
   const once = argv.includes('--once');
   const dryRun = argv.includes('--dry-run') ? true : undefined;
-  return runCycle({ once, dryRun, sender: resolveSender(defaultConfig, dryRun) });
+  const keyword = process.env.PILOT_KEYWORD?.trim() || undefined;
+  return runCycle({ once, dryRun, keyword, sender: resolveSender(defaultConfig, dryRun) });
 }
 
 /**

@@ -92,3 +92,25 @@ test('truncate encurta com reticências e não estoura o máximo', () => {
   assert.equal(truncate('abc', 10), 'abc');
   assert.equal(truncate('  a   b  ', 10), 'a b');
 });
+
+test('hashtags: todo post traz #ofertas #shopee #achadinhos #desconto + tag da keyword', () => {
+  const msg = formatOfferMessage(makeOffer({ keyword: 'fone de ouvido' }));
+  assert.ok(msg.caption.includes('#ofertas'), 'tag fixa ofertas');
+  assert.ok(msg.caption.includes('#shopee'), 'tag fixa shopee');
+  assert.ok(msg.caption.includes('#achadinhos'), 'tag fixa achadinhos');
+  assert.ok(msg.caption.includes('#desconto'), 'tag fixa desconto');
+  assert.ok(msg.caption.includes('#fonedeouvido'), 'tag da keyword sem espaço nem acento');
+  // Sem duplicata quando a keyword já é uma tag fixa.
+  const repetida = formatOfferMessage(makeOffer({ keyword: 'achadinhos' }));
+  assert.equal(repetida.caption.match(/#achadinhos/g)?.length, 1, 'sem hashtag duplicada');
+  // A queda de preço também carrega as hashtags.
+  const queda = formatPriceDropMessage(makeOffer({ keyword: 'cozinha' }), 100);
+  assert.ok(queda.caption.includes('#cozinha'), 'hashtag da keyword no repost');
+});
+
+test('hashtags não estouram o limite: legenda gigante continua <= 1024', () => {
+  const gigante = makeOffer({ title: 'Palavra '.repeat(200), keyword: 'utilidades para casa' });
+  const msg = formatOfferMessage(gigante);
+  assert.ok(msg.caption.length <= TELEGRAM_CAPTION_LIMIT, `legenda com ${msg.caption.length} caracteres`);
+  assert.ok(msg.caption.includes('#utilidadesparacasa'), 'hashtag sobrevive ao encurtamento');
+});

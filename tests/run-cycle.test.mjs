@@ -243,3 +243,17 @@ test('resolveSender: só devolve sender com postagem ligada, sem dry-run, token 
   assert.equal(resolveSender(testConfig(), true), undefined, 'override --dry-run bloqueia');
   assert.equal(typeof resolveSender(testConfig({ DRY_RUN: 'true' }), false), 'function');
 });
+
+test('pickKeyword roda por hora: mesma keyword travada era o bug de 2026-12-10', async () => {
+  const { pickKeyword } = await import('../dist/run.js');
+  const kws = ['a', 'b', 'c', 'd', 'e'];
+  const base = new Date(Date.UTC(2026, 11, 10, 12, 0, 0));
+  // Sem estado persistido (0 posts), a keyword muda com a hora.
+  const h12 = pickKeyword(kws, 0, base);
+  const h13 = pickKeyword(kws, 0, new Date(Date.UTC(2026, 11, 10, 13, 0, 0)));
+  assert.notEqual(h12, h13, 'a keyword tem que mudar de uma hora para outra');
+  // Determinístico e dentro da lista.
+  assert.equal(pickKeyword(kws, 0, base), h12);
+  assert.ok(kws.includes(h12));
+  assert.equal(pickKeyword([], 0, base), 'achadinhos');
+});

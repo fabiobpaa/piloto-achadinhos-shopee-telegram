@@ -118,6 +118,35 @@ const SHORT_LINK_MUTATION = `
   }
 `;
 
+/**
+ * Retries da API Shopee (2026-12-10): a API devolve erro transitório
+ * `[10000] System Error` de forma intermitente — às 09:09 funcionou
+ * (50 nós), às 09:10 falhou, às 09:30 e 11:26 falhou de novo, com a
+ * mesma keyword e as mesmas credenciais. Sem retry, um ciclo inteiro
+ * morre por uma falha de segundos. Retenta só erros transitórios:
+ * [10000], HTTP 5xx e erro de rede. Erro de auth ([10020]) e 4xx NÃO
+ * retentam (não adianta insistir).
+ */
+export const SHOPEE_MAX_ATTEMPTS = 3;
+/** Backoff entre tentativas (ms): 2s, 5s. */
+export const SHOPEE_RETRY_BACKOFF_MS = [2000, 5000];
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+export function isTransientShopeeError(err: unknown): boolean {
+  const msg = err instanceof Error ? err.message : String(err);
+  // [10000] System Error — transitório, documentado na prática.
+  if (/\[10000\]/.test(msg)) return true;
+  if (err instanceof ShopeeApiError) {
+    // HTTP 5xx é transitório; 4xx e GraphQL sem [10000] (ex.: 10020) não.
+    return err.status !== undefined && err.status >= 500;
+  }
+  // Erro de rede (fetch lançou TypeError etc.) — transitório.
+  return true;
+}
+
 /** Nó bruto da API; campos variam entre versões — o mapeamento é defensivo. */
 type RawNode = Record<string, unknown>;
 
@@ -183,24 +212,42 @@ export class ShopeeClient {
 
   private async graphql<T>(query: string, variables: Record<string, unknown>): Promise<T> {
     // O body é construído ANTES dos headers: a assinatura cobre esta string exata.
+    // O timestamp é recalculado a cada tentativa: a assinatura cobre o body
+    // exato enviado naquela tentativa (o body não muda entre tentativas).
     const bodyJson = JSON.stringify({ query, variables });
-    const res = await fetch(this.cfg.shopeeGraphqlUrl, {
-      method: 'POST',
-      headers: this.headers(bodyJson),
-      body: bodyJson,
-    });
-    if (!res.ok) {
-      throw new ShopeeApiError(
-        `Shopee Open API respondeu HTTP ${res.status}: ${await res.text().then((t) => t.slice(0, 300)).catch(() => '')}`,
-        res.status,
-      );
+    let lastError: unknown = null;
+    for (let attempt = 1; attempt <= SHOPEE_MAX_ATTEMPTS; attempt++) {
+      try {
+        const res = await fetch(this.cfg.shopeeGraphqlUrl, {
+          method: 'POST',
+          headers: this.headers(bodyJson),
+          body: bodyJson,
+        });
+        if (!res.ok) {
+          throw new ShopeeApiError(
+            `Shopee Open API respondeu HTTP ${res.status}: ${await res.text().then((t) => t.slice(0, 300)).catch(() => '')}`,
+            res.status,
+          );
+        }
+        const body = (await res.json()) as { data?: T; errors?: { message: string }[] };
+        if (body.errors && body.errors.length > 0) {
+          throw new ShopeeApiError(`Shopee Open API erro GraphQL: ${body.errors.map((e) => e.message).join('; ')}`);
+        }
+        if (!body.data) throw new ShopeeApiError('Shopee Open API respondeu sem campo data.');
+        return body.data;
+      } catch (err) {
+        lastError = err;
+        const transient = isTransientShopeeError(err);
+        if (!transient || attempt === SHOPEE_MAX_ATTEMPTS) throw err;
+        const waitMs = SHOPEE_RETRY_BACKOFF_MS[attempt - 1] ?? 5000;
+        console.log(
+          `[shopee] tentativa ${attempt}/${SHOPEE_MAX_ATTEMPTS} falhou (transitório: ${err instanceof Error ? err.message : String(err)}); nova tentativa em ${waitMs}ms.`,
+        );
+        await sleep(waitMs);
+      }
     }
-    const body = (await res.json()) as { data?: T; errors?: { message: string }[] };
-    if (body.errors && body.errors.length > 0) {
-      throw new ShopeeApiError(`Shopee Open API erro GraphQL: ${body.errors.map((e) => e.message).join('; ')}`);
-    }
-    if (!body.data) throw new ShopeeApiError('Shopee Open API respondeu sem campo data.');
-    return body.data;
+    // Inalcançável na prática; o loop sempre retorna ou lança.
+    throw lastError instanceof Error ? lastError : new Error('Falha na Shopee Open API');
   }
 
   /** Mapeia um nó bruto da API para Offer (campos ausentes -> defaults seguros). */
