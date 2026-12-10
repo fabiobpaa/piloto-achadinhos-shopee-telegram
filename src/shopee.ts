@@ -1,18 +1,37 @@
 /**
  * Cliente da Shopee Open API de afiliados (Brasil) — reimplementado do zero.
  *
- * Base: documentação pública da Shopee Open API (programa de afiliados):
+ * Base: documentação pública da Shopee Affiliate Open API:
  * - Endpoint GraphQL (BR): https://open-api.affiliate.shopee.com.br/graphql
- * - Autenticação por assinatura SHA256: sign = SHA256(appId + timestamp + appSecret)
- *   enviada no header `Authorization: SHA256 <sign>` junto com `x-app-id`
- *   (nomes de header conforme a documentação pública).
- * - Query de ofertas: productOfferV2; encurtador: generateShortLink.
+ * - Autenticação por assinatura SHA256. O header tem que ser EXATAMENTE:
+ *     Authorization: SHA256 Credential={AppId}, Timestamp={Timestamp}, Signature={Signature}
+ *   com Signature = SHA256(AppId + Timestamp + Payload + Secret), onde
+ *   Payload é o body JSON completo da requisição como string, e o
+ *   Timestamp é Unix em segundos. NÃO existem headers x-app-id/x-timestamp.
+ * - Query de ofertas: productOfferV2 (listType: 0=Recomendados,
+ *   1=Maior comissão, 2=Top performance; sortType: 1=Relevância,
+ *   2=Vendidos, 3=Maior preço, 4=Menor preço, 5=Comissão).
+ *   Campos: priceMin, priceMax, priceDiscountRate, sales, ratingStar,
+ *   commissionRate, sellerCommissionRate, shopeeCommissionRate, commission,
+ *   shopId, shopName, shopType, productLink, offerLink, imageUrl,
+ *   periodStartTime, periodEndTime. commissionRate vem como string fração
+ *   (ex.: "0.0850" = 8,5%); commission é o valor estimado em R$.
+ * - Encurtador: generateShortLink(input: { originUrl, subIds }).
  *
- * LIMITAÇÃO HONESTA: o endpoint exato, os nomes exatos dos headers e os
- * campos exatos do GraphQL NÃO puderam ser verificados sem credenciais
- * (não há conta Shopee Open API ativa). O cliente foi escrito de forma
- * defensiva — aceita variações de nomes de campos na resposta — mas a
- * primeira chamada real com credenciais pode exigir ajuste de campo/header.
+ * Fonte: https://www.affiliateshopee.com.br/documentacao (espelho da
+ * documentação pública da Shopee; a página se declara não oficial, baseada
+ * na documentação pública — fonte oficial affiliate.shopee.com.br).
+ * O código 10020 (Invalid Credential) é o erro de autenticação documentado.
+ *
+ * HISTÓRICO: em 2026-12-10 o piloto devolveu 10020 com credenciais válidas
+ * (runs 48539937419 e 48541102110) porque o cliente assinava
+ * SHA256(appId + timestamp + secret) — sem o Payload — e enviava
+ * `Authorization: SHA256 <sign>` + x-app-id/x-timestamp. A correção acima
+ * (auth exata + Payload na assinatura) foi aplicada em 2026-12-10.
+ *
+ * O mapeamento de nós continua defensivo: aceita os nomes antigos
+ * (price/originalPrice/discount) e os documentados (priceMin/priceMax/
+ * priceDiscountRate), para não quebrar se a API devolver variação.
  * Sem credenciais, todas as funções falham de forma limpa com erro
  * explicativo. NUNCA são devolvidas ofertas falsas/demo.
  *
@@ -44,9 +63,18 @@ export class ShopeeApiError extends Error {
   }
 }
 
-/** Assinatura SHA256 da Shopee Open API: SHA256(appId + timestamp + secret). */
-export function buildSignature(appId: string, timestamp: number, appSecret: string): string {
-  return createHash('sha256').update(`${appId}${timestamp}${appSecret}`).digest('hex');
+/**
+ * Assinatura SHA256 da Shopee Affiliate Open API:
+ * SHA256(appId + timestamp + payload + appSecret), onde payload é o body
+ * JSON completo da requisição como string, sem espaços extras.
+ */
+export function buildSignature(appId: string, timestamp: number, payload: string, appSecret: string): string {
+  return createHash('sha256').update(`${appId}${timestamp}${payload}${appSecret}`).digest('hex');
+}
+
+/** Header Authorization exato exigido pela API (3 componentes, separados por vírgula). */
+export function buildAuthHeader(appId: string, timestamp: number, signature: string): string {
+  return `SHA256 Credential=${appId}, Timestamp=${timestamp}, Signature=${signature}`;
 }
 
 /** Timestamp Unix em segundos (a API usa segundos, não milissegundos). */
@@ -55,21 +83,28 @@ export function unixTimestampSeconds(now = new Date()): number {
 }
 
 const PRODUCT_OFFER_QUERY = `
-  query ProductOfferV2($keyword: String, $page: Int, $limit: Int) {
-    productOfferV2(keyword: $keyword, page: $page, limit: $limit) {
+  query ProductOfferV2($keyword: String, $listType: Int, $sortType: Int, $itemId: Int, $page: Int, $limit: Int) {
+    productOfferV2(keyword: $keyword, listType: $listType, sortType: $sortType, itemId: $itemId, page: $page, limit: $limit) {
       nodes {
         itemId
         productName
-        imageUrl
-        price
-        originalPrice
-        discount
-        commissionRate
-        sales
-        ratingStar
-        shopName
         productLink
         offerLink
+        imageUrl
+        priceMin
+        priceMax
+        priceDiscountRate
+        sales
+        ratingStar
+        commissionRate
+        sellerCommissionRate
+        shopeeCommissionRate
+        commission
+        shopId
+        shopName
+        shopType
+        periodStartTime
+        periodEndTime
       }
     }
   }
@@ -77,7 +112,7 @@ const PRODUCT_OFFER_QUERY = `
 
 const SHORT_LINK_MUTATION = `
   mutation GenerateShortLink($originUrl: String!, $subIds: [String]) {
-    generateShortLink(originUrl: $originUrl, subIds: $subIds) {
+    generateShortLink(input: { originUrl: $originUrl, subIds: $subIds }) {
       shortLink
     }
   }
@@ -105,6 +140,16 @@ function toBRL(value: number, originalValue: number): { price: number; originalP
   return { price: value, originalPrice: originalValue };
 }
 
+/**
+ * Normaliza uma taxa que pode vir como fração (0.085 = 8,5%) ou como
+ * percentual (8.5 = 8,5%). A API documenta commissionRate como string
+ * fração ("0.0850"); clientes antigos usavam percentual.
+ */
+function toPercent(rate: number): number {
+  if (rate > 0 && rate < 1) return rate * 100;
+  return rate;
+}
+
 export class ShopeeClient {
   private readonly cfg: PilotConfig;
 
@@ -118,23 +163,28 @@ export class ShopeeClient {
     }
   }
 
-  private headers(): Record<string, string> {
+  /**
+   * Headers da requisição. A assinatura é calculada SOBRE o body JSON exato
+   * que será enviado — por isso recebe bodyJson. Só existe o header
+   * Authorization no formato documentado (sem x-app-id/x-timestamp).
+   */
+  private headers(bodyJson: string): Record<string, string> {
     this.requireCredentials();
     const timestamp = unixTimestampSeconds();
-    const sign = buildSignature(this.cfg.shopeeAppId, timestamp, this.cfg.shopeeAppSecret);
+    const sign = buildSignature(this.cfg.shopeeAppId, timestamp, bodyJson, this.cfg.shopeeAppSecret);
     return {
       'Content-Type': 'application/json',
-      'x-app-id': this.cfg.shopeeAppId,
-      'x-timestamp': String(timestamp),
-      Authorization: `SHA256 ${sign}`,
+      Authorization: buildAuthHeader(this.cfg.shopeeAppId, timestamp, sign),
     };
   }
 
   private async graphql<T>(query: string, variables: Record<string, unknown>): Promise<T> {
+    // O body é construído ANTES dos headers: a assinatura cobre esta string exata.
+    const bodyJson = JSON.stringify({ query, variables });
     const res = await fetch(this.cfg.shopeeGraphqlUrl, {
       method: 'POST',
-      headers: this.headers(),
-      body: JSON.stringify({ query, variables }),
+      headers: this.headers(bodyJson),
+      body: bodyJson,
     });
     if (!res.ok) {
       throw new ShopeeApiError(
@@ -156,18 +206,26 @@ export class ShopeeClient {
     const title = str(node.productName ?? node.name ?? node.title);
     if (!itemId || !title) return null;
 
-    const rawPrice = num(node.price ?? node.minPrice);
-    const rawOriginal = num(node.originalPrice ?? node.maxPrice ?? node.price);
+    // Preço documentado: priceMin (menor preço) / priceMax (maior preço).
+    // Fallbacks para os nomes antigos (price/originalPrice/minPrice/maxPrice).
+    const rawPrice = num(node.priceMin ?? node.price ?? node.minPrice);
+    const rawOriginal = num(node.priceMax ?? node.originalPrice ?? node.maxPrice ?? node.price ?? node.minPrice);
     const { price, originalPrice } = toBRL(rawPrice, rawOriginal);
     const original = originalPrice > price ? originalPrice : price;
+    const rate = toPercent(num(node.priceDiscountRate ?? node.discount));
     const discountPct =
-      num(node.discount) > 0
-        ? num(node.discount)
+      rate > 0
+        ? Math.round(rate)
         : original > 0 && price < original
           ? Math.round(((original - price) / original) * 100)
           : 0;
-    const commissionRate = num(node.commissionRate ?? node.commission);
-    const commission = (price * commissionRate) / 100;
+    // commissionRate documentada como fração ("0.0850"); commission é o valor em R$.
+    const commissionRate = toPercent(num(node.commissionRate));
+    const commissionValue = num(node.commission);
+    const commission =
+      commissionValue > 0
+        ? commissionValue
+        : Math.round(((price * commissionRate) / 100) * 100) / 100;
     const now = new Date().toISOString();
     const affiliateUrl = str(node.offerLink ?? node.productLink ?? node.affiliateUrl ?? node.url);
 
@@ -183,7 +241,7 @@ export class ShopeeClient {
       rating: num(node.ratingStar ?? node.rating ?? node.rating_star, 0),
       sold: Math.round(num(node.sales ?? node.sold ?? node.historicalSold)),
       commissionRate,
-      commission: Math.round(commission * 100) / 100,
+      commission,
       affiliateUrl,
       keyword,
       category,
@@ -197,13 +255,15 @@ export class ShopeeClient {
 
   /**
    * Busca ofertas por palavra-chave (página 1-based, até 50 por página).
-   * Lança ShopeeCredentialsError sem credenciais; nunca devolve dados falsos.
+   * listType 0=Recomendados, sortType 1=Relevância (padrões neutros, iguais
+   * ao comportamento anterior, que não ordenava). Lança
+   * ShopeeCredentialsError sem credenciais; nunca devolve dados falsos.
    */
-  async searchOffers(keyword: string, page = 1, limit = 50): Promise<Offer[]> {
+  async searchOffers(keyword: string, page = 1, limit = 50, listType = 0, sortType = 1): Promise<Offer[]> {
     this.requireCredentials();
     const data = await this.graphql<{ productOfferV2?: { nodes?: RawNode[] } }>(
       PRODUCT_OFFER_QUERY,
-      { keyword, page, limit },
+      { keyword, listType, sortType, page, limit },
     );
     const nodes = data.productOfferV2?.nodes ?? [];
     const offers: Offer[] = [];
@@ -220,9 +280,17 @@ export class ShopeeClient {
    */
   async getOffer(itemId: string, keyword = ''): Promise<Offer | null> {
     this.requireCredentials();
+    const numericId = Number(itemId);
     const data = await this.graphql<{ productOfferV2?: { nodes?: RawNode[] } }>(
       PRODUCT_OFFER_QUERY,
-      { keyword, page: 1, limit: 50 },
+      {
+        keyword,
+        listType: 0,
+        sortType: 1,
+        itemId: Number.isFinite(numericId) ? Math.trunc(numericId) : undefined,
+        page: 1,
+        limit: 50,
+      },
     );
     const nodes = data.productOfferV2?.nodes ?? [];
     const node = nodes.find((n) => str(n.itemId ?? n.itemid ?? n.id) === itemId);
