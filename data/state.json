@@ -95,6 +95,12 @@
       "price": 99.99,
       "title": "INOVA Caixa De Som Bluetooth Tws Estéreo Alta Hifi Longa Duração IPX6 Speaker Portátil Som Potente Casa Caixa Som P2 FM",
       "category": "caixa de som bluetooth"
+    },
+    "58262951319": {
+      "postedAt": "2026-12-10T18:40:01.839Z",
+      "price": 49.99,
+      "title": "H'Maston H007 Caixinha De Som Bluetooth Caixa De Som Bluetooth Portátil Caixa Som Caixa Bluetooth Caixa De Som Pequena",
+      "category": "caixa de som bluetooth"
     }
   },
   "queue": [
@@ -141,37 +147,15 @@
       "lastPrice": 59.88,
       "lastCheckedAt": "2026-12-10T16:40:04.636Z",
       "sourceDetail": "api"
-    },
-    {
-      "id": "shopee:58262951319",
-      "source": "shopee",
-      "itemId": "58262951319",
-      "title": "H'Maston H007 Caixinha De Som Bluetooth Caixa De Som Bluetooth Portátil Caixa Som Caixa Bluetooth Caixa De Som Pequena",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lk-mrv2c7fd84xw31",
-      "price": 49.99,
-      "originalPrice": 49.99,
-      "discountPct": 44,
-      "rating": 4.9,
-      "sold": 253,
-      "commissionRate": 6,
-      "commission": 2.9994,
-      "affiliateUrl": "https://s.shopee.com.br/20xh3IBSML",
-      "keyword": "caixa de som bluetooth",
-      "category": "caixa de som bluetooth",
-      "score": 66,
-      "firstSeenAt": "2026-12-10T17:10:12.659Z",
-      "lastPrice": 49.99,
-      "lastCheckedAt": "2026-12-10T17:10:12.659Z",
-      "sourceDetail": "api"
     }
   ],
-  "failures": 1,
+  "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-10",
-    "count": 16
+    "count": 17
   },
-  "lastRunAt": "2026-12-10T18:10:03.869Z",
+  "lastRunAt": "2026-12-10T18:40:01.839Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -268,7 +252,13 @@
         "price": 99.99,
         "at": "2026-12-10T17:39:59.618Z"
       }
+    ],
+    "58262951319": [
+      {
+        "price": 49.99,
+        "at": "2026-12-10T18:40:01.839Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-10T18:22:59.618Z"
+  "nextPostAfter": "2026-12-10T19:09:01.839Z"
 }
