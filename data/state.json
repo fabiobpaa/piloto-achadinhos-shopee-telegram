@@ -89,31 +89,15 @@
       "price": 79.9,
       "title": "Kit Jogo de Lençol 4 Peças Percal 400 Fios Toque Macio Jogo de Lençol Casal Queen Size/ King Size",
       "category": "jogo de lençol"
+    },
+    "19199870733": {
+      "postedAt": "2026-12-10T17:39:59.618Z",
+      "price": 99.99,
+      "title": "INOVA Caixa De Som Bluetooth Tws Estéreo Alta Hifi Longa Duração IPX6 Speaker Portátil Som Potente Casa Caixa Som P2 FM",
+      "category": "caixa de som bluetooth"
     }
   },
   "queue": [
-    {
-      "id": "shopee:19199870733",
-      "source": "shopee",
-      "itemId": "19199870733",
-      "title": "INOVA Caixa De Som Bluetooth Tws Estéreo Alta Hifi Longa Duração IPX6 Speaker Portátil Som Potente Casa Caixa Som P2 FM",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ma-mntlub0nek1tc4",
-      "price": 99.99,
-      "originalPrice": 99.99,
-      "discountPct": 54,
-      "rating": 4.9,
-      "sold": 1742,
-      "commissionRate": 7.000000000000001,
-      "commission": 6.9993,
-      "affiliateUrl": "https://s.shopee.com.br/W8tGXHAPG",
-      "keyword": "caixa de som bluetooth",
-      "category": "caixa de som bluetooth",
-      "score": 83,
-      "firstSeenAt": "2026-12-10T17:10:12.660Z",
-      "lastPrice": 99.99,
-      "lastCheckedAt": "2026-12-10T17:10:12.660Z",
-      "sourceDetail": "api"
-    },
     {
       "id": "shopee:58212386832",
       "source": "shopee",
@@ -185,9 +169,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-10",
-    "count": 15
+    "count": 16
   },
-  "lastRunAt": "2026-12-10T17:10:05.796Z",
+  "lastRunAt": "2026-12-10T17:39:59.618Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -278,7 +262,13 @@
         "price": 79.9,
         "at": "2026-12-10T16:39:59.688Z"
       }
+    ],
+    "19199870733": [
+      {
+        "price": 99.99,
+        "at": "2026-12-10T17:39:59.618Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-10T17:10:59.688Z"
+  "nextPostAfter": "2026-12-10T18:22:59.618Z"
 }
