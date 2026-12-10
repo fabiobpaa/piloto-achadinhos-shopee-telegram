@@ -127,7 +127,10 @@ function num(v: unknown, fallback = 0): number {
 }
 
 function str(v: unknown, fallback = ''): string {
-  return typeof v === 'string' ? v : fallback;
+  if (typeof v === 'string') return v;
+  // A API devolve IDs numéricos (itemId, shopId) — sem isso todo nó era descartado.
+  if (typeof v === 'number' && Number.isFinite(v)) return String(v);
+  return fallback;
 }
 
 /** A API pode devolver preços em centavos (ex.: 1990 = R$ 19,90). Heurística: valores >= 10000 com originalPrice proporcional são centavos. */
@@ -266,11 +269,7 @@ export class ShopeeClient {
       { keyword, listType, sortType, page, limit },
     );
     const nodes = data.productOfferV2?.nodes ?? [];
-    // TEMP-DEBUG: visibilidade da resposta bruta para diagnosticar 0 ofertas.
-    console.log(`[piloto] Shopee bruto: keyword="${keyword}" nodes=${nodes.length} chaves=${nodes.length > 0 ? Object.keys(nodes[0]).join(',') : '(nenhum)'}`);
-    if (nodes.length > 0) {
-      console.log(`[piloto] Shopee bruto amostra: ${JSON.stringify(nodes[0]).slice(0, 600)}`);
-    }
+    console.log(`[piloto] Shopee bruto: keyword="${keyword}" nodes=${nodes.length}`);
     const offers: Offer[] = [];
     for (const node of nodes) {
       const offer = this.mapNode(node, keyword, keyword);
