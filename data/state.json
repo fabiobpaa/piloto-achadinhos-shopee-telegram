@@ -4,6 +4,11 @@
       "postedAt": "2026-12-10T14:42:32.721Z",
       "price": 58.89,
       "title": "SPOETRY M16 Fone de ouvido Bluetooth Fone de ouvido sem fio Fone de ouvido Bluetooth com redução de ruído estéreo"
+    },
+    "22994974526": {
+      "postedAt": "2026-12-10T15:12:31.378Z",
+      "price": 61.97,
+      "title": "Garrafa Termica De Café Aladdin 1L Garrafa De Café Termica Aladdin 1L Garrafa Termica Resistente"
     }
   },
   "queue": [
@@ -96,20 +101,26 @@
       "sourceDetail": "api"
     }
   ],
-  "failures": 1,
+  "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-10",
-    "count": 1
+    "count": 2
   },
-  "lastRunAt": "2026-12-10T15:09:39.554Z",
+  "lastRunAt": "2026-12-10T15:12:31.378Z",
   "priceHistory": {
     "58202078013": [
       {
         "price": 58.89,
         "at": "2026-12-10T14:42:32.721Z"
       }
+    ],
+    "22994974526": [
+      {
+        "price": 61.97,
+        "at": "2026-12-10T15:12:31.378Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-10T15:11:32.721Z"
+  "nextPostAfter": "2026-12-10T15:14:31.378Z"
 }
