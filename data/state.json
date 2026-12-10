@@ -9,31 +9,14 @@
       "postedAt": "2026-12-10T15:12:31.378Z",
       "price": 61.97,
       "title": "Garrafa Termica De Café Aladdin 1L Garrafa De Café Termica Aladdin 1L Garrafa Termica Resistente"
+    },
+    "22794343999": {
+      "postedAt": "2026-12-10T15:15:22.711Z",
+      "price": 39.9,
+      "title": "2026 X96 Fones de ouvido sem fio Bluetooth Fones de ouvido esportivos abertos Fones de ouvido para jogos"
     }
   },
   "queue": [
-    {
-      "id": "shopee:22794343999",
-      "source": "shopee",
-      "itemId": "22794343999",
-      "title": "2026 X96 Fones de ouvido sem fio Bluetooth Fones de ouvido esportivos abertos Fones de ouvido para jogos",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81z1k-mhll9im7785e4f",
-      "price": 39.9,
-      "originalPrice": 51.9,
-      "discountPct": 60,
-      "rating": 4.8,
-      "sold": 246,
-      "commissionRate": 8,
-      "commission": 3.192,
-      "affiliateUrl": "https://s.shopee.com.br/6VQ6F7QsxV",
-      "keyword": "fone de ouvido",
-      "category": "fone de ouvido",
-      "score": 74,
-      "firstSeenAt": "2026-12-10T14:42:37.540Z",
-      "lastPrice": 39.9,
-      "lastCheckedAt": "2026-12-10T14:42:37.540Z",
-      "sourceDetail": "api"
-    },
     {
       "id": "shopee:23594275171",
       "source": "shopee",
@@ -105,9 +88,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-10",
-    "count": 2
+    "count": 3
   },
-  "lastRunAt": "2026-12-10T15:12:31.378Z",
+  "lastRunAt": "2026-12-10T15:15:22.711Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -120,7 +103,13 @@
         "price": 61.97,
         "at": "2026-12-10T15:12:31.378Z"
       }
+    ],
+    "22794343999": [
+      {
+        "price": 39.9,
+        "at": "2026-12-10T15:15:22.711Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-10T15:14:31.378Z"
+  "nextPostAfter": "2026-12-10T15:17:22.711Z"
 }
