@@ -284,7 +284,7 @@ ${imgHtml}
 </head>
 <body>
 <div class="wrap">
-  <img class="logo" src="../logo-zappa.webp?v=2" alt="Zappa — etiqueta preta com raio amarelo">
+  <img class="logo" src="../logo-zappa.webp?v=3" alt="Zappa — etiqueta preta com raio amarelo">
   <div class="brand">Zappa — Ofertas Shopee</div>
   <h1>Pacotes prontos para o WhatsApp</h1>
   <p class="sub">Um toque por oferta: a imagem e o texto vão juntos para o WhatsApp, direto para o grupo.</p>
