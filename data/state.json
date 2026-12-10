@@ -44,31 +44,14 @@
       "postedAt": "2026-12-10T15:36:49.147Z",
       "price": 17.02,
       "title": "Kit De Luz Interior LED Atualizado -Mapa Combinado Branco , Cúpula , Porta-Malas , Lâmpadas De Placa De"
+    },
+    "52756087079": {
+      "postedAt": "2026-12-10T15:39:56.386Z",
+      "price": 32.64,
+      "title": " Conector Fêmea Tipo-C 2 Pinos 20 Unidades Conectores USB Tipo-C Conector de Tomada Fêmea Preto (Sem Terminal)"
     }
   },
   "queue": [
-    {
-      "id": "shopee:52756087079",
-      "source": "shopee",
-      "itemId": "52756087079",
-      "title": " Conector Fêmea Tipo-C 2 Pinos 20 Unidades Conectores USB Tipo-C Conector de Tomada Fêmea Preto (Sem Terminal)",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-82580-mwckp8cy093f82",
-      "price": 32.64,
-      "originalPrice": 32.64,
-      "discountPct": 44,
-      "rating": 4.9,
-      "sold": 51,
-      "commissionRate": 12,
-      "commission": 3.9168,
-      "affiliateUrl": "https://s.shopee.com.br/4B2BWRktEZ",
-      "keyword": "eletrônicos",
-      "category": "eletrônicos",
-      "score": 65,
-      "firstSeenAt": "2026-12-10T15:30:47.380Z",
-      "lastPrice": 32.64,
-      "lastCheckedAt": "2026-12-10T15:30:47.380Z",
-      "sourceDetail": "api"
-    },
     {
       "id": "shopee:28438685940",
       "source": "shopee",
@@ -118,9 +101,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-10",
-    "count": 9
+    "count": 10
   },
-  "lastRunAt": "2026-12-10T15:36:49.147Z",
+  "lastRunAt": "2026-12-10T15:39:56.386Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -175,7 +158,13 @@
         "price": 17.02,
         "at": "2026-12-10T15:36:49.147Z"
       }
+    ],
+    "52756087079": [
+      {
+        "price": 32.64,
+        "at": "2026-12-10T15:39:56.386Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-10T15:38:49.147Z"
+  "nextPostAfter": "2026-12-10T15:41:56.386Z"
 }
