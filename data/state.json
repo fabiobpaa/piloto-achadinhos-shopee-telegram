@@ -71,16 +71,45 @@
       "price": 124,
       "title": "ZL02 Relógio Inteligente Smartwatch Relogio Relógio Smartwatch Feminino à Prova d'Água Frete Grátis",
       "category": "smartwatch"
+    },
+    "7654083870": {
+      "postedAt": "2026-12-10T16:02:59.374Z",
+      "price": 24.99,
+      "title": "Jogo de Lençol SOLTEIRO 2 peças CAMA BOX 100% ALGODÃO PERCAL 200 Fios - Lençol Casal - Lencol Queen",
+      "category": "jogo de lençol"
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "id": "shopee:23593243765",
+      "source": "shopee",
+      "itemId": "23593243765",
+      "title": "Kit Jogo de Lençol 4 Peças Percal 400 Fios Toque Macio Jogo de Lençol Casal Queen Size/ King Size",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-lzjg7ohpxy1h41",
+      "price": 79.9,
+      "originalPrice": 115.9,
+      "discountPct": 28,
+      "rating": 4.9,
+      "sold": 752,
+      "commissionRate": 10,
+      "commission": 7.99,
+      "affiliateUrl": "https://s.shopee.com.br/9V3huSslre",
+      "keyword": "jogo de lençol",
+      "category": "jogo de lençol",
+      "score": 68,
+      "firstSeenAt": "2026-12-10T16:03:04.069Z",
+      "lastPrice": 79.9,
+      "lastCheckedAt": "2026-12-10T16:03:04.069Z",
+      "sourceDetail": "api"
+    }
+  ],
   "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-10",
-    "count": 12
+    "count": 13
   },
-  "lastRunAt": "2026-12-10T15:59:55.001Z",
+  "lastRunAt": "2026-12-10T16:02:59.374Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -153,7 +182,13 @@
         "price": 124,
         "at": "2026-12-10T15:59:55.001Z"
       }
+    ],
+    "7654083870": [
+      {
+        "price": 24.99,
+        "at": "2026-12-10T16:02:59.374Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-10T16:01:55.001Z"
+  "nextPostAfter": "2026-12-10T16:04:59.374Z"
 }
