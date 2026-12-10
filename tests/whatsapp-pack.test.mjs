@@ -21,7 +21,7 @@ test('pacote traz gancho, preço, desconto, avaliação, vendas, selo, link com 
   assert.match(pack.text, /1,2\s+mil vendidos/);
   assert.ok(pack.text.includes('✓ PREÇO CONFERIDO'));
   assert.ok(pack.text.includes('🛒 Ver oferta na Shopee'));
-  assert.equal(pack.link, 'https://shopee.com.br/produto-i.1.1001?utm_source=whatsapp&utm_medium=channel');
+  assert.equal(pack.link, 'https://shopee.com.br/produto-i.1.1001?utm_source=whatsapp&utm_medium=group');
   assert.ok(pack.text.includes(pack.link), 'o texto traz o link com UTM');
   assert.equal(pack.imageUrl, 'https://example.com/img.jpg');
   assert.ok(pack.text.includes('🖼️ Imagem:'));
@@ -32,16 +32,16 @@ test('UTM preserva o link curto de afiliado e usa & quando já há query string'
   const curto = makeOffer({ shortUrl: 'https://s.shopee.com.br/abc123' });
   assert.equal(
     whatsappLink(curto),
-    'https://s.shopee.com.br/abc123?utm_source=whatsapp&utm_medium=channel',
+    'https://s.shopee.com.br/abc123?utm_source=whatsapp&utm_medium=group',
     'link curto intacto, só com a query acrescentada',
   );
   const comQuery = makeOffer({ affiliateUrl: 'https://shopee.com.br/produto-i.1.1001?afsiteid=123' });
   assert.equal(
     whatsappLink(comQuery),
-    'https://shopee.com.br/produto-i.1.1001?afsiteid=123&utm_source=whatsapp&utm_medium=channel',
+    'https://shopee.com.br/produto-i.1.1001?afsiteid=123&utm_source=whatsapp&utm_medium=group',
   );
   assert.equal(WHATSAPP_UTM_SOURCE, 'whatsapp');
-  assert.equal(WHATSAPP_UTM_MEDIUM, 'channel');
+  assert.equal(WHATSAPP_UTM_MEDIUM, 'group');
 });
 
 test('sem texto enganoso: sem desconto/avaliação/vendas/preço antigo quando o dado não existe', () => {
@@ -115,7 +115,7 @@ test('CLI imprime o pacote da próxima oferta (maior score) e não altera o esta
   assert.equal(code, 0);
   assert.ok(stdout.includes('Oferta maior score'), 'pacote da próxima da fila');
   assert.ok(!stdout.includes('Oferta menor score'), 'só a próxima, não a fila inteira');
-  assert.ok(stdout.includes('utm_source=whatsapp&utm_medium=channel'));
+  assert.ok(stdout.includes('utm_source=whatsapp&utm_medium=group'));
   assert.equal(readFileSync(statePath, 'utf-8'), antes, 'o CLI é somente leitura: estado intacto');
 });
 

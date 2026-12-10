@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { emptyState } from '../dist/state.js';
 import {
-  PACKS_CHANNEL_URL,
+  PACKS_GROUP_URL,
   downloadPackImages,
   extensionForContentType,
   generatePacksPage,
@@ -40,9 +40,9 @@ test('página traz cada oferta da fila, caminhos das imagens, botões e UTM do W
   assert.ok(html.includes('data-copy="0"') && html.includes('data-copy="1"'), 'botão de copiar por cartão');
   assert.ok(html.includes('Compartilhar no WhatsApp'));
   assert.ok(html.includes('Copiar texto'));
-  assert.ok(html.includes('https://s.shopee.com.br/abc123?utm_source=whatsapp&amp;utm_medium=channel'), 'link com UTM do WhatsApp (escapado no HTML)');
+  assert.ok(html.includes('https://s.shopee.com.br/abc123?utm_source=whatsapp&amp;utm_medium=group'), 'link com UTM do WhatsApp (escapado no HTML)');
   assert.ok(html.includes('utm_source=whatsapp'), 'UTM preservado');
-  assert.ok(html.includes(PACKS_CHANNEL_URL), 'link do canal na página');
+  assert.ok(html.includes(PACKS_GROUP_URL), 'link do grupo na página');
   assert.ok(html.includes('navigator.share'), 'usa Web Share API');
   assert.ok(html.includes('navigator.canShare'), 'checa canShare antes de anexar o arquivo');
   assert.ok(html.includes('navigator.clipboard'), 'fallback de cópia via Clipboard API');
@@ -54,7 +54,7 @@ test('fila vazia rende página com aviso, sem cartões', () => {
   const html = renderPacksPage([], new Map());
   assert.match(html, /Fila vazia/);
   assert.ok(!html.includes('data-share='), 'sem botão de compartilhar sem oferta');
-  assert.ok(html.includes('Como postar no canal'), 'o passo a passo continua na página');
+  assert.ok(html.includes('Como postar no grupo'), 'o passo a passo continua na página');
 });
 
 test('texto do share tira o bloco da imagem; texto de cópia mantém o pacote completo', () => {
@@ -63,7 +63,7 @@ test('texto do share tira o bloco da imagem; texto de cópia mantém o pacote co
   assert.ok(pack.copyText.includes('https://example.com/img.jpg'));
   assert.ok(!pack.shareText.includes('🖼️ Imagem:'), 'share não repete a URL da imagem (ela vai anexada)');
   assert.ok(!pack.shareText.includes('https://example.com/img.jpg'));
-  assert.ok(pack.shareText.includes('utm_source=whatsapp&utm_medium=channel'), 'share mantém o link com UTM');
+  assert.ok(pack.shareText.includes('utm_source=whatsapp&utm_medium=group'), 'share mantém o link com UTM');
   assert.equal(pack.img, 'img/1001.jpg', 'imagem local preferida');
 });
 

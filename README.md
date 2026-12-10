@@ -261,32 +261,32 @@ desenho, nunca posta sem eles.
 
 ## WhatsApp (Fase 1 — manual, sem automação)
 
-Não existe API oficial para postar no canal do WhatsApp (verificado em
+Não existe API oficial para postar no grupo do WhatsApp (verificado em
 dez/2026) — por isso o piloto **não envia nada** ao WhatsApp. A Fase 1
 só deixa o encaminhamento pronto:
 
-1. Crie o canal **"Zappa — Ofertas Shopee"** no aplicativo do WhatsApp
-   (aba Atualizações → criar canal, foto = logo Zappa). Só você faz
-   isso, no celular — 2 minutos. ✅ Criado em 10/12/2026:
-   https://whatsapp.com/channel/0029VbECgQrFsn0by81D5s0c
+1. Crie o grupo **"Zappa — Ofertas Shopee"** no aplicativo do WhatsApp
+   (Novo grupo, foto = logo Zappa, envio só por admins). Só você faz
+   isso, no celular. ✅ Criado em 10/12/2026:
+   https://chat.whatsapp.com/I5bFUbSpmHbHf4riXdj11W
+   (Antes era um canal — https://whatsapp.com/channel/0029VbECgQrFsn0by81D5s0c —
+   trocado por grupo a pedido do Fábio em 10/12/2026, para o pacote ir
+   direto ao destino no compartilhamento. O canal deve ser apagado.)
 2. Para cada oferta da fila, o piloto já gera o **pacote pronto para
    encaminhar**: texto com gancho, preço, desconto, avaliação, selo
    "✓ PREÇO CONFERIDO", link de afiliado com UTM
-   (`utm_source=whatsapp&utm_medium=channel`) e a URL da imagem.
+   (`utm_source=whatsapp&utm_medium=group`) e a URL da imagem.
    O link curto de afiliado vai intacto — os UTMs entram só como query
    string, sem quebrar o redirect nem a comissão.
-3. **Encaminhar num só toque — página de pacotes:**
+3. **Postar num só toque — página de pacotes:**
    https://fabiobpaa.github.io/piloto-achadinhos-shopee-telegram/zappa/pacotes/
    Abra no celular: cada oferta da fila é um cartão com a imagem e o
    texto. Toque em **"Compartilhar no WhatsApp"** — a imagem e o texto
-   vão juntos (Web Share API). Depois, no WhatsApp, mande para você
-   mesmo (conversa "Mensagens para mim") e encaminhe para o canal
-   (segure a mensagem → Encaminhar → canal "Zappa — Ofertas Shopee").
-   O compartilhamento direto do sistema para o canal não existe:
-   canais não aparecem como destino no seletor de compartilhamento —
-   o caminho do admin é compartilhar para si e encaminhar para o
-   canal. Se o compartilhamento falhar, a página cai para compartilhar
-   só o texto e, em último caso, copia o texto (botão "Copiar texto").
+   vão juntos (Web Share API). No seletor do WhatsApp, escolha o grupo
+   "Zappa — Ofertas Shopee" e envie — grupos aparecem como destino,
+   então vai direto. Se o compartilhamento falhar, a página cai para
+   compartilhar só o texto e, em último caso, copia o texto (botão
+   "Copiar texto").
    A página é regenerada a cada ciclo do piloto (imagens baixadas para
    a mesma origem, obsoletas removidas); geração best-effort — nunca
    derruba o ciclo nem o Telegram.

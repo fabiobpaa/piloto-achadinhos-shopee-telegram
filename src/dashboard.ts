@@ -156,7 +156,7 @@ ${(() => {
   if (!next) return '';
   const pack = formatWhatsAppPack(next);
   return `<h2>📱 Pacote WhatsApp — próxima oferta (Fase 1, manual)</h2>
-<p class="muted">O piloto <b>não envia nada</b> ao WhatsApp — não existe API oficial de postagem em canal. Copie o pacote abaixo e encaminhe ao canal da Zappa no aplicativo. Link com UTM <code>utm_source=whatsapp&amp;utm_medium=channel</code>.</p>
+<p class="muted">O piloto <b>não envia nada</b> ao WhatsApp — não existe API oficial de postagem em grupo. Copie o pacote abaixo e poste no grupo da Zappa no aplicativo. Link com UTM <code>utm_source=whatsapp&amp;utm_medium=group</code>.</p>
 <pre style="white-space:pre-wrap;background:#f3f4f6;padding:1rem;border-radius:.5rem;font-size:.9rem">${escapeHtml(pack.text)}</pre>
 ${pack.imageUrl !== '' ? `<p><a href="${escapeHtml(pack.imageUrl)}" target="_blank" rel="noopener">🖼️ Abrir imagem da oferta</a></p>` : ''}`;
 })()}

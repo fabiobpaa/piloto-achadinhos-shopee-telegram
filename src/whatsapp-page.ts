@@ -1,10 +1,11 @@
 /**
  * Página de pacotes do WhatsApp — Fase 1 (manual), evolução "hands-off".
  *
- * Contexto: não existe API oficial de postagem em canal do WhatsApp
- * (verificado em dez/2026 — pesquisa em
+ * Contexto: não existe API oficial de postagem em grupo do WhatsApp
+ * (a Groups API oficial só aceita grupos de até 8 pessoas e exige selo
+ * verde — verificado em dez/2026, pesquisa em
  * ~/workspace/ofertas/whatsapp/pesquisa-whatsapp-2026-12-10.md), então o
- * piloto NUNCA posta sozinho no canal. O que esta página faz é deixar o
+ * piloto NUNCA posta sozinho no grupo. O que esta página faz é deixar o
  * encaminhamento num só toque: cada oferta da fila vira um cartão com a
  * imagem, o texto do pacote e um botão "Compartilhar no WhatsApp".
  *
@@ -15,14 +16,12 @@
  *    (a imagem é buscada da MESMA origem — por isso o gerador baixa as
  *    imagens da fila para zappa/pacotes/img/ — pois o fetch cross-origin
  *    do CDN da Shopee pode não ter CORS).
- * 3. No WhatsApp ele manda para a conversa consigo mesmo ("Mensagens
- *    para mim") e, de lá, encaminha para o canal "Zappa — Ofertas
- *    Shopee" (segurar a mensagem → Encaminhar → escolher o canal).
- *    O compartilhamento direto do sistema para o canal NÃO é possível:
- *    canais não aparecem como destino no seletor de compartilhamento
- *    do Android — a Central de Ajuda do WhatsApp documenta o
- *    encaminhamento de mensagens para o próprio canal como o caminho
- *    do admin (verificado por busca em dez/2026).
+ * 3. No seletor do WhatsApp ele escolhe o grupo "Zappa — Ofertas
+ *    Shopee" e envia — grupos aparecem como destino no seletor de
+ *    compartilhamento, então vai direto, sem o passo intermediário de
+ *    mandar para si mesmo. (Quando o destino era um canal, era preciso
+ *    mandar para si e encaminhar, porque canais não aparecem no
+ *    seletor; em 10/12/2026 o Fábio decidiu mudar para grupo.)
  * 4. Se o compartilhamento com imagem falhar (navegador sem suporte,
  *    imagem indisponível), a página cai para compartilhar só o texto e,
  *    em último caso, copia o texto completo (Clipboard API + fallback
@@ -31,7 +30,7 @@
  * O texto de cada pacote é o MESMO de src/whatsapp-pack.ts (reutilizado,
  * não duplicado): gancho, preço, desconto, avaliação, selo
  * "✓ PREÇO CONFERIDO" e link de afiliado com UTM
- * (utm_source=whatsapp&utm_medium=channel). A única diferença é o texto
+ * (utm_source=whatsapp&utm_medium=group). A única diferença é o texto
  * do compartilhamento, que tira o bloco final "🖼️ Imagem: <url>" — a
  * imagem já vai anexada, então a URL no texto seria ruído. O texto de
  * "Copiar" mantém o pacote completo.
@@ -57,8 +56,8 @@ import { escapeHtml, formatBRL, truncate } from './templates.js';
 import { formatWhatsAppPack } from './whatsapp-pack.js';
 import type { Offer } from './types.js';
 
-/** Canal do WhatsApp da Zappa (criado pelo Fábio em 10/12/2026). */
-export const PACKS_CHANNEL_URL = 'https://whatsapp.com/channel/0029VbECgQrFsn0by81D5s0c';
+/** Grupo do WhatsApp da Zappa (criado pelo Fábio em 10/12/2026; antes era um canal). */
+export const PACKS_GROUP_URL = 'https://chat.whatsapp.com/I5bFUbSpmHbHf4riXdj11W';
 /** URL pública da página de pacotes (GitHub Pages, pasta zappa/). */
 export const PACKS_PAGE_URL =
   'https://fabiobpaa.github.io/piloto-achadinhos-shopee-telegram/zappa/pacotes/';
@@ -210,10 +209,10 @@ function formatGeneratedAt(iso: string): string {
 export function renderPacksPage(
   offers: Offer[],
   imageFiles: Map<string, string>,
-  opts: { channelUrl?: string; generatedAt?: string } = {},
+  opts: { groupUrl?: string; generatedAt?: string } = {},
 ): string {
   const sorted = [...offers].sort((a, b) => b.score - a.score || b.discountPct - a.discountPct);
-  const channelUrl = opts.channelUrl ?? PACKS_CHANNEL_URL;
+  const groupUrl = opts.groupUrl ?? PACKS_GROUP_URL;
   const generatedAt = opts.generatedAt ?? new Date().toISOString();
   const cards = sorted.map((offer, i) => packCardData(offer, imageFiles));
   const dataJson = JSON.stringify(cards).replace(/</g, '\\u003c');
@@ -251,7 +250,7 @@ ${imgHtml}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Zappa — Pacotes prontos para o WhatsApp</title>
-<meta name="description" content="Ofertas da Shopee com preço conferido, prontas para encaminhar ao canal Zappa no WhatsApp em um toque: imagem + texto juntos.">
+<meta name="description" content="Ofertas da Shopee com preço conferido, prontas para postar no grupo Zappa no WhatsApp em um toque: imagem + texto juntos.">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #FDDA02; color: #111; }
@@ -288,21 +287,20 @@ ${imgHtml}
   <img class="logo" src="../logo-zappa.webp?v=2" alt="Zappa — etiqueta preta com raio amarelo">
   <div class="brand">Zappa — Ofertas Shopee</div>
   <h1>Pacotes prontos para o WhatsApp</h1>
-  <p class="sub">Um toque por oferta: a imagem e o texto vão juntos para o WhatsApp. Não vai direto para o canal — o WhatsApp não mostra o canal na tela de compartilhamento, então o caminho é mandar para você mesmo e encaminhar (2 minutos).</p>
+  <p class="sub">Um toque por oferta: a imagem e o texto vão juntos para o WhatsApp, direto para o grupo.</p>
 
   <div class="howto">
-    <h2>Como postar no canal</h2>
+    <h2>Como postar no grupo</h2>
     <ol>
       <li><b>1.</b> Toque em <b>Compartilhar no WhatsApp</b> no cartão da oferta.</li>
-      <li><b>2.</b> O WhatsApp abre uma lista de conversas — o canal <b>não aparece</b> nessa lista. Toque na conversa com você mesmo, <b>“Mensagens para mim”</b>, e envie.</li>
-      <li><b>3.</b> No WhatsApp, segure a mensagem que chegou, toque em <b>Encaminhar</b> e escolha o canal <b>Zappa — Ofertas Shopee</b>.</li>
-      <li><b>4.</b> Pronto — a oferta entra no canal como uma única mensagem, com foto e texto.</li>
+      <li><b>2.</b> O WhatsApp abre uma lista de conversas — escolha o grupo <b>Zappa — Ofertas Shopee</b> e envie.</li>
+      <li><b>3.</b> Pronto — a oferta entra no grupo como uma única mensagem, com foto e texto.</li>
     </ol>
   </div>
 
 ${cardsHtml}
 
-  <footer>Atualizado em ${formatGeneratedAt(generatedAt)} (horário de Brasília) · Canal no WhatsApp: <a href="${escapeHtml(channelUrl)}">Zappa — Ofertas Shopee</a><br>
+  <footer>Atualizado em ${formatGeneratedAt(generatedAt)} (horário de Brasília) · Grupo no WhatsApp: <a href="${escapeHtml(groupUrl)}">Zappa — Ofertas Shopee</a><br>
   O piloto nunca posta sozinho no WhatsApp — não existe API oficial para isso. Esta página só deixa o encaminhamento pronto.<br>
   Ofertas e preços são da Shopee e podem mudar sem aviso.</footer>
 </div>
@@ -349,12 +347,12 @@ ${cardsHtml}
         var file = new File([blob], 'oferta-zappa.jpg', { type: blob.type || 'image/jpeg' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({ files: [file], text: p.shareText });
-          setStatus(i, 'Compartilhado — escolha o WhatsApp, mande para você mesmo e encaminhe para o canal.');
+          setStatus(i, 'Compartilhado — escolha o WhatsApp e o grupo Zappa — Ofertas Shopee.');
           return;
         }
       }
       await navigator.share({ text: p.shareText });
-      setStatus(i, 'Compartilhado (só texto) — escolha o WhatsApp e encaminhe para o canal.');
+      setStatus(i, 'Compartilhado (só texto) — escolha o WhatsApp e o grupo Zappa — Ofertas Shopee.');
     } catch (e) {
       if (e && e.name === 'AbortError') return;
       var copied = await copyPack(i, true);

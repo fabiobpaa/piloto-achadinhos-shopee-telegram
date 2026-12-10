@@ -1,15 +1,17 @@
 /**
- * Pacote "pronto para encaminhar" ao canal do WhatsApp — Fase 1 (manual).
+ * Pacote "pronto para encaminhar" ao grupo do WhatsApp — Fase 1 (manual).
  *
  * Contexto: o piloto posta ofertas no canal do Telegram (@zappaoficial)
  * pela Bot API oficial. Para o WhatsApp NÃO existe API oficial de
- * postagem em canal (verificado em dez/2026 — pesquisa em
- * ~/workspace/ofertas/whatsapp/pesquisa-whatsapp-2026-12-10.md): canais
- * só são postados pelo aplicativo, manualmente. Por isso a Fase 1 NÃO
- * envia nada ao WhatsApp, não chama nenhuma API do WhatsApp, não usa
- * número pessoal, não cria conta e não custa nada — ela só renderiza o
- * pacote (texto + imagem + link) da próxima oferta da fila, já formatado
- * para copiar e encaminhar à mão ao canal da Zappa no app.
+ * postagem em grupo (a Groups API oficial só aceita grupos de até 8
+ * pessoas e exige selo verde — verificado em dez/2026, pesquisa em
+ * ~/workspace/ofertas/whatsapp/pesquisa-whatsapp-2026-12-10.md). Por
+ * isso a Fase 1 NÃO envia nada ao WhatsApp, não chama nenhuma API do
+ * WhatsApp, não usa número pessoal, não cria conta e não custa nada —
+ * ela só renderiza o pacote (texto + imagem + link) da próxima oferta
+ * da fila, já formatado para copiar e encaminhar à mão ao grupo da
+ * Zappa no app. (Antes era um canal; em 10/12/2026 o Fábio decidiu
+ * mudar para grupo.)
  *
  * Formato do texto: texto puro do WhatsApp — sem HTML e sem Markdown do
  * Telegram. Negrito com *asteriscos*, riscado com ~til~. As mesmas
@@ -20,7 +22,7 @@
  *
  * Link com UTM: o link de afiliado da oferta (curto da Shopee quando
  * houver, senão o de afiliado) ganha `utm_source=whatsapp` e
- * `utm_medium=channel` para medir os cliques vindos do canal.
+ * `utm_medium=group` para medir os cliques vindos do grupo.
  * DECISÃO (2026-12-10): os UTMs vão como query string no link curto de
  * afiliado (s.shopee.com.br/<código>). A afiliação vive no caminho do
  * link curto (o código), não na query — acrescentar
@@ -50,10 +52,10 @@ import {
 } from './templates.js';
 import type { Offer } from './types.js';
 
-/** Origem do UTM do pacote WhatsApp (cliques vindos do canal). */
+/** Origem do UTM do pacote WhatsApp (cliques vindos do grupo). */
 export const WHATSAPP_UTM_SOURCE = 'whatsapp';
-/** Meio do UTM do pacote WhatsApp (canal, não mensagem 1:1). */
-export const WHATSAPP_UTM_MEDIUM = 'channel';
+/** Meio do UTM do pacote WhatsApp (grupo, não mensagem 1:1). */
+export const WHATSAPP_UTM_MEDIUM = 'group';
 
 /** Título no máximo 200 caracteres (o WhatsApp não tem o limite de 1024 do Telegram). */
 export const WHATSAPP_TITLE_MAX = 200;
