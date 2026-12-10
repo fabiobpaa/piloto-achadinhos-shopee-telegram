@@ -101,6 +101,12 @@
       "price": 49.99,
       "title": "H'Maston H007 Caixinha De Som Bluetooth Caixa De Som Bluetooth Portátil Caixa Som Caixa Bluetooth Caixa De Som Pequena",
       "category": "caixa de som bluetooth"
+    },
+    "23694442714": {
+      "postedAt": "2026-12-10T20:10:01.406Z",
+      "price": 29.99,
+      "title": "Liquidificador portátil mini USB sem fio, pode ser agitado, com 6 lâminas, liquidificador elétrico recarregável",
+      "category": "liquidificador"
     }
   },
   "queue": [
@@ -149,13 +155,13 @@
       "sourceDetail": "api"
     }
   ],
-  "failures": 1,
+  "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-10",
-    "count": 17
+    "count": 18
   },
-  "lastRunAt": "2026-12-10T19:40:09.405Z",
+  "lastRunAt": "2026-12-10T20:10:01.406Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -258,7 +264,13 @@
         "price": 49.99,
         "at": "2026-12-10T18:40:01.839Z"
       }
+    ],
+    "23694442714": [
+      {
+        "price": 29.99,
+        "at": "2026-12-10T20:10:01.406Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-10T19:09:01.839Z"
+  "nextPostAfter": "2026-12-10T20:46:01.406Z"
 }
