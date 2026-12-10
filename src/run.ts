@@ -26,7 +26,7 @@ import { loadManualOffers } from './manual.js';
 import { enqueue, dequeue } from './queue.js';
 import { canPostNow, isRepostEligible, nextPostTime, recordFailure } from './scheduler.js';
 import { scoreOffer } from './scoring.js';
-import { ShopeeClient } from './shopee.js';
+import { isTransientShopeeError, ShopeeClient } from './shopee.js';
 import { loadState, markPosted, recordPrice, resetDailyCounterIfNeeded, saveState, DEFAULT_STATE_PATH } from './state.js';
 import { createOfferSender } from './telegram.js';
 import type { Offer, OfferSender, RunCycleOptions, RunCycleResult } from './types.js';
@@ -230,6 +230,13 @@ async function tryPostOffer(
     try {
       fresh = await client.getOffer(offer.itemId, offer.keyword);
     } catch (err) {
+      // Erro transitório (ex.: [10000] após retries): mantém na fila.
+      // Erro NÃO transitório (ex.: "wrong type"): descarta a oferta —
+      // senão ela trava no topo da fila e nenhum post sai nunca.
+      if (!isTransientShopeeError(err)) {
+        log(`[piloto] Descartada "${offer.title.slice(0, 60)}": revalidação falhou de forma definitiva (${err instanceof Error ? err.message : String(err)}).`);
+        return 'discarded';
+      }
       log(`[piloto] Revalidação falhou para ${offer.itemId}: ${err instanceof Error ? err.message : String(err)} — oferta mantida na fila.`);
       return 'failed';
     }

@@ -89,11 +89,13 @@ jobs:
       - name: Persistir estado do piloto (dedup/contadores)
         if: always()
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/state.json
+          # Passo best-effort: nunca derruba a run (git add sem -f falhava
+          # porque data/state.json está no .gitignore — run 48570132958).
+          git config user.name "github-actions[bot]" || true
+          git config user.email "github-actions[bot]@users.noreply.github.com" || true
+          git add -f data/state.json || { echo "::warning::Não consegui preparar o estado para commit."; exit 0; }
           if git diff --cached --quiet; then echo "Estado sem mudanças."; exit 0; fi
-          git commit -m "chore: estado do piloto $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git commit -m "chore: estado do piloto $(date -u +%Y-%m-%dT%H:%M:%SZ)" || { echo "::warning::Não consegui commitar o estado."; exit 0; }
           git push origin main || { git fetch origin main && git rebase origin/main && git push origin main; } || echo "::warning::Não consegui persistir o estado; o próximo ciclo recomeça do último estado commitado."
 
   health-check:

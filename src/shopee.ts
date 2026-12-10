@@ -329,25 +329,42 @@ export class ShopeeClient {
   /**
    * Revalida UMA oferta pelo itemId, segundos antes de postar.
    * Devolve a oferta atualizada, ou null se o item sumiu da API.
+   *
+   * CORREÇÃO 2026-12-10: a primeira revalidação real (run 48570132958)
+   * falhou com "wrong type". O itemId era enviado como número JSON para
+   * `$itemId: Int64` — o escalar Int64 da Shopee só aceita string (o
+   * searchOffers, sem itemId, sempre funcionou). Por isso o itemId vai
+   * como STRING. Se a busca por itemId falhar por qualquer motivo, o
+   * fallback é a busca por keyword (caminho comprovado) com match por
+   * itemId — a revalidação nunca é o motivo de um post não sair.
    */
   async getOffer(itemId: string, keyword = ''): Promise<Offer | null> {
     this.requireCredentials();
     const numericId = Number(itemId);
-    const data = await this.graphql<{ productOfferV2?: { nodes?: RawNode[] } }>(
-      PRODUCT_OFFER_QUERY,
-      {
-        keyword,
-        listType: 0,
-        sortType: 1,
-        itemId: Number.isFinite(numericId) ? Math.trunc(numericId) : undefined,
-        page: 1,
-        limit: 50,
-      },
-    );
-    const nodes = data.productOfferV2?.nodes ?? [];
-    const node = nodes.find((n) => str(n.itemId ?? n.itemid ?? n.id) === itemId);
-    if (!node) return null;
-    return this.mapNode(node, keyword, keyword);
+    const itemIdVar = Number.isFinite(numericId) ? String(Math.trunc(numericId)) : undefined;
+    try {
+      const data = await this.graphql<{ productOfferV2?: { nodes?: RawNode[] } }>(
+        PRODUCT_OFFER_QUERY,
+        {
+          keyword,
+          listType: 0,
+          sortType: 1,
+          itemId: itemIdVar,
+          page: 1,
+          limit: 50,
+        },
+      );
+      const nodes = data.productOfferV2?.nodes ?? [];
+      const node = nodes.find((n) => str(n.itemId ?? n.itemid ?? n.id) === itemId);
+      if (!node) return null;
+      return this.mapNode(node, keyword, keyword);
+    } catch (err) {
+      console.log(
+        `[shopee] getOffer por itemId falhou (${err instanceof Error ? err.message : String(err)}); fallback para busca por keyword.`,
+      );
+      const offers = await this.searchOffers(keyword, 1, 50);
+      return offers.find((o) => o.itemId === itemId) ?? null;
+    }
   }
 
   /**

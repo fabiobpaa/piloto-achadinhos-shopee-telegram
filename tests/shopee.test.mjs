@@ -245,3 +245,53 @@ test('isTransientShopeeError classifica [10000]/5xx/rede como transitório e 100
   assert.equal(isTransientShopeeError(new ShopeeApiError('HTTP 400', 400)), false);
   assert.equal(isTransientShopeeError(new TypeError('fetch failed')), true);
 });
+
+test('getOffer envia itemId como STRING (Int64) e acha o nó', async () => {
+  const original = globalThis.fetch;
+  let captured;
+  globalThis.fetch = async (url, init) => {
+    captured = { url, init };
+    return new Response(
+      JSON.stringify({ data: { productOfferV2: { nodes: [{ itemId: 58202078013, productName: 'Fone', priceMin: 50, priceMax: 100, priceDiscountRate: 50, sales: 100, ratingStar: 4.5, offerLink: 'https://shopee.com.br/x' }] } } }),
+      { headers: { 'Content-Type': 'application/json' } },
+    );
+  };
+  try {
+    const client = new ShopeeClient(CFG_COM_CREDS);
+    const offer = await client.getOffer('58202078013', 'fone');
+    assert.ok(offer);
+    assert.equal(offer.itemId, '58202078013');
+  } finally {
+    globalThis.fetch = original;
+  }
+  const body = JSON.parse(captured.init.body);
+  assert.equal(typeof body.variables.itemId, 'string', 'itemId tem que ir como string para o Int64');
+  assert.equal(body.variables.itemId, '58202078013');
+});
+
+test('getOffer: se a busca por itemId falha, usa a busca por keyword como fallback', async () => {
+  const original = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async (url, init) => {
+    calls += 1;
+    const body = JSON.parse(init.body);
+    if (body.variables.itemId !== undefined) {
+      return new Response(JSON.stringify({ errors: [{ message: 'wrong type' }] }), {
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+    return new Response(
+      JSON.stringify({ data: { productOfferV2: { nodes: [{ itemId: '9', productName: 'Garrafa', priceMin: 40, priceMax: 80, priceDiscountRate: 50, sales: 200, ratingStar: 4.7, offerLink: 'https://shopee.com.br/y' }] } } }),
+      { headers: { 'Content-Type': 'application/json' } },
+    );
+  };
+  try {
+    const client = new ShopeeClient(CFG_COM_CREDS);
+    const offer = await client.getOffer('9', 'garrafa');
+    assert.ok(offer, 'fallback por keyword achou a oferta');
+    assert.equal(offer.itemId, '9');
+    assert.ok(calls >= 2, 'tentou itemId e depois keyword');
+  } finally {
+    globalThis.fetch = original;
+  }
+});
