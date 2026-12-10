@@ -24,39 +24,21 @@
       "postedAt": "2026-12-10T15:21:21.331Z",
       "price": 31.99,
       "title": "Fones De Ouvido Sem Fio X22 Bluetooth 5.3  Controle Por Toque Fones De Ouvido Com LED Fones De Ouvido Esportivos VIVA"
+    },
+    "58265809500": {
+      "postedAt": "2026-12-10T15:24:28.951Z",
+      "price": 45.9,
+      "title": "Fones de ouvido Bluetooth Q71 Fones de ouvido esportivos Bluetooth 5.3 Fones de ouvido com cancelamento de ruído Chamada"
     }
   },
-  "queue": [
-    {
-      "id": "shopee:58265809500",
-      "source": "shopee",
-      "itemId": "58265809500",
-      "title": "Fones de ouvido Bluetooth Q71 Fones de ouvido esportivos Bluetooth 5.3 Fones de ouvido com cancelamento de ruído Chamada",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lp-mrmsczkn26fb86",
-      "price": 45.9,
-      "originalPrice": 45.9,
-      "discountPct": 50,
-      "rating": 4.9,
-      "sold": 224,
-      "commissionRate": 3,
-      "commission": 1.377,
-      "affiliateUrl": "https://s.shopee.com.br/5fqzFaU3eO",
-      "keyword": "fone de ouvido",
-      "category": "fone de ouvido",
-      "score": 63,
-      "firstSeenAt": "2026-12-10T14:42:37.540Z",
-      "lastPrice": 45.9,
-      "lastCheckedAt": "2026-12-10T14:42:37.540Z",
-      "sourceDetail": "api"
-    }
-  ],
+  "queue": [],
   "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-10",
-    "count": 5
+    "count": 6
   },
-  "lastRunAt": "2026-12-10T15:21:21.331Z",
+  "lastRunAt": "2026-12-10T15:24:28.951Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -87,7 +69,13 @@
         "price": 31.99,
         "at": "2026-12-10T15:21:21.331Z"
       }
+    ],
+    "58265809500": [
+      {
+        "price": 45.9,
+        "at": "2026-12-10T15:24:28.951Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-10T15:23:21.331Z"
+  "nextPostAfter": "2026-12-10T15:26:28.951Z"
 }
