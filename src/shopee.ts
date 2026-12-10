@@ -266,11 +266,17 @@ export class ShopeeClient {
       { keyword, listType, sortType, page, limit },
     );
     const nodes = data.productOfferV2?.nodes ?? [];
+    // TEMP-DEBUG: visibilidade da resposta bruta para diagnosticar 0 ofertas.
+    console.log(`[piloto] Shopee bruto: keyword="${keyword}" nodes=${nodes.length} chaves=${nodes.length > 0 ? Object.keys(nodes[0]).join(',') : '(nenhum)'}`);
+    if (nodes.length > 0) {
+      console.log(`[piloto] Shopee bruto amostra: ${JSON.stringify(nodes[0]).slice(0, 600)}`);
+    }
     const offers: Offer[] = [];
     for (const node of nodes) {
       const offer = this.mapNode(node, keyword, keyword);
       if (offer) offers.push(offer);
     }
+    console.log(`[piloto] Shopee mapeadas: ${offers.length} de ${nodes.length} nós`);
     return offers;
   }
 
