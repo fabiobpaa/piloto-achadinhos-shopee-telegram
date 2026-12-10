@@ -74,28 +74,6 @@
       "sourceDetail": "api"
     },
     {
-      "id": "shopee:58206140286",
-      "source": "shopee",
-      "itemId": "58206140286",
-      "title": "Fones De Ouvido Sem Fio X22 Bluetooth 5.3  Controle Por Toque Fones De Ouvido Com LED Fones De Ouvido Esportivos",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8261b-mldbvrm7cqgxa1",
-      "price": 31.99,
-      "originalPrice": 34.99,
-      "discountPct": 60,
-      "rating": 4.8,
-      "sold": 67,
-      "commissionRate": 3,
-      "commission": 0.9597,
-      "affiliateUrl": "https://s.shopee.com.br/5qAPRtTQJR",
-      "keyword": "fone de ouvido",
-      "category": "fone de ouvido",
-      "score": 63,
-      "firstSeenAt": "2026-12-10T14:42:37.540Z",
-      "lastPrice": 31.99,
-      "lastCheckedAt": "2026-12-10T14:42:37.540Z",
-      "sourceDetail": "api"
-    },
-    {
       "id": "shopee:58265809500",
       "source": "shopee",
       "itemId": "58265809500",
@@ -124,7 +102,7 @@
     "date": "2026-12-10",
     "count": 1
   },
-  "lastRunAt": "2026-12-10T14:42:32.721Z",
+  "lastRunAt": "2026-12-10T15:04:36.846Z",
   "priceHistory": {
     "58202078013": [
       {

@@ -31,6 +31,10 @@ on:
         description: 'Keyword para buscar neste ciclo (vazio = rodízio automático)'
         required: false
         type: string
+      interval_minutes:
+        description: 'Intervalo entre posts em minutos — SÓ para o catch-up inicial (vazio = 25–45 padrão)'
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -49,6 +53,13 @@ jobs:
       DRY_RUN: 'false'
       POSTING_ENABLED: 'true'
       PILOT_KEYWORD: ${{ inputs.keyword }}
+      # Catch-up inicial (2026-12-10): dispatch manual pode encurtar o
+      # intervalo entre posts (ex.: 2 min) para encher o canal até 10
+      # ofertas. Vazio = padrão 25–45 min. O agendamento (schedule) e o
+      # watchdog nunca passam este input, então o ritmo normal vale sempre
+      # fora do catch-up — nada aqui muda o comportamento automático.
+      MIN_INTERVAL_MINUTES: ${{ inputs.interval_minutes || '25' }}
+      MAX_INTERVAL_MINUTES: ${{ inputs.interval_minutes || '45' }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       TELEGRAM_ADMIN_IDS: ${{ secrets.TELEGRAM_ADMIN_IDS }}
