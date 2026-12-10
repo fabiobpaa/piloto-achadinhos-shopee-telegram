@@ -113,6 +113,12 @@
       "price": 419.9,
       "title": "Jogo de Panelas 11 Peças Antiaderente Marrom Estampada Premium Panela de Pressão 4,3L Kit Panela Conjunto De Panela",
       "category": "jogo de panelas"
+    },
+    "23693977556": {
+      "postedAt": "2026-12-10T22:10:00.130Z",
+      "price": 12.88,
+      "title": "ALUBEN Capa De Carga Choque Magsafe de capinha celular fosca (1)De Celular compatível com iPhone 17 11 13 14 15 Pro Max",
+      "category": "capinha celular"
     }
   },
   "queue": [
@@ -158,6 +164,28 @@
       "firstSeenAt": "2026-12-10T16:40:04.636Z",
       "lastPrice": 59.88,
       "lastCheckedAt": "2026-12-10T16:40:04.636Z",
+      "sourceDetail": "api"
+    },
+    {
+      "id": "shopee:58266481267",
+      "source": "shopee",
+      "itemId": "58266481267",
+      "title": "Capa Capinha Para iPhone 18PRO 18PROMAX 17 PRO PROMAX 16 11 12 13 14 15 XS XR Capinhas de celular",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825am-ms26ioe543k767",
+      "price": 17.99,
+      "originalPrice": 22.99,
+      "discountPct": 54,
+      "rating": 4.9,
+      "sold": 299,
+      "commissionRate": 6,
+      "commission": 1.0794,
+      "affiliateUrl": "https://s.shopee.com.br/5Auj9hpSXR",
+      "keyword": "capinha celular",
+      "category": "capinha celular",
+      "score": 65,
+      "firstSeenAt": "2026-12-10T22:10:05.944Z",
+      "lastPrice": 17.99,
+      "lastCheckedAt": "2026-12-10T22:10:05.944Z",
       "sourceDetail": "api"
     },
     {
@@ -209,9 +237,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-10",
-    "count": 19
+    "count": 20
   },
-  "lastRunAt": "2026-12-10T21:39:59.117Z",
+  "lastRunAt": "2026-12-10T22:10:00.130Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -326,7 +354,13 @@
         "price": 419.9,
         "at": "2026-12-10T21:10:02.911Z"
       }
+    ],
+    "23693977556": [
+      {
+        "price": 12.88,
+        "at": "2026-12-10T22:10:00.130Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-10T21:44:02.911Z"
+  "nextPostAfter": "2026-12-10T22:55:00.130Z"
 }
