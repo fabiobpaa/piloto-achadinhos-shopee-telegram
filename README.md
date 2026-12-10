@@ -267,7 +267,8 @@ só deixa o encaminhamento pronto:
 
 1. Crie o canal **"Zappa — Ofertas Shopee"** no aplicativo do WhatsApp
    (aba Atualizações → criar canal, foto = logo Zappa). Só você faz
-   isso, no celular — 2 minutos.
+   isso, no celular — 2 minutos. ✅ Criado em 10/12/2026:
+   https://whatsapp.com/channel/0029VbECgQrFsn0by81D5s0c
 2. Para cada oferta da fila, o piloto já gera o **pacote pronto para
    encaminhar**: texto com gancho, preço, desconto, avaliação, selo
    "✓ PREÇO CONFERIDO", link de afiliado com UTM
