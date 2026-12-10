@@ -113,11 +113,11 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
       const msg = err instanceof Error ? err.message : String(err);
       log(`[piloto] ERRO na busca Shopee: ${msg}`);
       recordFailure(state, cfg);
-      state.lastRunAt = now.toISOString();
-      saveState(state, statePath);
-      result.failures = state.failures;
-      result.paused = state.paused;
-      return result;
+      // CORREÇÃO 2026-12-10: a busca falhar (ex.: [10000] intermitente,
+      // mesmo após os 3 retries) NÃO pode travar a postagem da fila — as
+      // ofertas enfileiradas já passaram pelos filtros e são revalidadas
+      // (getOffer) segundos antes de postar. O ciclo continua com
+      // offers=[] e tenta postar da fila em vez de abortar aqui.
     }
   } else {
     log('[piloto] Sem credenciais Shopee (SHOPEE_APP_ID/SHOPEE_APP_SECRET) — modo manual.');
@@ -187,6 +187,10 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
       if (posted === 'posted') {
         state.queue = rest;
         result.posted = 1;
+        // Um post bem-sucedido prova que o pipeline está vivo: zera as
+        // falhas consecutivas (senão 3 erros [10000] intermitentes de
+        // busca pausariam o piloto mesmo com a fila postando normalmente).
+        state.failures = 0;
         // Intervalo 25–45 min até o próximo post (sorteado; respeita a janela).
         state.nextPostAfter = nextPostTime(cfg, now).toISOString();
       } else if (posted === 'discarded') {
@@ -204,6 +208,8 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
   }
 
   state.lastRunAt = now.toISOString();
+  result.failures = state.failures;
+  result.paused = state.paused;
   saveState(state, statePath);
   return result;
 }
