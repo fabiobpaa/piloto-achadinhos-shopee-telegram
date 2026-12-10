@@ -93,6 +93,28 @@
   },
   "queue": [
     {
+      "id": "shopee:19199870733",
+      "source": "shopee",
+      "itemId": "19199870733",
+      "title": "INOVA Caixa De Som Bluetooth Tws Estéreo Alta Hifi Longa Duração IPX6 Speaker Portátil Som Potente Casa Caixa Som P2 FM",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ma-mntlub0nek1tc4",
+      "price": 99.99,
+      "originalPrice": 99.99,
+      "discountPct": 54,
+      "rating": 4.9,
+      "sold": 1742,
+      "commissionRate": 7.000000000000001,
+      "commission": 6.9993,
+      "affiliateUrl": "https://s.shopee.com.br/W8tGXHAPG",
+      "keyword": "caixa de som bluetooth",
+      "category": "caixa de som bluetooth",
+      "score": 83,
+      "firstSeenAt": "2026-12-10T17:10:12.660Z",
+      "lastPrice": 99.99,
+      "lastCheckedAt": "2026-12-10T17:10:12.660Z",
+      "sourceDetail": "api"
+    },
+    {
       "id": "shopee:58212386832",
       "source": "shopee",
       "itemId": "58212386832",
@@ -135,6 +157,28 @@
       "lastPrice": 59.88,
       "lastCheckedAt": "2026-12-10T16:40:04.636Z",
       "sourceDetail": "api"
+    },
+    {
+      "id": "shopee:58262951319",
+      "source": "shopee",
+      "itemId": "58262951319",
+      "title": "H'Maston H007 Caixinha De Som Bluetooth Caixa De Som Bluetooth Portátil Caixa Som Caixa Bluetooth Caixa De Som Pequena",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lk-mrv2c7fd84xw31",
+      "price": 49.99,
+      "originalPrice": 49.99,
+      "discountPct": 44,
+      "rating": 4.9,
+      "sold": 253,
+      "commissionRate": 6,
+      "commission": 2.9994,
+      "affiliateUrl": "https://s.shopee.com.br/20xh3IBSML",
+      "keyword": "caixa de som bluetooth",
+      "category": "caixa de som bluetooth",
+      "score": 66,
+      "firstSeenAt": "2026-12-10T17:10:12.659Z",
+      "lastPrice": 49.99,
+      "lastCheckedAt": "2026-12-10T17:10:12.659Z",
+      "sourceDetail": "api"
     }
   ],
   "failures": 0,
@@ -143,7 +187,7 @@
     "date": "2026-12-10",
     "count": 15
   },
-  "lastRunAt": "2026-12-10T16:39:59.688Z",
+  "lastRunAt": "2026-12-10T17:10:05.796Z",
   "priceHistory": {
     "58202078013": [
       {
