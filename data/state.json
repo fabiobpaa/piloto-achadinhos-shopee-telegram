@@ -123,6 +123,28 @@
   },
   "queue": [
     {
+      "id": "shopee:22805529537",
+      "source": "shopee",
+      "itemId": "22805529537",
+      "title": "20/30/50 Estojo Multiuso Bolsinha Necessaire Porta Mascara Descartavel Estojo 21,1*16,6CM Organizadores de Bolsas",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-82599-mvld4yeupc7efe",
+      "price": 25.99,
+      "originalPrice": 59.9,
+      "discountPct": 67,
+      "rating": 4.9,
+      "sold": 437,
+      "commissionRate": 19,
+      "commission": 4.9381,
+      "affiliateUrl": "https://s.shopee.com.br/6VQ6oHHQMM",
+      "keyword": "organizador",
+      "category": "organizador",
+      "score": 82,
+      "firstSeenAt": "2026-12-10T23:10:06.735Z",
+      "lastPrice": 25.99,
+      "lastCheckedAt": "2026-12-10T23:10:06.735Z",
+      "sourceDetail": "api"
+    },
+    {
       "id": "shopee:58212386832",
       "source": "shopee",
       "itemId": "58212386832",
@@ -142,6 +164,28 @@
       "firstSeenAt": "2026-12-10T16:40:04.636Z",
       "lastPrice": 129.99,
       "lastCheckedAt": "2026-12-10T16:40:04.636Z",
+      "sourceDetail": "api"
+    },
+    {
+      "id": "shopee:22191132279",
+      "source": "shopee",
+      "itemId": "22191132279",
+      "title": "Estojo Zip Transparente para Kit Organizador 22x9cm (10, 20 ou 50 unidades)",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820me-mra87fif3bicd1",
+      "price": 18,
+      "originalPrice": 68,
+      "discountPct": 74,
+      "rating": 5,
+      "sold": 370,
+      "commissionRate": 3,
+      "commission": 0.54,
+      "affiliateUrl": "https://s.shopee.com.br/6L6gbyI3hL",
+      "keyword": "organizador",
+      "category": "organizador",
+      "score": 73,
+      "firstSeenAt": "2026-12-10T23:10:06.735Z",
+      "lastPrice": 18,
+      "lastCheckedAt": "2026-12-10T23:10:06.735Z",
       "sourceDetail": "api"
     },
     {
@@ -239,7 +283,7 @@
     "date": "2026-12-10",
     "count": 20
   },
-  "lastRunAt": "2026-12-10T22:56:10.655Z",
+  "lastRunAt": "2026-12-10T23:10:02.058Z",
   "priceHistory": {
     "58202078013": [
       {
