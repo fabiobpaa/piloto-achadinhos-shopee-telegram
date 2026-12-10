@@ -55,7 +55,7 @@ Um programa que roda a cada 15 minutos e faz isto, nesta ordem:
 | Faz | NÃO faz |
 |---|---|
 | Posta só ofertas reais da Shopee, com preço conferido | Nunca inventa oferta, preço ou desconto |
-| Pede para você seguir nada; só posta no canal | Não manda mensagem para ninguém, não usa seu número pessoal, não usa WhatsApp |
+| Pede para você seguir nada; só posta no canal | Não manda mensagem para ninguém, não usa seu número pessoal, não envia nada ao WhatsApp (a Fase 1 só gera o pacote para encaminhar à mão — não existe API oficial de postagem em canal) |
 | Para sozinho após 3 erros seguidos | Não compra nada, não gasta nada, não vende nada sozinho |
 | Guarda histórico de preços por 90 dias | Não copia ofertas de outros grupos ou canais |
 | Obedece a você pelo bot: /pausar, /retomar, /agora, /status, /fila | Não posta fora do horário nem acima do teto de 20/dia |
@@ -247,6 +247,7 @@ desenho, nunca posta sem eles.
 | `src/state.ts` | `data/state.json` (escrita atômica); histórico de preços 90 dias |
 | `src/telegram.ts` | Envio pela Bot API oficial (com retry e fallback de foto) |
 | `src/templates.ts` | Legenda PT-BR no tom Zappa (≤ 1024 caracteres, HTML escapado, sem texto enganoso, selo "✓ PREÇO CONFERIDO") |
+| `src/whatsapp-pack.ts` | Pacote WhatsApp pronto para encaminhar (Fase 1, manual, só leitura — texto + imagem + link com UTM; nunca envia nada ao WhatsApp) |
 | `assets/logo-zappa.webp` | Logo Zappa — foto do canal @zappaoficial |
 | `assets/capa-zappa.webp` | Capa Zappa — imagem de capa do canal @zappaoficial |
 | `src/commands.ts` | Comandos do bot (puros, sem I/O) |
@@ -257,6 +258,35 @@ desenho, nunca posta sem eles.
 | `data/keywords.json` | 24 palavras-chave do rodízio de busca |
 | `.github/workflows/pilot.yml` | Ciclo a cada 15 min + health-check semanal |
 | `.github/workflows/keep-alive.yml` | Mantém o cron do GitHub ativo |
+
+## WhatsApp (Fase 1 — manual, sem automação)
+
+Não existe API oficial para postar no canal do WhatsApp (verificado em
+dez/2026) — por isso o piloto **não envia nada** ao WhatsApp. A Fase 1
+só deixa o encaminhamento pronto:
+
+1. Crie o canal **"Zappa — Ofertas Shopee"** no aplicativo do WhatsApp
+   (aba Atualizações → criar canal, foto = logo Zappa). Só você faz
+   isso, no celular — 2 minutos.
+2. Para cada oferta da fila, o piloto já gera o **pacote pronto para
+   encaminhar**: texto com gancho, preço, desconto, avaliação, selo
+   "✓ PREÇO CONFERIDO", link de afiliado com UTM
+   (`utm_source=whatsapp&utm_medium=channel`) e a URL da imagem.
+   O link curto de afiliado vai intacto — os UTMs entram só como query
+   string, sem quebrar o redirect nem a comissão.
+3. Copie o pacote e encaminhe ao canal no aplicativo. O painel
+   (`npm run serve`) mostra o pacote da próxima oferta; o terminal
+   mostra com:
+
+```bash
+npm run whatsapp-pack        # pacote da próxima oferta da fila
+npm run whatsapp-pack -- --all  # pacotes de todas as ofertas da fila
+```
+
+O comando é somente leitura: não altera a fila nem o estado, não
+posta no Telegram e não custa nada. A Fase 2 (Cloud API, 1 resumo
+diário pago por destinatário) só faz sentido com audiência e receita —
+ver `~/workspace/ofertas/whatsapp/pesquisa-whatsapp-2026-12-10.md`.
 
 ## O que o piloto busca: o que vende (não só o maior desconto)
 
@@ -335,7 +365,7 @@ Categoria = a keyword que originou a oferta (ex.: "fone de ouvido",
 ## Testes
 
 ```bash
-npm test   # compila (tsc) e roda os 122 testes contra o dist/
+npm test   # compila (tsc) e roda os 131 testes contra o dist/
 ```
 
 Relatório completo da última rodada (2026-12-09, 100/100 passando,

@@ -30,7 +30,9 @@ import { fileURLToPath } from 'node:url';
 import { loadConfig } from './config.js';
 import { DEFAULT_STATE_PATH } from './state.js';
 import { escapeHtml } from './templates.js';
+import { dequeue } from './queue.js';
 import type { Offer, PilotState } from './types.js';
+import { formatWhatsAppPack } from './whatsapp-pack.js';
 
 export interface DashboardOptions {
   user: string;
@@ -149,6 +151,15 @@ ${state ? `
 <h2>Próximas da fila</h2>
 ${queue.length === 0 ? '<p class="muted">Fila vazia.</p>' : `<table><thead><tr><th>Score</th><th>Título</th><th>Preço</th><th>Desconto</th><th>Keyword</th></tr></thead><tbody>${queueRows}</tbody></table>`}
 ${queue.length > 10 ? `<p class="muted">…e mais ${queue.length - 10} na fila.</p>` : ''}
+${(() => {
+  const { next } = dequeue(queue);
+  if (!next) return '';
+  const pack = formatWhatsAppPack(next);
+  return `<h2>📱 Pacote WhatsApp — próxima oferta (Fase 1, manual)</h2>
+<p class="muted">O piloto <b>não envia nada</b> ao WhatsApp — não existe API oficial de postagem em canal. Copie o pacote abaixo e encaminhe ao canal da Zappa no aplicativo. Link com UTM <code>utm_source=whatsapp&amp;utm_medium=channel</code>.</p>
+<pre style="white-space:pre-wrap;background:#f3f4f6;padding:1rem;border-radius:.5rem;font-size:.9rem">${escapeHtml(pack.text)}</pre>
+${pack.imageUrl !== '' ? `<p><a href="${escapeHtml(pack.imageUrl)}" target="_blank" rel="noopener">🖼️ Abrir imagem da oferta</a></p>` : ''}`;
+})()}
 ` : ''}
 <p class="muted">Comandos do bot: /status · /fila · /pausar · /retomar · /agora (só admin).</p>
 </body></html>`;
