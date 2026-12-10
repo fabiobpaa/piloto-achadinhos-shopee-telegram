@@ -155,13 +155,13 @@
       "sourceDetail": "api"
     }
   ],
-  "failures": 0,
+  "failures": 1,
   "paused": false,
   "postsToday": {
     "date": "2026-12-10",
     "count": 18
   },
-  "lastRunAt": "2026-12-10T20:10:01.406Z",
+  "lastRunAt": "2026-12-10T20:40:12.440Z",
   "priceHistory": {
     "58202078013": [
       {
