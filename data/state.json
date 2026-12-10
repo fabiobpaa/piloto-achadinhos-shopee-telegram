@@ -14,31 +14,14 @@
       "postedAt": "2026-12-10T15:15:22.711Z",
       "price": 39.9,
       "title": "2026 X96 Fones de ouvido sem fio Bluetooth Fones de ouvido esportivos abertos Fones de ouvido para jogos"
+    },
+    "23594275171": {
+      "postedAt": "2026-12-10T15:18:17.052Z",
+      "price": 46.9,
+      "title": "X98 TWS Fones de ouvido sem fio Bluetooth Fones ouvido esportivos abertos Fones de ouvido para jogos"
     }
   },
   "queue": [
-    {
-      "id": "shopee:23594275171",
-      "source": "shopee",
-      "itemId": "23594275171",
-      "title": "X98 TWS Fones de ouvido sem fio Bluetooth Fones ouvido esportivos abertos Fones de ouvido para jogos",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ls-mpb02le2w9vped",
-      "price": 46.9,
-      "originalPrice": 46.9,
-      "discountPct": 53,
-      "rating": 4.8,
-      "sold": 55,
-      "commissionRate": 7.000000000000001,
-      "commission": 3.283,
-      "affiliateUrl": "https://s.shopee.com.br/5LE8qyVKKM",
-      "keyword": "fone de ouvido",
-      "category": "fone de ouvido",
-      "score": 67,
-      "firstSeenAt": "2026-12-10T14:42:37.540Z",
-      "lastPrice": 46.9,
-      "lastCheckedAt": "2026-12-10T14:42:37.540Z",
-      "sourceDetail": "api"
-    },
     {
       "id": "shopee:58256124290",
       "source": "shopee",
@@ -88,9 +71,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-10",
-    "count": 3
+    "count": 4
   },
-  "lastRunAt": "2026-12-10T15:15:22.711Z",
+  "lastRunAt": "2026-12-10T15:18:17.052Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -109,7 +92,13 @@
         "price": 39.9,
         "at": "2026-12-10T15:15:22.711Z"
       }
+    ],
+    "23594275171": [
+      {
+        "price": 46.9,
+        "at": "2026-12-10T15:18:17.052Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-10T15:17:22.711Z"
+  "nextPostAfter": "2026-12-10T15:20:17.052Z"
 }
