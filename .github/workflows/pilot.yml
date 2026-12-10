@@ -4,11 +4,12 @@
 # - O job `pilot` executa `node dist/run.js --once` (build via `npm run build`).
 #   O motor usa TypeScript estrito com zero dependências de runtime
 #   (só `typescript` como devDependency); `npm ci` usa o package-lock.json.
-# - DRY_RUN=true e POSTING_ENABLED=false por padrão: o workflow NUNCA posta
-#   de verdade até o Fábio autorizar explicitamente. A postagem real só
-#   acontece quando o main() do run.ts injeta o sender do Telegram
-#   (createOfferSender) — o que só ocorre com POSTING_ENABLED=true,
-#   DRY_RUN=false, TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID presentes.
+# - Postagem real ATIVADA pelo Fábio em 2026-12-10 (autorização explícita):
+#   DRY_RUN=false e POSTING_ENABLED=true. O workflow posta de verdade quando
+#   o main() do run.ts injeta o sender do Telegram (createOfferSender) — o
+#   que só ocorre com POSTING_ENABLED=true, DRY_RUN=false,
+#   TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID presentes. Para voltar ao dry-run,
+#   reverta as duas variáveis abaixo e faça push.
 #
 # O cron do GitHub usa UTC. 15 min é o intervalo do piloto; o scheduler
 # interno (janela 09–22h America/Sao_Paulo, teto 20/dia) decide se posta.
@@ -32,8 +33,8 @@ jobs:
     timeout-minutes: 10
     env:
       TZ: America/Sao_Paulo
-      DRY_RUN: 'true'
-      POSTING_ENABLED: 'false'
+      DRY_RUN: 'false'
+      POSTING_ENABLED: 'true'
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       TELEGRAM_ADMIN_IDS: ${{ secrets.TELEGRAM_ADMIN_IDS }}
