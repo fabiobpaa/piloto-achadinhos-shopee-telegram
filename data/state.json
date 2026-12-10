@@ -181,6 +181,28 @@
       "lastPrice": 263.52,
       "lastCheckedAt": "2026-12-10T21:10:07.626Z",
       "sourceDetail": "api"
+    },
+    {
+      "id": "shopee:56768470691",
+      "source": "shopee",
+      "itemId": "56768470691",
+      "title": "Tenis Calçado Infantil de Menina Branco Listra Rosa Escolar Confortável tênis infantil menina tênis infantil tênis bebê",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-821ga-mgicgpnogb2jbc",
+      "price": 50.45,
+      "originalPrice": 51.1,
+      "discountPct": 28,
+      "rating": 4.9,
+      "sold": 419,
+      "commissionRate": 8,
+      "commission": 4.036,
+      "affiliateUrl": "https://s.shopee.com.br/5VXZWGV60m",
+      "keyword": "tênis",
+      "category": "tênis",
+      "score": 61,
+      "firstSeenAt": "2026-12-10T21:40:11.655Z",
+      "lastPrice": 50.45,
+      "lastCheckedAt": "2026-12-10T21:40:11.655Z",
+      "sourceDetail": "api"
     }
   ],
   "failures": 0,
@@ -189,7 +211,7 @@
     "date": "2026-12-10",
     "count": 19
   },
-  "lastRunAt": "2026-12-10T21:10:02.911Z",
+  "lastRunAt": "2026-12-10T21:39:59.117Z",
   "priceHistory": {
     "58202078013": [
       {
