@@ -17,6 +17,15 @@
   .cta small { display: block; font-size: 13px; font-weight: 600; color: #fff; margin-top: 4px; }
   .cta-whats { display: block; background: #25D366; color: #fff; font-size: 20px; font-weight: 900; text-decoration: none; padding: 18px 20px; border-radius: 999px; margin: 0 0 12px; }
   .cta-whats small { display: block; font-size: 13px; font-weight: 600; color: #fff; margin-top: 4px; }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 10; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: #fff; color: #111; border-radius: 16px; padding: 24px 22px; max-width: 480px; width: 100%; text-align: left; }
+  .modal h2 { font-size: 21px; font-weight: 900; margin-bottom: 12px; text-align: center; }
+  .modal p, .modal li { font-size: 15.5px; line-height: 1.55; }
+  .modal ul { padding-left: 20px; margin: 10px 0 18px; }
+  .modal li { margin-bottom: 8px; }
+  .modal-confirm { display: block; background: #25D366; color: #fff; font-size: 18px; font-weight: 900; text-decoration: none; text-align: center; padding: 16px 20px; border-radius: 999px; margin-bottom: 10px; }
+  .modal-cancel { display: block; background: #eee; color: #111; font-size: 16px; font-weight: 700; text-decoration: none; text-align: center; padding: 14px 20px; border-radius: 999px; cursor: pointer; border: none; width: 100%; font-family: inherit; }
   .free { font-size: 14px; font-weight: 700; margin-bottom: 30px; }
   .steps { background: #111; color: #fff; border-radius: 16px; padding: 22px 20px; text-align: left; margin-bottom: 22px; }
   .steps h2 { color: #FDDA02; font-size: 17px; margin-bottom: 12px; text-align: center; }
@@ -40,7 +49,34 @@
   <p class="sub">Ofertas da Shopee com preço conferido antes de postar. Só desconto de verdade, todo dia, no Telegram ou no WhatsApp.</p>
 
   <a class="cta" href="https://t.me/zappaoficial">Entrar no canal no Telegram<small>Grátis — é só tocar e entrar</small></a>
-  <a class="cta-whats" href="https://chat.whatsapp.com/I5bFUbSpmHbHf4riXdj11W">Entrar no grupo no WhatsApp<small>Grátis — é só tocar e entrar</small></a>
+  <a class="cta-whats" id="whats-btn" href="https://chat.whatsapp.com/I5bFUbSpmHbHf4riXdj11W">Entrar no grupo no WhatsApp<small>Grátis — é só tocar e entrar</small></a>
+  <div class="modal-overlay" id="join-modal" role="dialog" aria-modal="true" aria-labelledby="join-modal-title">
+    <div class="modal">
+      <h2 id="join-modal-title">Antes de entrar no grupo</h2>
+      <p>Você está prestes a entrar no grupo <b>Zappa — Ofertas Shopee</b> no WhatsApp. Confirme que você quer entrar:</p>
+      <ul>
+        <li>Você vai receber as ofertas da Shopee com preço conferido — no máximo 20 por dia.</li>
+        <li><b>Seu número de telefone fica visível para os outros membros do grupo.</b></li>
+        <li>Só os administradores podem enviar mensagens no grupo.</li>
+        <li>Você pode sair do grupo a qualquer momento.</li>
+      </ul>
+      <a class="modal-confirm" href="https://chat.whatsapp.com/I5bFUbSpmHbHf4riXdj11W">Sim, quero entrar no grupo</a>
+      <button class="modal-cancel" id="join-modal-cancel" type="button">Voltar</button>
+    </div>
+  </div>
+  <script>
+  (function () {
+    var btn = document.getElementById('whats-btn');
+    var overlay = document.getElementById('join-modal');
+    var cancel = document.getElementById('join-modal-cancel');
+    if (!btn || !overlay) return;
+    btn.addEventListener('click', function (e) { e.preventDefault(); overlay.classList.add('open'); });
+    function close() { overlay.classList.remove('open'); }
+    if (cancel) cancel.addEventListener('click', close);
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
+  </script>
   <p class="free">⚡ Achou. Conferiu. Zappa.</p>
 
   <div class="steps">
@@ -55,7 +91,7 @@
   <p class="seal"><span>✓ PREÇO CONFERIDO</span><br><br>
   O preço é conferido no momento da postagem e pode mudar na loja. O Zappa não vende produtos: os links levam para a Shopee.</p>
 
-  <p class="privacy" id="privacidade"><b>Privacidade:</b> esta página não coleta, armazena ou compartilha nenhum dado seu. Ao tocar num botão, você é levado ao canal Zappa no Telegram (@zappaoficial) ou ao grupo Zappa no WhatsApp, onde valem os termos e a política de privacidade de cada aplicativo. Para deixar de receber as ofertas, basta sair do canal ou do grupo a qualquer momento. Dúvidas: fale com o canal pelo Telegram.</p>
+  <p class="privacy" id="privacidade"><b>Privacidade:</b> esta página não coleta, armazena ou compartilha nenhum dado seu. Ao tocar num botão, você é levado ao canal Zappa no Telegram (@zappaoficial) ou ao grupo Zappa no WhatsApp, onde valem os termos e a política de privacidade de cada aplicativo. No grupo do WhatsApp, seu número fica visível para os outros membros; só os administradores enviam mensagens. Para deixar de receber as ofertas, basta sair do canal ou do grupo a qualquer momento. Dúvidas: fale com o canal pelo Telegram.</p>
 
   <footer>Zappa — Ofertas Shopee · Telegram: @zappaoficial · WhatsApp: grupo Zappa — Ofertas Shopee<br>
   Ofertas e preços são da Shopee e podem mudar sem aviso.</footer>
