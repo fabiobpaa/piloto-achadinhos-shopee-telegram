@@ -34,31 +34,14 @@
       "postedAt": "2026-12-10T15:30:39.490Z",
       "price": 43.13,
       "title": "Faixa De Luz De Grade LED Ultrafina 60W Neblina Branca Amarela De Cor Dupla Para UTV ATV Off-Road"
+    },
+    "54406157307": {
+      "postedAt": "2026-12-10T15:33:47.678Z",
+      "price": 49.57,
+      "title": "Faixa De Luz De Grade LED Ultrafina 60W Neblina Branca Amarela De Cor Dupla Para UTV ATV Off-Road"
     }
   },
   "queue": [
-    {
-      "id": "shopee:54406157307",
-      "source": "shopee",
-      "itemId": "54406157307",
-      "title": "Faixa De Luz De Grade LED Ultrafina 60W Neblina Branca Amarela De Cor Dupla Para UTV ATV Off-Road",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134301-8262c-mkdni3yfzapu12",
-      "price": 49.57,
-      "originalPrice": 70.32,
-      "discountPct": 44,
-      "rating": 4.9,
-      "sold": 52,
-      "commissionRate": 14.000000000000002,
-      "commission": 6.9398,
-      "affiliateUrl": "https://s.shopee.com.br/9AQrTdRr5B",
-      "keyword": "eletrônicos",
-      "category": "eletrônicos",
-      "score": 70,
-      "firstSeenAt": "2026-12-10T15:30:47.380Z",
-      "lastPrice": 49.57,
-      "lastCheckedAt": "2026-12-10T15:30:47.380Z",
-      "sourceDetail": "api"
-    },
     {
       "id": "shopee:25974859495",
       "source": "shopee",
@@ -152,9 +135,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-10",
-    "count": 7
+    "count": 8
   },
-  "lastRunAt": "2026-12-10T15:30:39.490Z",
+  "lastRunAt": "2026-12-10T15:33:47.678Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -197,7 +180,13 @@
         "price": 43.13,
         "at": "2026-12-10T15:30:39.490Z"
       }
+    ],
+    "54406157307": [
+      {
+        "price": 49.57,
+        "at": "2026-12-10T15:33:47.678Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-10T15:32:39.490Z"
+  "nextPostAfter": "2026-12-10T15:35:47.678Z"
 }
