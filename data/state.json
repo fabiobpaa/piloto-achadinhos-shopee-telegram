@@ -83,29 +83,57 @@
       "price": 39.99,
       "title": "CHENXIAOHONG Bolsa De Ombro Feminina Bolsa Transversal Bolsa De Ombro Bolsa Feminina Grande Bag Bolsas Mochilas Casual",
       "category": "bolsa feminina"
+    },
+    "23593243765": {
+      "postedAt": "2026-12-10T16:39:59.688Z",
+      "price": 79.9,
+      "title": "Kit Jogo de Lençol 4 Peças Percal 400 Fios Toque Macio Jogo de Lençol Casal Queen Size/ King Size",
+      "category": "jogo de lençol"
     }
   },
   "queue": [
     {
-      "id": "shopee:23593243765",
+      "id": "shopee:58212386832",
       "source": "shopee",
-      "itemId": "23593243765",
-      "title": "Kit Jogo de Lençol 4 Peças Percal 400 Fios Toque Macio Jogo de Lençol Casal Queen Size/ King Size",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-lzjg7ohpxy1h41",
-      "price": 79.9,
-      "originalPrice": 115.9,
-      "discountPct": 28,
-      "rating": 4.9,
-      "sold": 752,
-      "commissionRate": 10,
-      "commission": 7.99,
-      "affiliateUrl": "https://s.shopee.com.br/9V3huSslre",
-      "keyword": "jogo de lençol",
-      "category": "jogo de lençol",
-      "score": 68,
-      "firstSeenAt": "2026-12-10T16:03:04.069Z",
-      "lastPrice": 79.9,
-      "lastCheckedAt": "2026-12-10T16:03:04.069Z",
+      "itemId": "58212386832",
+      "title": "2026 Smartwatch BW10 Mini 38MM Relógio Inteligente 3D Tela Curva NFC GPS ChatGPT Bluetooth CALL Esportivos Smartwatch",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820ll-mqei089q0jcz45",
+      "price": 129.99,
+      "originalPrice": 129.99,
+      "discountPct": 60,
+      "rating": 4.8,
+      "sold": 272,
+      "commissionRate": 3,
+      "commission": 3.8997,
+      "affiliateUrl": "https://s.shopee.com.br/7fc3ifSOUC",
+      "keyword": "smartwatch",
+      "category": "smartwatch",
+      "score": 74,
+      "firstSeenAt": "2026-12-10T16:40:04.636Z",
+      "lastPrice": 129.99,
+      "lastCheckedAt": "2026-12-10T16:40:04.636Z",
+      "sourceDetail": "api"
+    },
+    {
+      "id": "shopee:19999887950",
+      "source": "shopee",
+      "itemId": "19999887950",
+      "title": "2026 Novo Relógio Smartwatch S20PROMAX,S20Ultra 7 Em 1Alças 49MM Tela De Toque Completo Esporte Smartwatch",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m7-mn29v233typue9",
+      "price": 59.88,
+      "originalPrice": 59.88,
+      "discountPct": 73,
+      "rating": 4.8,
+      "sold": 170,
+      "commissionRate": 3,
+      "commission": 1.7964,
+      "affiliateUrl": "https://s.shopee.com.br/7pvTuyRl9F",
+      "keyword": "smartwatch",
+      "category": "smartwatch",
+      "score": 73,
+      "firstSeenAt": "2026-12-10T16:40:04.636Z",
+      "lastPrice": 59.88,
+      "lastCheckedAt": "2026-12-10T16:40:04.636Z",
       "sourceDetail": "api"
     }
   ],
@@ -113,9 +141,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-10",
-    "count": 14
+    "count": 15
   },
-  "lastRunAt": "2026-12-10T16:05:51.855Z",
+  "lastRunAt": "2026-12-10T16:39:59.688Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -200,7 +228,13 @@
         "price": 39.99,
         "at": "2026-12-10T16:05:51.855Z"
       }
+    ],
+    "23593243765": [
+      {
+        "price": 79.9,
+        "at": "2026-12-10T16:39:59.688Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-10T16:07:51.855Z"
+  "nextPostAfter": "2026-12-10T17:10:59.688Z"
 }
