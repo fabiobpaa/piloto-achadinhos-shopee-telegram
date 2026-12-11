@@ -60,7 +60,7 @@ import type { Offer } from './types.js';
 export const PACKS_GROUP_URL = 'https://chat.whatsapp.com/I5bFUbSpmHbHf4riXdj11W';
 /** URL pública da página de pacotes (GitHub Pages, pasta zappa/). */
 export const PACKS_PAGE_URL =
-  'https://fabiobpaa.github.io/piloto-achadinhos-shopee-telegram/zappa/pacotes/';
+  'https://zappaofertas.github.io/piloto-achadinhos-shopee-telegram/zappa/pacotes/';
 /** Diretório de saída padrão (relativo à raiz do repo). */
 export const DEFAULT_PACKS_OUT_DIR = 'zappa/pacotes';
 /** Subpasta das imagens, dentro do diretório de saída. */

@@ -279,7 +279,7 @@ só deixa o encaminhamento pronto:
    O link curto de afiliado vai intacto — os UTMs entram só como query
    string, sem quebrar o redirect nem a comissão.
 3. **Postar num só toque — página de pacotes:**
-   https://fabiobpaa.github.io/piloto-achadinhos-shopee-telegram/zappa/pacotes/
+   https://zappaofertas.github.io/piloto-achadinhos-shopee-telegram/zappa/pacotes/
    Abra no celular: cada oferta da fila é um cartão com a imagem e o
    texto. Toque em **"Compartilhar no WhatsApp"** — a imagem e o texto
    vão juntos (Web Share API). No seletor do WhatsApp, escolha o grupo
