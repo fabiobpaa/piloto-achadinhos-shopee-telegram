@@ -421,8 +421,10 @@ export interface GeneratePacksResult {
   pagePath: string;
 }
 
-/** Quantas ofertas postadas a página mostra (as mais recentes). */
-export const PACKS_POSTED_LIMIT = 12;
+/** Quantas ofertas postadas a página mostra: todas (pedido do Fábio em
+ *  2026-12-11, "mostrar todas as ofertas que foram postadas"), mais nova
+ *  primeiro. O teto alto só evita página infinita daqui a meses. */
+export const PACKS_POSTED_LIMIT = 100;
 
 /**
  * Ofertas já postadas no Telegram, prontas para a página de pacotes:
