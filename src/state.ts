@@ -98,6 +98,13 @@ export function markPosted(state: PilotState, offer: Offer, at = new Date().toIS
     price: offer.price,
     title: offer.title,
     category: offer.category ?? offer.keyword ?? '',
+    // Snapshot para a página de pacotes do WhatsApp (ofertas postadas).
+    imageUrl: offer.imageUrl,
+    affiliateUrl: offer.affiliateUrl,
+    originalPrice: offer.originalPrice,
+    discountPct: offer.discountPct,
+    rating: offer.rating,
+    sold: offer.sold,
   };
   recordPrice(state, offer.itemId, offer.price, at);
   resetDailyCounterIfNeeded(state, new Date(at));

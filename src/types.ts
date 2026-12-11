@@ -50,17 +50,39 @@ export interface ManualOfferInput {
   title?: string;
 }
 
+/** Registro de um item já postado no Telegram. */
+export interface PostedRecord {
+  postedAt: string; // ISO
+  price: number;
+  title?: string;
+  category?: string;
+  /**
+   * Snapshot da oferta no momento do post (desde 2026-12-11), para a
+   * página de pacotes do WhatsApp mostrar as ofertas JÁ postadas no
+   * Telegram — prontas para o Fábio encaminhar ao grupo. Antes a página
+   * mostrava a fila, e os cartões ficavam parados nela por horas ("não
+   * tem nada novo", Fábio em 2026-12-11). Registros antigos sem snapshot
+   * são ignorados pela página.
+   */
+  imageUrl?: string;
+  affiliateUrl?: string;
+  originalPrice?: number;
+  discountPct?: number;
+  rating?: number;
+  sold?: number;
+}
+
 /** Estado persistente em data/state.json. */
 export interface PilotState {
   /**
-   * Itens já postados: itemId -> { postedAt, price, title?, category? }.
+   * Itens já postados: itemId -> PostedRecord.
    * `title` é opcional para compatibilidade retroativa: estados antigos
    * sem título continuam carregando (o dedup por título só ignora esses).
    * `category` (desde 2026-12-10) alimenta a regra de diversidade: no
    * máximo 2 posts da mesma categoria por dia. Estados antigos sem
    * categoria contam como '' e são ignorados pela contagem.
    */
-  posted: Record<string, { postedAt: string; price: number; title?: string; category?: string }>;
+  posted: Record<string, PostedRecord>;
   queue: Offer[];
   failures: number;
   paused: boolean;

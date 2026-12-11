@@ -12,6 +12,7 @@ import {
   extensionForContentType,
   generatePacksPage,
   packCardData,
+  postedOffersForPacks,
   prunePackImages,
   renderPacksPage,
   sanitizeImageBase,
@@ -243,4 +244,54 @@ test('CLI gera a página a partir do estado e não altera o state.json', async (
   assert.ok(readFileSync(join(outDir, 'index.html'), 'utf-8').includes('Oferta CLI'));
   assert.equal(readFileSync(statePath, 'utf-8'), antes, 'o CLI é somente leitura do estado');
   assert.deepEqual(readdirSync(join(outDir, 'img')), [], 'sem mock de rede a imagem não baixa, mas a página sai');
+});
+
+test('postedOffersForPacks: só postadas com snapshot, mais nova primeiro', () => {
+  const state = {
+    ...emptyState(),
+    posted: {
+      '2001': { postedAt: '2026-12-11T11:00:00.000Z', price: 10, title: 'Antiga sem snapshot' },
+      '2002': {
+        postedAt: '2026-12-11T11:10:00.000Z', price: 20, title: 'Postada antes',
+        imageUrl: 'https://cdn/2', affiliateUrl: 'https://s.shopee.com.br/bbb',
+        originalPrice: 40, discountPct: 50, rating: 4.8, sold: 100,
+      },
+      '2003': {
+        postedAt: '2026-12-11T11:11:00.000Z', price: 30, title: 'Postada agora',
+        imageUrl: 'https://cdn/3', affiliateUrl: 'https://s.shopee.com.br/ccc',
+        originalPrice: 60, discountPct: 50, rating: 4.9, sold: 200,
+      },
+    },
+  };
+  const offers = postedOffersForPacks(state);
+  assert.deepEqual(offers.map((o) => o.itemId), ['2003', '2002']);
+  assert.equal(offers[0].affiliateUrl, 'https://s.shopee.com.br/ccc');
+  assert.equal(offers[0].price, 30);
+});
+
+test('generatePacksPage prefere as postadas no Telegram à fila', async () => {
+  const dir = makeTempDir();
+  const outDir = join(dir, 'pacotes');
+  const state = {
+    ...emptyState(),
+    queue: [makeOffer({ itemId: '1001', title: 'Na fila parada', score: 99, imageUrl: 'https://cdn/q' })],
+    posted: {
+      '2003': {
+        postedAt: '2026-12-11T11:11:00.000Z', price: 30, title: 'Acabou de sair no Telegram',
+        imageUrl: 'https://cdn/3', affiliateUrl: 'https://s.shopee.com.br/ccc',
+        originalPrice: 60, discountPct: 50, rating: 4.9, sold: 200,
+      },
+    },
+  };
+  const statePath = join(dir, 'state.json');
+  writeFileSync(statePath, JSON.stringify(state, null, 2), 'utf-8');
+  const fetchFn = mockFetch(new Map([
+    ['https://cdn/3', { status: 200, contentType: 'image/jpeg', bytes: new Uint8Array([3]) }],
+  ]));
+  const r = await generatePacksPage({ statePath, outDir, fetchFn });
+  assert.equal(r.offers, 1);
+  const html = readFileSync(join(outDir, 'index.html'), 'utf-8');
+  assert.ok(html.includes('Acabou de sair no Telegram'));
+  assert.ok(!html.includes('Na fila parada'), 'a fila não aparece quando há postadas');
+  assert.ok(html.includes('acabaram de sair no Telegram'), 'subtítulo explica a origem');
 });

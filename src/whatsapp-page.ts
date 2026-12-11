@@ -6,8 +6,12 @@
  * verde — verificado em dez/2026, pesquisa em
  * ~/workspace/ofertas/whatsapp/pesquisa-whatsapp-2026-12-10.md), então o
  * piloto NUNCA posta sozinho no grupo. O que esta página faz é deixar o
- * encaminhamento num só toque: cada oferta da fila vira um cartão com a
- * imagem, o texto do pacote e um botão "Compartilhar no WhatsApp".
+ * encaminhamento num só toque: cada oferta já postada no Telegram vira
+ * um cartão com a imagem, o texto do pacote e um botão "Compartilhar no
+ * WhatsApp" — o Fábio espelha no grupo o que acabou de sair no canal.
+ * (Até 2026-12-11 a página mostrava a fila; os cartões ficavam parados
+ * nela por horas e o Fábio cobrou: "não tem nada novo". A fila continua
+ * como fallback só enquanto não há nenhuma postada com snapshot.)
  *
  * Como funciona no celular do Fábio:
  * 1. Ele abre a página (GitHub Pages, HTTPS) e toca em "Compartilhar no
@@ -35,16 +39,16 @@
  * imagem já vai anexada, então a URL no texto seria ruído. O texto de
  * "Copiar" mantém o pacote completo.
  *
- * Geração: `npm run whatsapp-page` (ou o workflow, a cada ciclo) lê a
- * fila atual de data/state.json, baixa a imagem de cada oferta para
- * zappa/pacotes/img/, apaga imagens de ofertas que saíram da fila e
+ * Geração: `npm run whatsapp-page` (ou o workflow, a cada ciclo) lê as
+ * ofertas postadas de data/state.json, baixa a imagem de cada uma para
+ * zappa/pacotes/img/, apaga imagens de ofertas que saíram da página e
  * escreve zappa/pacotes/index.html. Nada aqui toca no garimpo Shopee,
  * score, dedup, fila, revalidação, janela, teto do Telegram nem no
  * envio ao Telegram. Nenhum segredo novo, nenhum custo, nenhuma chamada
  * a qualquer API do WhatsApp.
  *
  * Uso:
- *   npm run whatsapp-page        # gera zappa/pacotes/ a partir da fila
+ *   npm run whatsapp-page        # gera zappa/pacotes/ das ofertas postadas
  * Variáveis: STATE_PATH (padrão data/state.json), PACKS_OUT_DIR
  * (padrão zappa/pacotes). O CLI nunca escreve em data/state.json.
  */
@@ -54,7 +58,7 @@ import { fileURLToPath } from 'node:url';
 import { DEFAULT_STATE_PATH, loadState } from './state.js';
 import { escapeHtml, formatBRL, truncate } from './templates.js';
 import { formatWhatsAppPack } from './whatsapp-pack.js';
-import type { Offer } from './types.js';
+import type { Offer, PilotState } from './types.js';
 
 /** Grupo do WhatsApp da Zappa (criado pelo Fábio em 10/12/2026; antes era um canal). */
 export const PACKS_GROUP_URL = 'https://chat.whatsapp.com/I5bFUbSpmHbHf4riXdj11W';
@@ -209,9 +213,18 @@ function formatGeneratedAt(iso: string): string {
 export function renderPacksPage(
   offers: Offer[],
   imageFiles: Map<string, string>,
-  opts: { groupUrl?: string; generatedAt?: string } = {},
+  opts: {
+    groupUrl?: string;
+    generatedAt?: string;
+    /** true = mantém a ordem recebida (postadas: mais nova primeiro). */
+    preserveOrder?: boolean;
+    /** Origem dos cartões: muda o subtítulo e o aviso de página vazia. */
+    source?: 'posted' | 'queue';
+  } = {},
 ): string {
-  const sorted = [...offers].sort((a, b) => b.score - a.score || b.discountPct - a.discountPct);
+  const sorted = opts.preserveOrder
+    ? [...offers]
+    : [...offers].sort((a, b) => b.score - a.score || b.discountPct - a.discountPct);
   const groupUrl = opts.groupUrl ?? PACKS_GROUP_URL;
   const generatedAt = opts.generatedAt ?? new Date().toISOString();
   const cards = sorted.map((offer, i) => packCardData(offer, imageFiles));
@@ -219,7 +232,9 @@ export function renderPacksPage(
 
   const cardsHtml =
     sorted.length === 0
-      ? '<p class="empty">Fila vazia no momento — nenhuma oferta aguardando. Volte daqui a pouco: o piloto enche a fila sozinho a cada ciclo.</p>'
+      ? opts.source === 'posted'
+        ? '<p class="empty">Nenhuma oferta postada ainda. Assim que sair uma no Telegram, ela aparece aqui pronta para encaminhar.</p>'
+        : '<p class="empty">Fila vazia no momento — nenhuma oferta aguardando. Volte daqui a pouco: o piloto enche a fila sozinho a cada ciclo.</p>'
       : sorted
           .map((offer, i) => {
             const card = cards[i];
@@ -287,7 +302,7 @@ ${imgHtml}
   <img class="logo" src="../logo-zappa.webp?v=3" alt="Zappa — etiqueta preta com raio amarelo">
   <div class="brand">Zappa — Ofertas Shopee</div>
   <h1>Pacotes prontos para o WhatsApp</h1>
-  <p class="sub">Um toque por oferta: a imagem e o texto vão juntos para o WhatsApp, direto para o grupo.</p>
+  <p class="sub">${opts.source === 'posted' ? 'As ofertas que acabaram de sair no Telegram, prontas para o grupo: um toque e a imagem e o texto vão juntos para o WhatsApp.' : 'Um toque por oferta: a imagem e o texto vão juntos para o WhatsApp, direto para o grupo.'}</p>
 
   <div class="howto">
     <h2>Como postar no grupo</h2>
@@ -392,8 +407,45 @@ export interface GeneratePacksResult {
   pagePath: string;
 }
 
+/** Quantas ofertas postadas a página mostra (as mais recentes). */
+export const PACKS_POSTED_LIMIT = 12;
+
 /**
- * Gera a página de pacotes a partir da fila atual: baixa as imagens,
+ * Ofertas já postadas no Telegram, prontas para a página de pacotes:
+ * só as que têm snapshot (affiliateUrl), mais nova primeiro, até
+ * `limit`. Devolve no formato Offer que o renderizador já usa.
+ */
+export function postedOffersForPacks(state: PilotState, limit = PACKS_POSTED_LIMIT): Offer[] {
+  return Object.entries(state.posted)
+    .filter(([, r]) => typeof r.affiliateUrl === 'string' && r.affiliateUrl !== '')
+    .sort((a, b) => b[1].postedAt.localeCompare(a[1].postedAt))
+    .slice(0, limit)
+    .map(([itemId, r]) => ({
+      id: itemId,
+      source: 'shopee' as const,
+      itemId,
+      title: r.title ?? '',
+      imageUrl: r.imageUrl ?? '',
+      price: r.price,
+      originalPrice: r.originalPrice ?? r.price,
+      discountPct: r.discountPct ?? 0,
+      rating: r.rating ?? 0,
+      sold: r.sold ?? 0,
+      commissionRate: 0,
+      commission: 0,
+      affiliateUrl: r.affiliateUrl as string,
+      keyword: r.category ?? '',
+      category: r.category ?? '',
+      score: 0,
+      firstSeenAt: r.postedAt,
+      lastPrice: r.price,
+      lastCheckedAt: r.postedAt,
+      postedAt: r.postedAt,
+    }));
+}
+
+/**
+ * Gera a página de pacotes a partir das ofertas postadas: baixa as imagens,
  * limpa as obsoletas e escreve index.html. Falha numa imagem nunca
  * derruba a geração; só a leitura do estado ou a escrita da página
  * lançam erro (o workflow roda isto como best-effort).
@@ -404,11 +456,22 @@ export async function generatePacksPage(opts: GeneratePacksOptions = {}): Promis
   const imgDir = join(outDir, PACKS_IMAGE_DIR);
   const log = opts.log ?? (() => {});
   const state = loadState(statePath);
-  const sorted = [...state.queue].sort((a, b) => b.score - a.score || b.discountPct - a.discountPct);
+  // Postadas primeiro (o que acabou de sair no Telegram); a fila só entra
+  // como fallback enquanto nenhuma postada tem snapshot.
+  const posted = postedOffersForPacks(state);
+  const source = posted.length > 0 ? 'posted' : 'queue';
+  const sorted =
+    source === 'posted'
+      ? posted
+      : [...state.queue].sort((a, b) => b.score - a.score || b.discountPct - a.discountPct);
   const imageFiles = await downloadPackImages(sorted, imgDir, opts.fetchFn ?? fetch, log);
   const pruned = prunePackImages(imgDir, new Set(imageFiles.values()));
   const generatedAt = (opts.now ?? new Date()).toISOString();
-  const html = renderPacksPage(sorted, imageFiles, { generatedAt });
+  const html = renderPacksPage(sorted, imageFiles, {
+    generatedAt,
+    preserveOrder: source === 'posted',
+    source,
+  });
   mkdirSync(outDir, { recursive: true });
   const pagePath = join(outDir, 'index.html');
   writeFileSync(pagePath, html, 'utf-8');
@@ -416,7 +479,7 @@ export async function generatePacksPage(opts: GeneratePacksOptions = {}): Promis
 }
 
 /**
- * CLI: gera a página de pacotes a partir da fila atual. Somente leitura
+ * CLI: gera a página de pacotes a partir das ofertas postadas. Somente leitura
  * do estado (nunca escreve em data/state.json). Saída 0 mesmo com fila
  * vazia ou imagens que falharam — a página sai mesmo assim; só falha
  * de verdade (estado ilegível, disco) devolve 1.
