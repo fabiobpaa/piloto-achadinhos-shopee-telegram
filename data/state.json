@@ -280,10 +280,10 @@
   "failures": 0,
   "paused": false,
   "postsToday": {
-    "date": "2026-12-10",
-    "count": 20
+    "date": "2026-12-11",
+    "count": 0
   },
-  "lastRunAt": "2026-12-11T02:40:08.535Z",
+  "lastRunAt": "2026-12-11T03:10:05.972Z",
   "priceHistory": {
     "58202078013": [
       {
