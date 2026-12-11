@@ -41,12 +41,13 @@ test('sem texto enganoso: sem desconto/rating/vendas quando o dado não existe',
   assert.ok(msg.caption.includes('Preço verificado antes do envio'));
 });
 
-test('preço antigo riscado só aparece quando originalPrice > price', () => {
-  const comDesconto = formatOfferMessage(makeOffer({ price: 49.9, originalPrice: 99.9, discountPct: 50 }));
-  assert.match(comDesconto.caption, /<s>R\$\s99,90<\/s> por <b>R\$\s49,90<\/b>/);
-  assert.ok(comDesconto.caption.includes('💸 Desconto de 50%'));
-  const semDesconto = formatOfferMessage(makeOffer({ price: 49.9, originalPrice: 49.9, discountPct: 0 }));
-  assert.ok(!semDesconto.caption.includes('<s>'));
+test('preço honesto: nunca mostra "de/por" (priceMax é faixa de variantes, não preço de lista)', () => {
+  // Correção 2026-12-11: "R$ 31,99 por R$ 29,99 · 57% OFF" parecia desconto falso.
+  const msg = formatOfferMessage(makeOffer({ price: 29.99, originalPrice: 31.99, discountPct: 57 }));
+  assert.ok(!msg.caption.includes('<s>'), 'sem preço antigo riscado');
+  assert.ok(!msg.caption.includes('31,99'), 'priceMax não aparece como preço antigo');
+  assert.match(msg.caption, /<b>R\$\s29,99<\/b>/);
+  assert.ok(msg.caption.includes('💸 Desconto de 57%'), 'o % é a taxa oficial da Shopee');
 });
 
 test('botão de CTA só existe com link http válido; sem link, sem teclado', () => {

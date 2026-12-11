@@ -113,8 +113,8 @@ function isHttpUrl(url: string): boolean {
 /**
  * Monta a mensagem de uma oferta para o canal.
  *
- * Estrutura: gancho curto -> título -> preço antigo riscado -> preço novo
- * -> desconto -> avaliação e vendas -> CTA (botão) -> rodapé de verificação.
+ * Estrutura: gancho curto -> título -> preço -> desconto (taxa oficial
+ * da Shopee) -> avaliação e vendas -> CTA (botão) -> rodapé de verificação.
  */
 export function formatOfferMessage(
   offer: Offer,
@@ -138,11 +138,12 @@ export function formatOfferMessage(
     lines.push('');
     lines.push(escapeHtml(truncate(offer.title, titleBudget)));
     lines.push('');
-    if (offer.originalPrice > offer.price) {
-      lines.push(`<s>${formatBRL(offer.originalPrice)}</s> por <b>${formatBRL(offer.price)}</b>`);
-    } else {
-      lines.push(`<b>${formatBRL(offer.price)}</b>`);
-    }
+  // PREÇO HONESTO (correção 2026-12-11): a API devolve priceMin/priceMax
+  // (faixa de preço das variantes) e priceDiscountRate (% da Shopee).
+  // Mostrar priceMax como "de" criava desconto falso visível
+  // ("R$ 31,99 por R$ 29,99 · 57% OFF"). Sem preço de lista real da API,
+  // o post mostra só o preço e o % oficial da Shopee — nada inventado.
+    lines.push(`<b>${formatBRL(offer.price)}</b>`);
     if (discount > 0) {
       lines.push(`💸 Desconto de ${discount}%`);
     }

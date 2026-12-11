@@ -96,8 +96,8 @@ export function whatsappLink(offer: Offer): string {
  * Monta o pacote WhatsApp de uma oferta já validada/enfileirada.
  * Função pura: não altera a oferta nem a fila.
  *
- * Estrutura: gancho curto -> título em negrito -> preço antigo riscado
- * (só quando maior que o atual) -> preço novo -> desconto -> avaliação
+ * Estrutura: gancho curto -> título em negrito -> preço -> desconto
+ * (taxa oficial da Shopee) -> avaliação
  * e vendas -> selo de verificação -> CTA com link -> URL da imagem.
  */
 export function formatWhatsAppPack(offer: Offer, opts: WhatsAppPackOptions = {}): WhatsAppPack {
@@ -115,11 +115,12 @@ export function formatWhatsAppPack(offer: Offer, opts: WhatsAppPackOptions = {})
   lines.push('');
   lines.push(`*${truncate(offer.title, WHATSAPP_TITLE_MAX)}*`);
   lines.push('');
-  if (offer.originalPrice > offer.price) {
-    lines.push(`De ~${formatBRL(offer.originalPrice)}~ por *${formatBRL(offer.price)}*`);
-  } else {
-    lines.push(`*${formatBRL(offer.price)}*`);
-  }
+  // PREÇO HONESTO (correção 2026-12-11): a API devolve priceMin/priceMax
+  // (faixa de preço das variantes) e priceDiscountRate (% da Shopee).
+  // Mostrar priceMax como "de" criava desconto falso visível
+  // ("R$ 31,99 por R$ 29,99 · 57% OFF"). Sem preço de lista real da API,
+  // o post mostra só o preço e o % oficial da Shopee — nada inventado.
+  lines.push(`*${formatBRL(offer.price)}*`);
   if (discount > 0) {
     lines.push(`💸 Desconto de ${discount}%`);
   }

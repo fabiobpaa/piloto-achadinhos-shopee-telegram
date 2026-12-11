@@ -15,7 +15,8 @@ test('pacote traz gancho, preço, desconto, avaliação, vendas, selo, link com 
   const pack = formatWhatsAppPack(makeOffer());
   assert.match(pack.text, /⚡ 50% OFF — Zappa achou/);
   assert.match(pack.text, /\*Produto simulado 1001\*/);
-  assert.match(pack.text, /De ~R\$\s99,90~ por \*R\$\s49,90\*/);
+  assert.match(pack.text, /\*R\$\s49,90\*/);
+  assert.ok(!pack.text.includes('99,90'), 'sem preço antigo inventado (priceMax é faixa de variantes)');
   assert.ok(pack.text.includes('💸 Desconto de 50%'));
   assert.ok(pack.text.includes('⭐ 4,8'));
   assert.match(pack.text, /1,2\s+mil vendidos/);
@@ -55,7 +56,7 @@ test('sem texto enganoso: sem desconto/avaliação/vendas/preço antigo quando o
   assert.ok(pack.text.includes('Preço verificado antes do envio'));
 });
 
-test('formatação do WhatsApp, não do Telegram: sem HTML, negrito com * e riscado com ~', () => {
+test('formatação do WhatsApp, não do Telegram: sem HTML, negrito com *', () => {
   const pack = formatWhatsAppPack(makeOffer({ title: 'Fone top & cia' }));
   assert.ok(!pack.text.includes('<b>'), 'sem tag <b> do Telegram');
   assert.ok(!pack.text.includes('</b>'), 'sem tag de fechamento do Telegram');
@@ -63,7 +64,7 @@ test('formatação do WhatsApp, não do Telegram: sem HTML, negrito com * e risc
   assert.ok(!pack.text.includes('&lt;'), 'sem escape HTML');
   assert.ok(!pack.text.includes('&amp;'), 'sem escape HTML');
   assert.match(pack.text, /\*Fone top & cia\*/, 'título em negrito com *');
-  assert.match(pack.text, /~R\$\s99,90~/, 'preço antigo riscado com ~');
+  assert.ok(!pack.text.includes('~'), 'sem preço riscado: nada de desconto falso');
 });
 
 test('sem link válido, o pacote sai sem o bloco do link (como o Telegram sem botão)', () => {
