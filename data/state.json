@@ -154,31 +154,21 @@
       "discountPct": 74,
       "rating": 5,
       "sold": 370
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:19999887950",
-      "source": "shopee",
-      "itemId": "19999887950",
-      "title": "2026 Novo Relógio Smartwatch S20PROMAX,S20Ultra 7 Em 1Alças 49MM Tela De Toque Completo Esporte Smartwatch",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m7-mn29v233typue9",
+    },
+    "19999887950": {
+      "postedAt": "2026-12-11T11:36:04.507Z",
       "price": 59.88,
+      "title": "2026 Novo Relógio Smartwatch S20PROMAX,S20Ultra 7 Em 1Alças 49MM Tela De Toque Completo Esporte Smartwatch",
+      "category": "smartwatch",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820m7-mn29v233typue9",
+      "affiliateUrl": "https://s.shopee.com.br/7pvTuyRl9F",
       "originalPrice": 59.88,
       "discountPct": 73,
       "rating": 4.8,
-      "sold": 170,
-      "commissionRate": 3,
-      "commission": 1.7964,
-      "affiliateUrl": "https://s.shopee.com.br/7pvTuyRl9F",
-      "keyword": "smartwatch",
-      "category": "smartwatch",
-      "score": 73,
-      "firstSeenAt": "2026-12-10T16:40:04.636Z",
-      "lastPrice": 59.88,
-      "lastCheckedAt": "2026-12-10T16:40:04.636Z",
-      "sourceDetail": "api"
-    },
+      "sold": 169
+    }
+  },
+  "queue": [
     {
       "id": "shopee:58266481267",
       "source": "shopee",
@@ -250,9 +240,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-11",
-    "count": 3
+    "count": 4
   },
-  "lastRunAt": "2026-12-11T11:34:57.555Z",
+  "lastRunAt": "2026-12-11T11:36:04.507Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -391,7 +381,13 @@
         "price": 18,
         "at": "2026-12-11T11:34:57.555Z"
       }
+    ],
+    "19999887950": [
+      {
+        "price": 59.88,
+        "at": "2026-12-11T11:36:04.507Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-11T11:35:57.555Z"
+  "nextPostAfter": "2026-12-11T11:37:04.507Z"
 }
