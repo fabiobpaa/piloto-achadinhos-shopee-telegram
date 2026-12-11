@@ -243,7 +243,7 @@ desenho, nunca posta sem eles.
 | `src/scoring.ts` | Nota 0–100 (desconto 40 + comissão 25 + vendas 20 + avaliação 15); limiar 60 |
 | `src/dedup.ts` | Não repete item em 5 dias nem título parecido (≥ 0,8) |
 | `src/queue.ts` | Fila ordenada por nota |
-| `src/scheduler.ts` | Janela 09–22h, intervalo 25–45 min, teto 20/dia, pausa após 3 falhas, repost por queda ≥ 5% após ≥ 3 dias |
+| `src/scheduler.ts` | Janela 07–22h, intervalo 25–45 min, teto 20/dia, pausa após 3 falhas, repost por queda ≥ 5% após ≥ 3 dias |
 | `src/state.ts` | `data/state.json` (escrita atômica); histórico de preços 90 dias |
 | `src/telegram.ts` | Envio pela Bot API oficial (com retry e fallback de foto) |
 | `src/templates.ts` | Legenda PT-BR no tom Zappa (≤ 1024 caracteres, HTML escapado, sem texto enganoso, selo "✓ PREÇO CONFERIDO") |

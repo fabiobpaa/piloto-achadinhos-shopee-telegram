@@ -11,7 +11,7 @@
  * explícita, sem revelar nada além disso.
  *
  * Teto e janela de postagem vêm do motor (config: MAX_POSTS_PER_DAY=20,
- * janela 09:00–22:00 America/Sao_Paulo) via `scheduler.canPostNow` —
+ * janela 07:00–22:00 America/Sao_Paulo) via `scheduler.canPostNow` —
  * /agora respeita exatamente as mesmas regras do ciclo automático.
  */
 import type { PilotConfig } from './config.js';
@@ -27,7 +27,7 @@ export interface CommandContext {
   state: PilotState;
   /** Fila atual (PilotState.queue), já ordenada por score. */
   queue: Offer[];
-  /** Config do motor; sem ela, usam-se os defaults (teto 20, 09–22h). */
+  /** Config do motor; sem ela, usam-se os defaults (teto 20, 07–22h). */
   cfg?: PilotConfig;
   /** "Agora" injetável (testes). Padrão: new Date(). */
   now?: Date;
@@ -79,7 +79,7 @@ export function parseCommand(text: string): { command: string; args: string[] } 
 function statusReply(ctx: CommandContext): string {
   const { state } = ctx;
   const cap = ctx.cfg?.maxPostsPerDay ?? 20;
-  const windowStart = ctx.cfg?.windowStartHour ?? 9;
+  const windowStart = ctx.cfg?.windowStartHour ?? 7;
   const windowEnd = ctx.cfg?.windowEndHour ?? 22;
   const lines = [
     '📊 <b>Status do piloto Shopee → Telegram</b>',

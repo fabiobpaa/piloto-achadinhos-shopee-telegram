@@ -1,4 +1,4 @@
-/** Scheduler: janela 09–22h, teto 20/dia, intervalo 25–45 min, pausa após 3 falhas, repost. */
+/** Scheduler: janela 07–22h, teto 20/dia, intervalo 25–45 min, pausa após 3 falhas, repost. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -24,9 +24,9 @@ test('hora em São Paulo: 12:00 UTC = 09:00 SP; 01:00 UTC (dia seguinte) = 22:00
   assert.equal(hourInSaoPaulo(new Date(Date.UTC(2026, 11, 11, 1, 0)), 'America/Sao_Paulo'), 22);
 });
 
-test('janela: 08:59 fora, 09:00 dentro, 21:59 dentro, 22:00 fora', () => {
-  assert.equal(isWithinWindow(CFG, spDate(2026, 12, 10, 8, 59)), false);
-  assert.equal(isWithinWindow(CFG, spDate(2026, 12, 10, 9, 0)), true);
+test('janela: 06:59 fora, 07:00 dentro, 21:59 dentro, 22:00 fora', () => {
+  assert.equal(isWithinWindow(CFG, spDate(2026, 12, 10, 6, 59)), false);
+  assert.equal(isWithinWindow(CFG, spDate(2026, 12, 10, 7, 0)), true);
   assert.equal(isWithinWindow(CFG, spDate(2026, 12, 10, 21, 59)), true);
   assert.equal(isWithinWindow(CFG, spDate(2026, 12, 10, 22, 0)), false);
 });
@@ -40,11 +40,11 @@ test('intervalo sorteado é sempre 25–45 min (random 0 -> 25; random ~1 -> 45)
   }
 });
 
-test('nextPostTime: dentro da janela soma o intervalo; fora empurra para 09:00 do dia seguinte', () => {
+test('nextPostTime: dentro da janela soma o intervalo; fora empurra para 07:00 do dia seguinte', () => {
   const t1 = nextPostTime(CFG, spDate(2026, 12, 10, 10, 0), () => 0);
   assert.equal(t1.getTime(), spDate(2026, 12, 10, 10, 25).getTime());
   const t2 = nextPostTime(CFG, spDate(2026, 12, 10, 21, 50), () => 0);
-  assert.equal(t2.getTime(), spDate(2026, 12, 11, 9, 0).getTime());
+  assert.equal(t2.getTime(), spDate(2026, 12, 11, 7, 0).getTime());
 });
 
 test('canPostNow: bloqueia pausado, fora da janela, teto e intervalo; libera no caso normal', () => {

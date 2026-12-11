@@ -106,7 +106,7 @@ export function loadConfig(envObj: Record<string, string | undefined> = process.
     dashboardUser: get('DASHBOARD_USER', 'admin'),
     dashboardPassword: get('DASHBOARD_PASSWORD'),
     timezone: get('TIMEZONE', 'America/Sao_Paulo'),
-    windowStartHour: getInt('WINDOW_START_HOUR', 9),
+    windowStartHour: getInt('WINDOW_START_HOUR', 7),
     windowEndHour: getInt('WINDOW_END_HOUR', 22),
     maxPostsPerDay: getInt('MAX_POSTS_PER_DAY', 20),
     dedupDays: getInt('DEDUP_DAYS', 5),

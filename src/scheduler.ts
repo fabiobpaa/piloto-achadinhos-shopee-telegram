@@ -2,7 +2,7 @@
  * Scheduler — decide QUANDO postar.
  *
  * Regras:
- * - Janela 09:00–22:00 (America/Sao_Paulo, configurável).
+ * - Janela 07:00–22:00 (America/Sao_Paulo, configurável).
  * - Intervalo aleatório de 25–45 min entre posts (configurável).
  * - Teto de 20 posts/dia (configurável).
  * - Pausa automática após 3 falhas consecutivas (configurável):

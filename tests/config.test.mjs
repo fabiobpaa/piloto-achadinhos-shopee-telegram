@@ -3,11 +3,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { canPostReally, hasShopeeCredentials, loadConfig, parseAdminIds } from '../dist/config.js';
 
-test('defaults seguros: dry-run ligado, postagem desligada, janela 09–22, teto 20, limiar 60', () => {
+test('defaults seguros: dry-run ligado, postagem desligada, janela 07–22, teto 20, limiar 60', () => {
   const cfg = loadConfig({});
   assert.equal(cfg.dryRun, true);
   assert.equal(cfg.postingEnabled, false);
-  assert.equal(cfg.windowStartHour, 9);
+  assert.equal(cfg.windowStartHour, 7);
   assert.equal(cfg.windowEndHour, 22);
   assert.equal(cfg.maxPostsPerDay, 20);
   assert.equal(cfg.minScore, 60);

@@ -32,7 +32,7 @@ test('/status mostra posts do dia, fila, pausa, falhas e último ciclo', () => {
   assert.match(r.reply, /3\/20/);
   assert.match(r.reply, /Fila:.*<b>2<\/b> oferta/);
   assert.match(r.reply, /Pausado:.*não/);
-  assert.match(r.reply, /9:00–22:00/);
+  assert.match(r.reply, /7:00–22:00/);
 });
 
 test('/fila: vazia avisa; com ofertas lista as 5 primeiras e conta o resto', () => {

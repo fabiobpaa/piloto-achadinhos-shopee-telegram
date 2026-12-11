@@ -12,7 +12,7 @@
 #   reverta as duas variáveis abaixo e faça push.
 #
 # O cron do GitHub usa UTC. 15 min é o intervalo do piloto; o scheduler
-# interno (janela 09–22h America/Sao_Paulo, teto 20/dia) decide se posta.
+# interno (janela 07–22h America/Sao_Paulo, teto 20/dia) decide se posta.
 #
 # ATENÇÃO 2026-12-10: o cron do GitHub NUNCA disparou sozinho (0 runs com
 # event=schedule até 11:31, workflow ativo). Garantia: scripts/watchdog-
@@ -40,7 +40,7 @@ on:
         required: false
         type: string
       window_start_hour:
-        description: 'Hora de abertura da janela de postagem NESTE ciclo manual (vazio = 9 padrão)'
+        description: 'Hora de abertura da janela de postagem NESTE ciclo manual (vazio = 7 padrão)'
         required: false
         type: string
 
@@ -71,11 +71,10 @@ jobs:
       # Catch-up inicial (2026-12-10): 3 páginas = 150 ofertas avaliadas
       # por ciclo, mesmos filtros. Vazio = 1 página (comportamento normal).
       SHOPEE_SEARCH_PAGES: ${{ inputs.search_pages || '1' }}
-      # Override manual da janela (2026-12-11): dispatch pode abrir a
-      # janela mais cedo só naquele ciclo (ex.: postar às 08h a pedido do
-      # Fábio). Vazio = 09:00 padrão; schedule e watchdog nunca passam o
-      # input, então o comportamento automático não muda.
-      WINDOW_START_HOUR: ${{ inputs.window_start_hour || '9' }}
+      # Janela abre às 07:00 (decisão do Fábio em 2026-12-11: "os
+      # envios não podem parar"). O input window_start_hour permite
+      # override só num ciclo manual; schedule e watchdog usam o 7.
+      WINDOW_START_HOUR: ${{ inputs.window_start_hour || '7' }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       TELEGRAM_ADMIN_IDS: ${{ secrets.TELEGRAM_ADMIN_IDS }}

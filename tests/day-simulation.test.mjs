@@ -1,5 +1,5 @@
 /**
- * Simulação de um dia inteiro (09h–22h America/Sao_Paulo) com relógio
+ * Simulação de um dia inteiro (07h–22h America/Sao_Paulo) com relógio
  * simulado e mock da Shopee — NUNCA dados reais nem chamadas de rede.
  *
  * Prova: nenhum item postado 2 vezes, teto de 20/dia respeitado, nenhum
@@ -132,7 +132,7 @@ function buildPool() {
   return pool;
 }
 
-test('simulação do dia inteiro: 09h–22h, 1 ciclo a cada 15 min (cron), mock Shopee + sender fake', async () => {
+test('simulação do dia inteiro: 07h–22h, 1 ciclo a cada 15 min (cron), mock Shopee + sender fake', async () => {
   const dir = makeTempDir();
   const paths = setupPaths(dir);
   const cfg = testConfig();
@@ -144,11 +144,11 @@ test('simulação do dia inteiro: 09h–22h, 1 ciclo a cada 15 min (cron), mock 
     posts.push({ itemId: offer.itemId, title: offer.title, at: new Date(tick), price: offer.price });
   };
 
-  // 09:00 → 22:00 SP, passo de 15 min = 53 ciclos (o das 22:00 prova que nada posta fora).
-  const start = spDate(2026, 12, 10, 9, 0);
+  // 07:00 → 22:00 SP, passo de 15 min = 61 ciclos (o das 22:00 prova que nada posta fora).
+  const start = spDate(2026, 12, 10, 7, 0);
   const totals = { cycles: 0, found: 0, filtered: 0, queued: 0, posted: 0, discarded: 0 };
   const intervalosSorteadosMin = [];
-  for (let step = 0; step <= 52; step++) {
+  for (let step = 0; step <= 60; step++) {
     tick = new Date(start.getTime() + step * 15 * 60 * 1000);
     const r = await runCycle({ ...paths, now: tick, log: () => {}, cfg, client, sender });
     totals.cycles += 1;
@@ -172,7 +172,7 @@ test('simulação do dia inteiro: 09h–22h, 1 ciclo a cada 15 min (cron), mock 
 
   // 2. Teto de 20/dia respeitado. O número exato varia (18–20) porque o
   // intervalo sorteado (25–45 min) é quantizado nos ticks de 15 min do
-  // cron: gaps reais de 30 ou 45 min (média 41,25 min) em 780 min de
+  // cron: gaps reais de 30 ou 45 min (média 41,25 min) em 900 min de
   // janela. O teto é provado separadamente (ver run-cycle.test.mjs:
   // com 20 posts no dia, o ciclo não posta).
   assert.ok(posts.length >= 18 && posts.length <= 20, `posts no dia: ${posts.length}`);
@@ -180,21 +180,21 @@ test('simulação do dia inteiro: 09h–22h, 1 ciclo a cada 15 min (cron), mock 
   assert.equal(state.postsToday.count, posts.length);
   assert.equal(state.postsToday.date, '2026-12-10');
 
-  // 3. Nenhum post fora da janela 09:00–22:00.
+  // 3. Nenhum post fora da janela 07:00–22:00.
   for (const p of posts) {
     const hour = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', hour: 'numeric', hourCycle: 'h23' }).format(p.at));
-    assert.ok(hour >= 9 && hour < 22, `post fora da janela às ${hour}h`);
+    assert.ok(hour >= 7 && hour < 22, `post fora da janela às ${hour}h`);
   }
 
   // 4. Intervalo entre posts: cada sorteio 25–45 min — exceto o último
-  // post do dia, cujo próximo horário é empurrado para 09:00 do dia
+  // post do dia, cujo próximo horário é empurrado para 07:00 do dia
   // seguinte (nextPostTime respeita a janela); o intervalo real >= 25 min.
   assert.equal(intervalosSorteadosMin.length, posts.length);
   for (const { sorteadoMin, nextPostAfter } of intervalosSorteadosMin) {
-    const ehEmpurraoParaAmanha = nextPostAfter === spDate(2026, 12, 11, 9, 0).toISOString();
+    const ehEmpurraoParaAmanha = nextPostAfter === spDate(2026, 12, 11, 7, 0).toISOString();
     assert.ok(
       (sorteadoMin >= 25 && sorteadoMin <= 45) || ehEmpurraoParaAmanha,
-      `intervalo sorteado ${sorteadoMin} min fora de 25–45 (e não é o empurrão para 09:00 do dia seguinte)`,
+      `intervalo sorteado ${sorteadoMin} min fora de 25–45 (e não é o empurrão para 07:00 do dia seguinte)`,
     );
   }
   for (let i = 1; i < posts.length; i++) {
