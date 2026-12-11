@@ -304,16 +304,28 @@
       "discountPct": 30,
       "rating": 4.8,
       "sold": 378
+    },
+    "23899516926": {
+      "postedAt": "2026-12-11T14:10:01.341Z",
+      "price": 10.78,
+      "title": "KiT 12/24/48 elástico de cabelo xuxinha de cabelo chuchinha de cabelo rabico cabelo buchinha de cabelo",
+      "category": "cabelo",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lt-mqfdoaz13abl6b",
+      "affiliateUrl": "https://s.shopee.com.br/1W1RquAQio",
+      "originalPrice": 42.99,
+      "discountPct": 64,
+      "rating": 4.9,
+      "sold": 111
     }
   },
   "queue": [],
-  "failures": 1,
+  "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-11",
-    "count": 8
+    "count": 9
   },
-  "lastRunAt": "2026-12-11T13:40:05.925Z",
+  "lastRunAt": "2026-12-11T14:10:01.341Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -482,7 +494,13 @@
         "price": 146.8,
         "at": "2026-12-11T12:40:04.071Z"
       }
+    ],
+    "23899516926": [
+      {
+        "price": 10.78,
+        "at": "2026-12-11T14:10:01.341Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-11T13:09:04.071Z"
+  "nextPostAfter": "2026-12-11T14:43:01.341Z"
 }
