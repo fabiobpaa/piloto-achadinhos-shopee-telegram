@@ -280,31 +280,21 @@
       "discountPct": 34,
       "rating": 4.8,
       "sold": 71
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:56768470691",
-      "source": "shopee",
-      "itemId": "56768470691",
-      "title": "Tenis Calçado Infantil de Menina Branco Listra Rosa Escolar Confortável tênis infantil menina tênis infantil tênis bebê",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-821ga-mgicgpnogb2jbc",
+    },
+    "56768470691": {
+      "postedAt": "2026-12-11T12:10:08.520Z",
       "price": 50.45,
+      "title": "Tenis Calçado Infantil de Menina Branco Listra Rosa Escolar Confortável tênis infantil menina tênis infantil tênis bebê",
+      "category": "tênis",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-821ga-mgicgpnogb2jbc",
+      "affiliateUrl": "https://s.shopee.com.br/5VXZWGV60m",
       "originalPrice": 51.1,
       "discountPct": 28,
       "rating": 4.9,
-      "sold": 419,
-      "commissionRate": 8,
-      "commission": 4.036,
-      "affiliateUrl": "https://s.shopee.com.br/5VXZWGV60m",
-      "keyword": "tênis",
-      "category": "tênis",
-      "score": 61,
-      "firstSeenAt": "2026-12-10T21:40:11.655Z",
-      "lastPrice": 50.45,
-      "lastCheckedAt": "2026-12-10T21:40:11.655Z",
-      "sourceDetail": "api"
-    },
+      "sold": 419
+    }
+  },
+  "queue": [
     {
       "id": "shopee:56354974325",
       "source": "shopee",
@@ -332,9 +322,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-11",
-    "count": 6
+    "count": 7
   },
-  "lastRunAt": "2026-12-11T11:46:37.682Z",
+  "lastRunAt": "2026-12-11T12:10:08.520Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -491,7 +481,13 @@
         "price": 263.52,
         "at": "2026-12-11T11:40:11.173Z"
       }
+    ],
+    "56768470691": [
+      {
+        "price": 50.45,
+        "at": "2026-12-11T12:10:08.520Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-11T11:41:11.173Z"
+  "nextPostAfter": "2026-12-11T12:37:08.520Z"
 }
