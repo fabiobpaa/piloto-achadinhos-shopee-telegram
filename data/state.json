@@ -328,16 +328,51 @@
       "discountPct": 65,
       "rating": 4.7,
       "sold": 230
+    },
+    "58255873721": {
+      "postedAt": "2026-12-11T17:40:05.094Z",
+      "price": 42.89,
+      "title": "Whey Protein 900g Muito Barato Bom e Saboroso - Massa Muscular Academia Fitness Treino Tênis Camiseta ENVIO RAPIDO",
+      "category": "fitness",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lb-mw2xrzwxrugxba",
+      "affiliateUrl": "https://s.shopee.com.br/2qWpflwCgT",
+      "originalPrice": 59.89,
+      "discountPct": 69,
+      "rating": 4.8,
+      "sold": 575
     }
   },
-  "queue": [],
-  "failures": 2,
+  "queue": [
+    {
+      "id": "shopee:23395369769",
+      "source": "shopee",
+      "itemId": "23395369769",
+      "title": "Termogênico Suplemento Alimentar ORIGINAL 120 Comprimidos Academia Fitness Unissex",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lp-mutkxgthiygw5f",
+      "price": 30.3,
+      "originalPrice": 30.3,
+      "discountPct": 57,
+      "rating": 4.9,
+      "sold": 151,
+      "commissionRate": 3,
+      "commission": 0.909,
+      "affiliateUrl": "https://s.shopee.com.br/30qFs4vZLW",
+      "keyword": "fitness",
+      "category": "fitness",
+      "score": 64,
+      "firstSeenAt": "2026-12-11T17:40:10.835Z",
+      "lastPrice": 30.3,
+      "lastCheckedAt": "2026-12-11T17:40:10.835Z",
+      "sourceDetail": "api"
+    }
+  ],
+  "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-11",
-    "count": 10
+    "count": 11
   },
-  "lastRunAt": "2026-12-11T17:10:11.710Z",
+  "lastRunAt": "2026-12-11T17:40:05.094Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -518,7 +553,13 @@
         "price": 32.99,
         "at": "2026-12-11T15:10:00.951Z"
       }
+    ],
+    "58255873721": [
+      {
+        "price": 42.89,
+        "at": "2026-12-11T17:40:05.094Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-11T15:49:00.951Z"
+  "nextPostAfter": "2026-12-11T18:21:05.094Z"
 }
