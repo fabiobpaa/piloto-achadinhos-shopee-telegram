@@ -16,7 +16,7 @@
 #
 # USO: bash scripts/watchdog-dispatch.sh (precisa de `gh` autenticado).
 set -euo pipefail
-REPO="fabiobpaa/piloto-achadinhos-shopee-telegram"
+REPO="zappaofertas/piloto-achadinhos-shopee-telegram"
 WORKFLOW="pilot-shopee-telegram"
 GUARD_MINUTES=25
 
