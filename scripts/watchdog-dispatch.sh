@@ -23,7 +23,7 @@ GUARD_MINUTES=25
 LAST=$(gh run list --repo "$REPO" --workflow "$WORKFLOW" --limit 1 --json createdAt --jq '.[0].createdAt // empty' 2>/dev/null || true)
 if [ -z "$LAST" ]; then
   echo "Nenhuma run encontrada — disparando o piloto."
-  gh workflow run "$WORKFLOW" --repo "$REPO"
+  gh workflow run "$WORKFLOW" --repo "$REPO" --ref main
   exit 0
 fi
 LAST_TS=$(date -d "$LAST" +%s)
@@ -35,4 +35,4 @@ if [ "$AGE_MIN" -lt "$GUARD_MINUTES" ]; then
   exit 0
 fi
 echo "Sem ciclo há ${AGE_MIN} min — disparando o piloto."
-gh workflow run "$WORKFLOW" --repo "$REPO"
+gh workflow run "$WORKFLOW" --repo "$REPO" --ref main
