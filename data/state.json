@@ -354,14 +354,59 @@
       "sold": 151
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "id": "shopee:58252939407",
+      "source": "shopee",
+      "itemId": "58252939407",
+      "title": "Mascara Tapa Olho de Cetim para Dormir / Mascara de Dormir / Máscara Confortável com Diversas Cores",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81ztc-mj8o44wtwcg3e4",
+      "price": 15.62,
+      "originalPrice": 62.48,
+      "discountPct": 75,
+      "rating": 4.9,
+      "sold": 77,
+      "commissionRate": 13,
+      "commission": 2.0306,
+      "affiliateUrl": "https://s.shopee.com.br/8AYM7ksmEX",
+      "keyword": "máscara de dormir",
+      "category": "máscara de dormir",
+      "score": 72,
+      "firstSeenAt": "2026-12-11T19:10:11.932Z",
+      "lastPrice": 15.62,
+      "lastCheckedAt": "2026-12-11T19:10:11.932Z",
+      "sourceDetail": "api"
+    },
+    {
+      "id": "shopee:21697520822",
+      "source": "shopee",
+      "itemId": "21697520822",
+      "title": "Kit MÁSCARA DE OLHO Tampa Olho para Dormir de Olhos máscara para dormir máscara para viagem",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-lp199w3cioj678",
+      "price": 12.99,
+      "originalPrice": 20.99,
+      "discountPct": 57,
+      "rating": 4.5,
+      "sold": 668,
+      "commissionRate": 3,
+      "commission": 0.3897,
+      "affiliateUrl": "https://s.shopee.com.br/8po2uyqEsb",
+      "keyword": "máscara de dormir",
+      "category": "máscara de dormir",
+      "score": 60,
+      "firstSeenAt": "2026-12-11T19:10:11.932Z",
+      "lastPrice": 12.99,
+      "lastCheckedAt": "2026-12-11T19:10:11.932Z",
+      "sourceDetail": "api"
+    }
+  ],
   "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-11",
     "count": 12
   },
-  "lastRunAt": "2026-12-11T18:40:07.794Z",
+  "lastRunAt": "2026-12-11T19:10:06.637Z",
   "priceHistory": {
     "58202078013": [
       {
