@@ -316,6 +316,18 @@
       "discountPct": 64,
       "rating": 4.9,
       "sold": 111
+    },
+    "22298732595": {
+      "postedAt": "2026-12-11T15:10:00.951Z",
+      "price": 32.99,
+      "title": "Torneira Filtro De Água Purificador De Água Filtro De Água Para Cozinha Acessorio de Cozinha",
+      "category": "utensílios de cozinha",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-82584-mvzj10mhmfbb34",
+      "affiliateUrl": "https://s.shopee.com.br/5VXagMpTFC",
+      "originalPrice": 32.99,
+      "discountPct": 65,
+      "rating": 4.7,
+      "sold": 230
     }
   },
   "queue": [],
@@ -323,9 +335,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-11",
-    "count": 9
+    "count": 10
   },
-  "lastRunAt": "2026-12-11T14:40:03.312Z",
+  "lastRunAt": "2026-12-11T15:10:00.951Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -500,7 +512,13 @@
         "price": 10.78,
         "at": "2026-12-11T14:10:01.341Z"
       }
+    ],
+    "22298732595": [
+      {
+        "price": 32.99,
+        "at": "2026-12-11T15:10:00.951Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-11T14:43:01.341Z"
+  "nextPostAfter": "2026-12-11T15:49:00.951Z"
 }
