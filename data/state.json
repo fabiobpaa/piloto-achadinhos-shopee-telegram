@@ -292,39 +292,28 @@
       "discountPct": 28,
       "rating": 4.9,
       "sold": 419
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:56354974325",
-      "source": "shopee",
-      "itemId": "56354974325",
-      "title": "Jogo De Panela Antiaderente 3 em 1 Funcional Panela Pressão Pipoqueira Panela Convencional",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81ztc-mjquk4kb1gch06",
+    },
+    "56354974325": {
+      "postedAt": "2026-12-11T12:40:04.071Z",
       "price": 146.8,
+      "title": "Jogo De Panela Antiaderente 3 em 1 Funcional Panela Pressão Pipoqueira Panela Convencional",
+      "category": "jogo de panelas",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81ztc-mjquk4kb1gch06",
+      "affiliateUrl": "https://s.shopee.com.br/6q2x4eP4AV",
       "originalPrice": 146.8,
       "discountPct": 30,
       "rating": 4.8,
-      "sold": 378,
-      "commissionRate": 3,
-      "commission": 4.404,
-      "affiliateUrl": "https://s.shopee.com.br/6q2x4eP4AV",
-      "keyword": "jogo de panelas",
-      "category": "jogo de panelas",
-      "score": 61,
-      "firstSeenAt": "2026-12-11T11:39:03.345Z",
-      "lastPrice": 146.8,
-      "lastCheckedAt": "2026-12-11T11:39:03.345Z",
-      "sourceDetail": "api"
+      "sold": 378
     }
-  ],
+  },
+  "queue": [],
   "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-11",
-    "count": 7
+    "count": 8
   },
-  "lastRunAt": "2026-12-11T12:10:08.520Z",
+  "lastRunAt": "2026-12-11T12:40:04.071Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -487,7 +476,13 @@
         "price": 50.45,
         "at": "2026-12-11T12:10:08.520Z"
       }
+    ],
+    "56354974325": [
+      {
+        "price": 146.8,
+        "at": "2026-12-11T12:40:04.071Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-11T12:37:08.520Z"
+  "nextPostAfter": "2026-12-11T13:09:04.071Z"
 }
