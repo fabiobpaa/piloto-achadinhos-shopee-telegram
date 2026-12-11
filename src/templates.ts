@@ -147,10 +147,12 @@ export function formatOfferMessage(
     if (discount > 0) {
       lines.push(`💸 Desconto de ${discount}%`);
     }
-    const social: string[] = [];
-    if (offer.rating > 0) social.push(`⭐ ${offer.rating.toFixed(1).replace('.', ',')}`);
-    if (offer.sold > 0) social.push(`${formatCompactNumber(offer.sold)} vendidos`);
-    if (social.length > 0) lines.push(social.join(' · '));
+    // Prova social só quando é forte (decisão de Fábio, 2026-12-11):
+    // nota >= 4,8 E pelo menos mil vendidos. Abaixo disso a linha some —
+    // "⭐ 4,7 · 230 vendidos" enfraquece a oferta em vez de ajudar.
+    if (offer.rating >= 4.8 && offer.sold >= 1000) {
+      lines.push(`⭐ ${offer.rating.toFixed(1).replace('.', ',')} · ${formatCompactNumber(offer.sold)} vendidos`);
+    }
     lines.push('');
     lines.push(`${BRAND_VERIFIED_SEAL} · Preço verificado antes do envio · pode mudar na loja`);
     lines.push('');
