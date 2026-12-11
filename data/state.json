@@ -124,13 +124,24 @@
       "postedAt": "2026-12-11T11:09:57.479Z",
       "price": 25.99,
       "title": "20/30/50 Estojo Multiuso Bolsinha Necessaire Porta Mascara Descartavel Estojo 21,1*16,6CM Organizadores de Bolsas",
-      "category": "organizador"
+      "category": "organizador",
+      "imageUrl": "https://cdn4.telesco.pe/file/b7OXD7nVKxreLRgFPTOoy3sAeAdLRLpzPX7KvrbBInpvMoOHiuvjrfbDPq2Zq6QCRfErThVGfQ_ZxxuGJklr92Ol_3Ay847fLbYMVsmgoZkpPGBqI6r8SHHCyNGgIV1K2V-Tcwdq5EypwvKUjjYdYMhO8UCnXDLkqDtDacEivodeea9DWc-MAehB-PWMeQmOMP0ezuSplEpGrAwwZbteKYPKu9RG-l2DOrDcCn-RcULGKNLH3H_itYmmUJisyEhoTKnFBySipdtL9LAL_TE-cx0quwhiRJfNW-IL334qixl-TORKrmZMBdDmt0IcTpzM_vPH3lO_qsWCRUVPbWdnBQ.jpg",
+      "affiliateUrl": "https://s.shopee.com.br/6VQ6oHHQMM",
+      "originalPrice": 59.9,
+      "discountPct": 67,
+      "rating": 4.9,
+      "sold": 437
     },
     "58212386832": {
       "postedAt": "2026-12-11T11:11:26.918Z",
       "price": 129.99,
       "title": "2026 Smartwatch BW10 Mini 38MM Relógio Inteligente 3D Tela Curva NFC GPS ChatGPT Bluetooth CALL Esportivos Smartwatch",
-      "category": "smartwatch"
+      "category": "smartwatch",
+      "imageUrl": "https://cdn4.telesco.pe/file/t6ivrd9lGAuA87czo_2IgCiNwTFu3XIHbYnPHyCU_QxEObTcKFRKPxFT4WNuFxPBlZXTfpihVivsxWnYGbb15kAZEcSV1V8MWCyS0niFp1UFPgDGkV8odJyng21lX-bAJUs5Fz-fnyiPuRA8hdNdiKIjJkGvBGNk9ClibPDs_8uWe44QUY69TOnkyy5mE3RT7JBYiK_EoJ57CjwVErpMZzlsu_4HAqfhWS1A_Og3-wRtvZf9ItNwWBWkUR428f9f9IYSdd_uzddtV6XrFHtf8dKrrFmUV5WFPcz9HE1DzIwP7-CdK-OhRJ3g8Fj9mIqQm_Q9zMAeXnBB7mLVcn-a9g.jpg",
+      "affiliateUrl": "https://s.shopee.com.br/7fc3ifSOUC",
+      "discountPct": 60,
+      "rating": 4.8,
+      "sold": 263
     }
   },
   "queue": [
