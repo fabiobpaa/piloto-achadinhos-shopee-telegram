@@ -364,39 +364,28 @@
       "discountPct": 75,
       "rating": 4.9,
       "sold": 82
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:21697520822",
-      "source": "shopee",
-      "itemId": "21697520822",
-      "title": "Kit MÁSCARA DE OLHO Tampa Olho para Dormir de Olhos máscara para dormir máscara para viagem",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-lp199w3cioj678",
+    },
+    "21697520822": {
+      "postedAt": "2026-12-11T20:09:59.244Z",
       "price": 12.99,
+      "title": "Kit MÁSCARA DE OLHO Tampa Olho para Dormir de Olhos máscara para dormir máscara para viagem",
+      "category": "máscara de dormir",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-7r98o-lp199w3cioj678",
+      "affiliateUrl": "https://s.shopee.com.br/8po2uyqEsb",
       "originalPrice": 20.99,
       "discountPct": 57,
       "rating": 4.5,
-      "sold": 668,
-      "commissionRate": 3,
-      "commission": 0.3897,
-      "affiliateUrl": "https://s.shopee.com.br/8po2uyqEsb",
-      "keyword": "máscara de dormir",
-      "category": "máscara de dormir",
-      "score": 60,
-      "firstSeenAt": "2026-12-11T19:10:11.932Z",
-      "lastPrice": 12.99,
-      "lastCheckedAt": "2026-12-11T19:10:11.932Z",
-      "sourceDetail": "api"
+      "sold": 668
     }
-  ],
+  },
+  "queue": [],
   "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-11",
-    "count": 13
+    "count": 14
   },
-  "lastRunAt": "2026-12-11T19:40:02.155Z",
+  "lastRunAt": "2026-12-11T20:09:59.244Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -595,7 +584,13 @@
         "price": 15.62,
         "at": "2026-12-11T19:40:02.155Z"
       }
+    ],
+    "21697520822": [
+      {
+        "price": 12.99,
+        "at": "2026-12-11T20:09:59.244Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-11T20:06:02.155Z"
+  "nextPostAfter": "2026-12-11T20:54:59.244Z"
 }
