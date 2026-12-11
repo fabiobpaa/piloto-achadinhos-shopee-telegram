@@ -178,31 +178,21 @@
       "discountPct": 54,
       "rating": 4.9,
       "sold": 299
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58005697371",
-      "source": "shopee",
-      "itemId": "58005697371",
-      "title": "Jogo de Panelas 5 Peças Conjunto de Panela Antiaderente Panelas de cerâmica frigideira antiaderente",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81ztc-mkijs3rz0q9t4a",
+    },
+    "58005697371": {
+      "postedAt": "2026-12-11T11:40:11.173Z",
       "price": 263.52,
+      "title": "Jogo de Panelas 5 Peças Conjunto de Panela Antiaderente Panelas de cerâmica frigideira antiaderente",
+      "category": "jogo de panelas",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81ztc-mkijs3rz0q9t4a",
+      "affiliateUrl": "https://s.shopee.com.br/5fqzgVTVXM",
       "originalPrice": 398.98,
       "discountPct": 34,
       "rating": 4.8,
-      "sold": 71,
-      "commissionRate": 14.000000000000002,
-      "commission": 36.8928,
-      "affiliateUrl": "https://s.shopee.com.br/5fqzgVTVXM",
-      "keyword": "jogo de panelas",
-      "category": "jogo de panelas",
-      "score": 63,
-      "firstSeenAt": "2026-12-10T21:10:07.626Z",
-      "lastPrice": 263.52,
-      "lastCheckedAt": "2026-12-10T21:10:07.626Z",
-      "sourceDetail": "api"
-    },
+      "sold": 71
+    }
+  },
+  "queue": [
     {
       "id": "shopee:56354974325",
       "source": "shopee",
@@ -252,9 +242,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-11",
-    "count": 5
+    "count": 6
   },
-  "lastRunAt": "2026-12-11T11:38:58.443Z",
+  "lastRunAt": "2026-12-11T11:40:11.173Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -405,7 +395,13 @@
         "price": 17.99,
         "at": "2026-12-11T11:38:58.443Z"
       }
+    ],
+    "58005697371": [
+      {
+        "price": 263.52,
+        "at": "2026-12-11T11:40:11.173Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-11T11:39:58.443Z"
+  "nextPostAfter": "2026-12-11T11:41:11.173Z"
 }
