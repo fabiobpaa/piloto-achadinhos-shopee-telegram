@@ -142,31 +142,21 @@
       "discountPct": 60,
       "rating": 4.8,
       "sold": 263
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:22191132279",
-      "source": "shopee",
-      "itemId": "22191132279",
-      "title": "Estojo Zip Transparente para Kit Organizador 22x9cm (10, 20 ou 50 unidades)",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820me-mra87fif3bicd1",
+    },
+    "22191132279": {
+      "postedAt": "2026-12-11T11:34:57.555Z",
       "price": 18,
+      "title": "Estojo Zip Transparente para Kit Organizador 22x9cm (10, 20 ou 50 unidades)",
+      "category": "organizador",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820me-mra87fif3bicd1",
+      "affiliateUrl": "https://s.shopee.com.br/6L6gbyI3hL",
       "originalPrice": 68,
       "discountPct": 74,
       "rating": 5,
-      "sold": 370,
-      "commissionRate": 3,
-      "commission": 0.54,
-      "affiliateUrl": "https://s.shopee.com.br/6L6gbyI3hL",
-      "keyword": "organizador",
-      "category": "organizador",
-      "score": 73,
-      "firstSeenAt": "2026-12-10T23:10:06.735Z",
-      "lastPrice": 18,
-      "lastCheckedAt": "2026-12-10T23:10:06.735Z",
-      "sourceDetail": "api"
-    },
+      "sold": 370
+    }
+  },
+  "queue": [
     {
       "id": "shopee:19999887950",
       "source": "shopee",
@@ -260,9 +250,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-11",
-    "count": 2
+    "count": 3
   },
-  "lastRunAt": "2026-12-11T11:11:26.918Z",
+  "lastRunAt": "2026-12-11T11:34:57.555Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -395,7 +385,13 @@
         "price": 129.99,
         "at": "2026-12-11T11:11:26.918Z"
       }
+    ],
+    "22191132279": [
+      {
+        "price": 18,
+        "at": "2026-12-11T11:34:57.555Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-11T11:12:26.918Z"
+  "nextPostAfter": "2026-12-11T11:35:57.555Z"
 }
