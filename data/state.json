@@ -166,31 +166,21 @@
       "discountPct": 73,
       "rating": 4.8,
       "sold": 169
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:58266481267",
-      "source": "shopee",
-      "itemId": "58266481267",
-      "title": "Capa Capinha Para iPhone 18PRO 18PROMAX 17 PRO PROMAX 16 11 12 13 14 15 XS XR Capinhas de celular",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825am-ms26ioe543k767",
+    },
+    "58266481267": {
+      "postedAt": "2026-12-11T11:38:58.443Z",
       "price": 17.99,
+      "title": "Capa Capinha Para iPhone 18PRO 18PROMAX 17 PRO PROMAX 16 11 12 13 14 15 XS XR Capinhas de celular",
+      "category": "capinha celular",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-825am-ms26ioe543k767",
+      "affiliateUrl": "https://s.shopee.com.br/5Auj9hpSXR",
       "originalPrice": 22.99,
       "discountPct": 54,
       "rating": 4.9,
-      "sold": 299,
-      "commissionRate": 6,
-      "commission": 1.0794,
-      "affiliateUrl": "https://s.shopee.com.br/5Auj9hpSXR",
-      "keyword": "capinha celular",
-      "category": "capinha celular",
-      "score": 65,
-      "firstSeenAt": "2026-12-10T22:10:05.944Z",
-      "lastPrice": 17.99,
-      "lastCheckedAt": "2026-12-10T22:10:05.944Z",
-      "sourceDetail": "api"
-    },
+      "sold": 299
+    }
+  },
+  "queue": [
     {
       "id": "shopee:58005697371",
       "source": "shopee",
@@ -211,6 +201,28 @@
       "firstSeenAt": "2026-12-10T21:10:07.626Z",
       "lastPrice": 263.52,
       "lastCheckedAt": "2026-12-10T21:10:07.626Z",
+      "sourceDetail": "api"
+    },
+    {
+      "id": "shopee:56354974325",
+      "source": "shopee",
+      "itemId": "56354974325",
+      "title": "Jogo De Panela Antiaderente 3 em 1 Funcional Panela Pressão Pipoqueira Panela Convencional",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-81ztc-mjquk4kb1gch06",
+      "price": 146.8,
+      "originalPrice": 146.8,
+      "discountPct": 30,
+      "rating": 4.8,
+      "sold": 378,
+      "commissionRate": 3,
+      "commission": 4.404,
+      "affiliateUrl": "https://s.shopee.com.br/6q2x4eP4AV",
+      "keyword": "jogo de panelas",
+      "category": "jogo de panelas",
+      "score": 61,
+      "firstSeenAt": "2026-12-11T11:39:03.345Z",
+      "lastPrice": 146.8,
+      "lastCheckedAt": "2026-12-11T11:39:03.345Z",
       "sourceDetail": "api"
     },
     {
@@ -240,9 +252,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-11",
-    "count": 4
+    "count": 5
   },
-  "lastRunAt": "2026-12-11T11:36:04.507Z",
+  "lastRunAt": "2026-12-11T11:38:58.443Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -387,7 +399,13 @@
         "price": 59.88,
         "at": "2026-12-11T11:36:04.507Z"
       }
+    ],
+    "58266481267": [
+      {
+        "price": 17.99,
+        "at": "2026-12-11T11:38:58.443Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-11T11:37:04.507Z"
+  "nextPostAfter": "2026-12-11T11:39:58.443Z"
 }
