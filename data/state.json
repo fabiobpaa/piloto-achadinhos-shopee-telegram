@@ -379,13 +379,13 @@
     }
   },
   "queue": [],
-  "failures": 1,
+  "failures": 2,
   "paused": false,
   "postsToday": {
     "date": "2026-12-11",
     "count": 14
   },
-  "lastRunAt": "2026-12-11T20:40:00.445Z",
+  "lastRunAt": "2026-12-11T21:10:11.264Z",
   "priceHistory": {
     "58202078013": [
       {
