@@ -376,16 +376,51 @@
       "discountPct": 57,
       "rating": 4.5,
       "sold": 668
+    },
+    "26288049307": {
+      "postedAt": "2026-12-11T21:35:28.361Z",
+      "price": 13.99,
+      "title": "Nova Versão Coreana Ins Estojo de Lápis de Veludo Simples e Fofo Caixa de Papelaria Niche Bolsa de Papelaria de Pelúcia",
+      "category": "papelaria",
+      "imageUrl": "https://cf.shopee.com.br/file/cn-11134211-820l4-mwl6kjnp65u2f9",
+      "affiliateUrl": "https://s.shopee.com.br/6VQ8Ig4GIZ",
+      "originalPrice": 43.99,
+      "discountPct": 60,
+      "rating": 4.9,
+      "sold": 434
     }
   },
-  "queue": [],
-  "failures": 2,
+  "queue": [
+    {
+      "id": "shopee:23197998299",
+      "source": "shopee",
+      "itemId": "23197998299",
+      "title": "6 Cores Marca-texto Caneta Conectável Seções Carimbo Roller Colorido Papelaria/Papelaria Fofa",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-7reqa-m200hewscbxxfe",
+      "price": 14.99,
+      "originalPrice": 41.99,
+      "discountPct": 53,
+      "rating": 4.9,
+      "sold": 480,
+      "commissionRate": 7.000000000000001,
+      "commission": 1.0493,
+      "affiliateUrl": "https://s.shopee.com.br/6L6i6N4tdW",
+      "keyword": "papelaria",
+      "category": "papelaria",
+      "score": 66,
+      "firstSeenAt": "2026-12-11T21:35:35.787Z",
+      "lastPrice": 14.99,
+      "lastCheckedAt": "2026-12-11T21:35:35.787Z",
+      "sourceDetail": "api"
+    }
+  ],
+  "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-11",
-    "count": 14
+    "count": 15
   },
-  "lastRunAt": "2026-12-11T21:10:11.264Z",
+  "lastRunAt": "2026-12-11T21:35:28.361Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -590,7 +625,13 @@
         "price": 12.99,
         "at": "2026-12-11T20:09:59.244Z"
       }
+    ],
+    "26288049307": [
+      {
+        "price": 13.99,
+        "at": "2026-12-11T21:35:28.361Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-11T20:54:59.244Z"
+  "nextPostAfter": "2026-12-11T22:14:28.361Z"
 }
