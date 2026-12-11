@@ -340,39 +340,28 @@
       "discountPct": 69,
       "rating": 4.8,
       "sold": 575
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:23395369769",
-      "source": "shopee",
-      "itemId": "23395369769",
-      "title": "Termogênico Suplemento Alimentar ORIGINAL 120 Comprimidos Academia Fitness Unissex",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lp-mutkxgthiygw5f",
+    },
+    "23395369769": {
+      "postedAt": "2026-12-11T18:40:07.794Z",
       "price": 30.3,
+      "title": "Termogênico Suplemento Alimentar ORIGINAL 120 Comprimidos Academia Fitness Unissex",
+      "category": "fitness",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lp-mutkxgthiygw5f",
+      "affiliateUrl": "https://s.shopee.com.br/30qFs4vZLW",
       "originalPrice": 30.3,
       "discountPct": 57,
       "rating": 4.9,
-      "sold": 151,
-      "commissionRate": 3,
-      "commission": 0.909,
-      "affiliateUrl": "https://s.shopee.com.br/30qFs4vZLW",
-      "keyword": "fitness",
-      "category": "fitness",
-      "score": 64,
-      "firstSeenAt": "2026-12-11T17:40:10.835Z",
-      "lastPrice": 30.3,
-      "lastCheckedAt": "2026-12-11T17:40:10.835Z",
-      "sourceDetail": "api"
+      "sold": 151
     }
-  ],
+  },
+  "queue": [],
   "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-11",
-    "count": 11
+    "count": 12
   },
-  "lastRunAt": "2026-12-11T18:09:59.278Z",
+  "lastRunAt": "2026-12-11T18:40:07.794Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -559,7 +548,13 @@
         "price": 42.89,
         "at": "2026-12-11T17:40:05.094Z"
       }
+    ],
+    "23395369769": [
+      {
+        "price": 30.3,
+        "at": "2026-12-11T18:40:07.794Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-11T18:21:05.094Z"
+  "nextPostAfter": "2026-12-11T19:21:07.794Z"
 }
