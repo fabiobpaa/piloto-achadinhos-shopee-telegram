@@ -119,31 +119,15 @@
       "price": 12.88,
       "title": "ALUBEN Capa De Carga Choque Magsafe de capinha celular fosca (1)De Celular compatível com iPhone 17 11 13 14 15 Pro Max",
       "category": "capinha celular"
+    },
+    "22805529537": {
+      "postedAt": "2026-12-11T11:09:57.479Z",
+      "price": 25.99,
+      "title": "20/30/50 Estojo Multiuso Bolsinha Necessaire Porta Mascara Descartavel Estojo 21,1*16,6CM Organizadores de Bolsas",
+      "category": "organizador"
     }
   },
   "queue": [
-    {
-      "id": "shopee:22805529537",
-      "source": "shopee",
-      "itemId": "22805529537",
-      "title": "20/30/50 Estojo Multiuso Bolsinha Necessaire Porta Mascara Descartavel Estojo 21,1*16,6CM Organizadores de Bolsas",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-82599-mvld4yeupc7efe",
-      "price": 25.99,
-      "originalPrice": 59.9,
-      "discountPct": 67,
-      "rating": 4.9,
-      "sold": 437,
-      "commissionRate": 19,
-      "commission": 4.9381,
-      "affiliateUrl": "https://s.shopee.com.br/6VQ6oHHQMM",
-      "keyword": "organizador",
-      "category": "organizador",
-      "score": 82,
-      "firstSeenAt": "2026-12-10T23:10:06.735Z",
-      "lastPrice": 25.99,
-      "lastCheckedAt": "2026-12-10T23:10:06.735Z",
-      "sourceDetail": "api"
-    },
     {
       "id": "shopee:58212386832",
       "source": "shopee",
@@ -281,9 +265,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-11",
-    "count": 0
+    "count": 1
   },
-  "lastRunAt": "2026-12-11T10:58:16.538Z",
+  "lastRunAt": "2026-12-11T11:09:57.479Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -404,7 +388,13 @@
         "price": 12.88,
         "at": "2026-12-10T22:10:00.130Z"
       }
+    ],
+    "22805529537": [
+      {
+        "price": 25.99,
+        "at": "2026-12-11T11:09:57.479Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-10T22:55:00.130Z"
+  "nextPostAfter": "2026-12-11T11:10:57.479Z"
 }
