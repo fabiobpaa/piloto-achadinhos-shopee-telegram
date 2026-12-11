@@ -125,9 +125,9 @@ export function formatWhatsAppPack(offer: Offer, opts: WhatsAppPackOptions = {})
     lines.push(`💸 Desconto de ${discount}%`);
   }
   // Prova social só quando é forte (decisão de Fábio, 2026-12-11):
-  // nota >= 4,8 E pelo menos mil vendidos. Abaixo disso a linha some —
+  // nota >= 4,9 E pelo menos mil vendidos. Abaixo disso a linha some —
   // "⭐ 4,7 · 230 vendidos" enfraquece a oferta em vez de ajudar.
-  if (offer.rating >= 4.8 && offer.sold >= 1000) {
+  if (offer.rating >= 4.9 && offer.sold >= 1000) {
     lines.push(`⭐ ${offer.rating.toFixed(1).replace('.', ',')} · ${formatCompactNumber(offer.sold)} vendidos`);
   }
   lines.push('');
