@@ -295,3 +295,9 @@ test('generatePacksPage prefere as postadas no Telegram à fila', async () => {
   assert.ok(!html.includes('Na fila parada'), 'a fila não aparece quando há postadas');
   assert.ok(html.includes('acabaram de sair no Telegram'), 'subtítulo explica a origem');
 });
+
+test('página tem anti-cache: recarrega sozinha se a cópia estiver velha', () => {
+  const html = renderPacksPage([], new Map(), { generatedAt: '2026-12-11T11:40:00.000Z' });
+  assert.ok(html.includes('__packsGeneratedAt = "2026-12-11T11:40:00.000Z"'));
+  assert.ok(html.includes("location.replace(location.pathname + '?r=' + Date.now())"));
+});

@@ -298,6 +298,20 @@ ${imgHtml}
 </style>
 </head>
 <body>
+<script>
+// Anti-cache (2026-12-11): o celular do Fábio guardou a página velha e
+// ele via ofertas antigas. Se esta cópia foi gerada há mais de 10 min,
+// recarrega uma vez furando o cache. O parâmetro ?r= evita loop quando
+// a página no servidor também está velha (ex.: madrugada, sem ciclo).
+window.__packsGeneratedAt = ${JSON.stringify(generatedAt)};
+(function () {
+  var gen = Date.parse(window.__packsGeneratedAt || '');
+  if (!gen) return;
+  if ((Date.now() - gen) / 60000 > 10 && !/[?&]r=/.test(location.search)) {
+    location.replace(location.pathname + '?r=' + Date.now());
+  }
+})();
+</script>
 <div class="wrap">
   <img class="logo" src="../logo-zappa.webp?v=3" alt="Zappa — etiqueta preta com raio amarelo">
   <div class="brand">Zappa — Ofertas Shopee</div>
