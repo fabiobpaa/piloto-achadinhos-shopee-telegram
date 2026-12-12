@@ -39,6 +39,11 @@ export function loadState(statePath: string = DEFAULT_STATE_PATH): PilotState {
       lastRunAt: parsed.lastRunAt ?? null,
       priceHistory: parsed.priceHistory ?? base.priceHistory,
       nextPostAfter: typeof parsed.nextPostAfter === 'string' ? parsed.nextPostAfter : null,
+      ...(parsed.channelMembers &&
+      typeof parsed.channelMembers.count === 'number' &&
+      typeof parsed.channelMembers.checkedAt === 'string'
+        ? { channelMembers: parsed.channelMembers }
+        : {}),
     };
   } catch {
     return emptyState();

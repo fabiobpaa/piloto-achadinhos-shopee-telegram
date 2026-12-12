@@ -24,7 +24,7 @@ import { canPostReally, config as defaultConfig, hasShopeeCredentials, loadKeywo
 import { dedupReason } from './dedup.js';
 import { loadManualOffers } from './manual.js';
 import { categoryOf, countByCategory, dequeueDiverse, enqueue, MAX_PER_CATEGORY, MAX_PER_CATEGORY_PER_DAY } from './queue.js';
-import { canPostNow, isRepostEligible, nextPostTime, recordFailure } from './scheduler.js';
+import { canPostNow, isRepostEligible, nextPostTime, recordFailure, isWithinWindow } from './scheduler.js';
 import { scoreOffer } from './scoring.js';
 import { isTransientShopeeError, ShopeeClient } from './shopee.js';
 import { loadState, markPosted, recordPrice, resetDailyCounterIfNeeded, saveState, todayInSaoPaulo, DEFAULT_STATE_PATH } from './state.js';
@@ -104,6 +104,23 @@ export function filterReason(offer: Offer, cfg: PilotConfig): string | null {
   return null;
 }
 
+async function refreshChannelMembers(
+  state: PilotState,
+  cfg: PilotConfig,
+  dryRun: boolean,
+  now: Date,
+  log: (msg: string) => void,
+): Promise<void> {
+  if (dryRun || cfg.telegramBotToken === '' || cfg.telegramChatId === '') return;
+  try {
+    const count = await getChatMemberCount(cfg.telegramBotToken, cfg.telegramChatId);
+    state.channelMembers = { count, checkedAt: now.toISOString() };
+    log(`[piloto] Inscritos do canal: ${count}.`);
+  } catch (err) {
+    log(`[piloto] Não consegui ler inscritos do canal: ${err instanceof Error ? err.message : String(err)}`);
+  }
+}
+
 export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResult> {
   const log = opts.log ?? ((msg: string) => console.log(msg));
   const cfg = opts.cfg ?? defaultConfig;
@@ -131,6 +148,7 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
 
   if (state.paused) {
     log('[piloto] Pausado — nenhuma coleta neste ciclo. Use /agora ou intervenção manual para retomar.');
+    await refreshChannelMembers(state, cfg, dryRun, now, log);
     state.lastRunAt = now.toISOString();
     saveState(state, statePath);
     return result;
@@ -156,6 +174,7 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
     for (let page = 1; page <= pages; page++) {
       try {
         const pageOffers = await client.searchOffers(keyword, page, 50);
+        if (page === 1 && state.failures > 0) state.failures = 0; // API voltou: zera falhas
         log(`[piloto] Shopee: ${pageOffers.length} ofertas para "${keyword}" (página ${page}/${pages}).`);
         for (const o of pageOffers) {
           if (!seenIds.has(o.itemId)) {
@@ -167,7 +186,10 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
         const msg = err instanceof Error ? err.message : String(err);
         if (page === 1) {
           log(`[piloto] ERRO na busca Shopee: ${msg}`);
-          recordFailure(state, cfg);
+          // Falha de busca fora da janela não conta para a pausa automática
+          // (correção 2026-12-12: erro [10000] da Shopee de madrugada
+          // pausou o piloto e o canal amanheceu sem postar).
+          if (isWithinWindow(cfg, now)) recordFailure(state, cfg);
           // CORREÇÃO 2026-12-10: a busca falhar (ex.: [10000] intermitente,
           // mesmo após os 3 retries) NÃO pode travar a postagem da fila — as
           // ofertas enfileiradas já passaram pelos filtros e são revalidadas
@@ -288,17 +310,7 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
     }
   }
 
-  // Inscritos do canal (best-effort): alimenta o monitoramento da
-  // campanha; falha aqui nunca derruba o ciclo.
-  if (!dryRun && cfg.telegramBotToken !== '' && cfg.telegramChatId !== '') {
-    try {
-      const count = await getChatMemberCount(cfg.telegramBotToken, cfg.telegramChatId);
-      state.channelMembers = { count, checkedAt: now.toISOString() };
-      log(`[piloto] Inscritos do canal: ${count}.`);
-    } catch (err) {
-      log(`[piloto] Não consegui ler inscritos do canal: ${err instanceof Error ? err.message : String(err)}`);
-    }
-  }
+  await refreshChannelMembers(state, cfg, dryRun, now, log);
 
   state.lastRunAt = now.toISOString();
   result.failures = state.failures;
