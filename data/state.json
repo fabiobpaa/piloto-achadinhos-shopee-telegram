@@ -424,31 +424,21 @@
       "discountPct": 77,
       "rating": 4.9,
       "sold": 58
+    },
+    "40733150556": {
+      "postedAt": "2026-12-12T10:40:00.749Z",
+      "price": 41,
+      "title": "Ksm-66 60 Caps – Sono, Cansaço, Estresse, Energia, Equilíbrio e Bem-Estar Natural",
+      "category": "sono",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lx-mraiwk12madj51",
+      "affiliateUrl": "https://s.shopee.com.br/7KzFSodHAv",
+      "originalPrice": 41,
+      "discountPct": 54,
+      "rating": 4.9,
+      "sold": 768
     }
   },
   "queue": [
-    {
-      "id": "shopee:40733150556",
-      "source": "shopee",
-      "itemId": "40733150556",
-      "title": "Ksm-66 60 Caps – Sono, Cansaço, Estresse, Energia, Equilíbrio e Bem-Estar Natural",
-      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lx-mraiwk12madj51",
-      "price": 42,
-      "originalPrice": 42,
-      "discountPct": 53,
-      "rating": 4.9,
-      "sold": 768,
-      "commissionRate": 12,
-      "commission": 5.04,
-      "affiliateUrl": "https://s.shopee.com.br/7KzFSodHAv",
-      "keyword": "sono",
-      "category": "sono",
-      "score": 77,
-      "firstSeenAt": "2026-12-12T00:10:02.950Z",
-      "lastPrice": 42,
-      "lastCheckedAt": "2026-12-12T00:10:02.950Z",
-      "sourceDetail": "api"
-    },
     {
       "id": "shopee:19999087693",
       "source": "shopee",
@@ -498,9 +488,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-12",
-    "count": 1
+    "count": 2
   },
-  "lastRunAt": "2026-12-12T10:13:37.857Z",
+  "lastRunAt": "2026-12-12T10:40:00.749Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -729,11 +719,17 @@
         "price": 22.41,
         "at": "2026-12-12T10:13:37.857Z"
       }
+    ],
+    "40733150556": [
+      {
+        "price": 41,
+        "at": "2026-12-12T10:40:00.749Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-12T10:14:37.857Z",
+  "nextPostAfter": "2026-12-12T11:19:00.749Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-12T10:13:37.857Z"
+    "checkedAt": "2026-12-12T10:40:00.749Z"
   }
 }
