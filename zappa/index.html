@@ -17,8 +17,10 @@
      (melhoria de 2026-12-12). WhatsApp/Instagram viram links discretos. */
   .cta { display: block; background: #111; color: #FDDA02; font-size: 23px; font-weight: 900; text-decoration: none; padding: 24px 20px; border-radius: 999px; margin: 0 0 14px; box-shadow: 0 6px 0 rgba(0,0,0,.25); }
   .cta small { display: block; font-size: 14px; font-weight: 600; color: #fff; margin-top: 5px; }
-  .alt { font-size: 15px; font-weight: 700; margin: 0 0 12px; }
-  .alt a { color: #111; }
+  .alt { display: flex; gap: 10px; margin: 0 0 12px; }
+  .alt a { flex: 1; display: block; text-decoration: none; font-size: 16px; font-weight: 900; padding: 15px 10px; border-radius: 999px; }
+  .alt .whats { background: #25D366; color: #fff; }
+  .alt .ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: #fff; }
   .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 10; }
   .modal-overlay.open { display: flex; }
   .modal { background: #fff; color: #111; border-radius: 16px; padding: 24px 22px; max-width: 480px; width: 100%; text-align: left; }
@@ -51,7 +53,10 @@
   <p class="sub">Ofertas da Shopee com preço conferido antes de postar. Só desconto de verdade, todo dia, no Telegram ou no WhatsApp.</p>
 
   <a class="cta" id="telegram-btn" href="https://t.me/zappaoficial">⚡ Entrar no canal grátis<small>20 ofertas com preço conferido, todo dia no Telegram</small></a>
-  <p class="alt">Prefere outro aplicativo? <a id="whats-btn" href="https://chat.whatsapp.com/I5bFUbSpmHbHf4riXdj11W">Grupo no WhatsApp</a> · <a href="https://www.instagram.com/zappa.ofertas/">Instagram @zappa.ofertas</a></p>
+  <div class="alt">
+    <a class="whats" id="whats-btn" href="https://chat.whatsapp.com/I5bFUbSpmHbHf4riXdj11W">Grupo no WhatsApp</a>
+    <a class="ig" href="https://www.instagram.com/zappa.ofertas/">Instagram</a>
+  </div>
   <script>
   // Link de convite nomeado por anúncio (utm_content): cada entrada fica
   // atribuível à origem. Sem utm reconhecido, mantém o link público.
