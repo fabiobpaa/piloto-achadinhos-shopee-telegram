@@ -1,0 +1,37 @@
+# Setup único do canal: links de convite nomeados por origem +
+# mensagem de boas-vindas fixada (idempotente, ver src/setup-canal.ts).
+# Só manual — nunca roda sozinho.
+
+name: setup-canal
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Rodar setup do canal
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node dist/setup-canal.js
+      - name: Commitar links de convite
+        run: |
+          git config user.name "zappa-piloto"
+          git config user.email "piloto@zappa.local"
+          git add data/invite-links.json
+          git diff --cached --quiet || git commit -m "chore: links de convite nomeados por origem"
+          git pull --rebase origin main
+          git push origin main
