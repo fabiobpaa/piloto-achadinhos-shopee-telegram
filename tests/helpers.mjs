@@ -54,7 +54,7 @@ export function makeOffer(overrides = {}) {
     price: 49.9,
     originalPrice: 99.9,
     discountPct: 50,
-    rating: 4.8,
+    rating: 4.9,
     sold: 1200,
     commissionRate: 10,
     commission: 4.99,

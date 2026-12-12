@@ -168,6 +168,21 @@ export async function getMe(
   return result as TelegramUser;
 }
 
+/**
+ * Número de inscritos do canal (getChatMemberCount). Usado pelo ciclo
+ * para gravar state.channelMembers — a página pública t.me nem sempre
+ * exibe a contagem, e o monitoramento da campanha precisa dela.
+ */
+export async function getChatMemberCount(
+  token: string,
+  chatId: string,
+  opts: { timeoutMs?: number } = {},
+): Promise<number> {
+  const result = await callBotApi(token, 'getChatMemberCount', { chat_id: chatId }, opts);
+  if (typeof result !== 'number') throw new Error('getChatMemberCount: resposta inesperada');
+  return result;
+}
+
 /** Envia texto (sendMessage, parse_mode HTML). */
 export async function sendText(
   token: string,

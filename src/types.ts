@@ -95,6 +95,11 @@ export interface PilotState {
    * Estados antigos sem o campo continuam carregando (equivale a null).
    */
   nextPostAfter: string | null;
+  /**
+   * Inscritos do canal na última checagem do ciclo (getChatMemberCount).
+   * Opcional: estados antigos sem o campo continuam carregando.
+   */
+  channelMembers?: { count: number; checkedAt: string };
 }
 
 /**

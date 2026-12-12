@@ -28,7 +28,7 @@ import { canPostNow, isRepostEligible, nextPostTime, recordFailure } from './sch
 import { scoreOffer } from './scoring.js';
 import { isTransientShopeeError, ShopeeClient } from './shopee.js';
 import { loadState, markPosted, recordPrice, resetDailyCounterIfNeeded, saveState, todayInSaoPaulo, DEFAULT_STATE_PATH } from './state.js';
-import { createOfferSender } from './telegram.js';
+import { createOfferSender, getChatMemberCount } from './telegram.js';
 import type { Offer, OfferSender, PilotState, RunCycleOptions, RunCycleResult } from './types.js';
 
 export const DEFAULT_KEYWORDS_PATH = resolve('data/keywords.json');
@@ -285,6 +285,18 @@ export async function runCycle(opts: RunCycleOptions = {}): Promise<RunCycleResu
           result.paused = state.paused;
         }
       }
+    }
+  }
+
+  // Inscritos do canal (best-effort): alimenta o monitoramento da
+  // campanha; falha aqui nunca derruba o ciclo.
+  if (!dryRun && cfg.telegramBotToken !== '' && cfg.telegramChatId !== '') {
+    try {
+      const count = await getChatMemberCount(cfg.telegramBotToken, cfg.telegramChatId);
+      state.channelMembers = { count, checkedAt: now.toISOString() };
+      log(`[piloto] Inscritos do canal: ${count}.`);
+    } catch (err) {
+      log(`[piloto] Não consegui ler inscritos do canal: ${err instanceof Error ? err.message : String(err)}`);
     }
   }
 
