@@ -438,13 +438,13 @@
       "sourceDetail": "api"
     }
   ],
-  "failures": 1,
+  "failures": 2,
   "paused": false,
   "postsToday": {
     "date": "2026-12-11",
     "count": 17
   },
-  "lastRunAt": "2026-12-12T01:10:06.753Z",
+  "lastRunAt": "2026-12-12T01:40:03.228Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -672,6 +672,6 @@
   "nextPostAfter": "2026-12-12T00:42:58.302Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-12T01:10:06.753Z"
+    "checkedAt": "2026-12-12T01:40:03.228Z"
   }
 }
