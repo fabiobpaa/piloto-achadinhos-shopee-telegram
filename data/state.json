@@ -460,6 +460,28 @@
       "sourceDetail": "api"
     },
     {
+      "id": "shopee:19999087693",
+      "source": "shopee",
+      "itemId": "19999087693",
+      "title": "Gummy Night Melatonina em Goma Sabor Framboesa 30 Gomas Auxilia o Sono",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820l9-ms085ivasrgm2e",
+      "price": 46.55,
+      "originalPrice": 167.45,
+      "discountPct": 22,
+      "rating": 4.9,
+      "sold": 1036,
+      "commissionRate": 24,
+      "commission": 11.172,
+      "affiliateUrl": "https://s.shopee.com.br/907TRsWvn9",
+      "keyword": "sono",
+      "category": "sono",
+      "score": 67,
+      "firstSeenAt": "2026-12-12T06:10:05.102Z",
+      "lastPrice": 46.55,
+      "lastCheckedAt": "2026-12-12T06:10:05.102Z",
+      "sourceDetail": "api"
+    },
+    {
       "id": "shopee:58252439827",
       "source": "shopee",
       "itemId": "58252439827",
@@ -488,7 +510,7 @@
     "date": "2026-12-12",
     "count": 0
   },
-  "lastRunAt": "2026-12-12T05:39:59.067Z",
+  "lastRunAt": "2026-12-12T06:10:00.610Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -716,6 +738,6 @@
   "nextPostAfter": "2026-12-12T00:42:58.302Z",
   "channelMembers": {
     "count": 2,
-    "checkedAt": "2026-12-12T05:39:59.067Z"
+    "checkedAt": "2026-12-12T06:10:00.610Z"
   }
 }
