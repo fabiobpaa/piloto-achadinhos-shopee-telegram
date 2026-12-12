@@ -43,16 +43,22 @@ async function main(): Promise<void> {
       console.log(`[setup] link ${source} já existe, reusando.`);
       continue;
     }
-    const result = (await callBotApi(token, 'createChatInviteLink', {
-      chat_id: chatId,
-      name: source,
-    })) as Record<string, unknown>;
-    const url = result['invite_link'];
-    if (typeof url !== 'string') throw new Error(`createChatInviteLink ${source}: sem invite_link`);
-    links[source] = url;
-    console.log(`[setup] link ${source} criado.`);
+    try {
+      const result = (await callBotApi(token, 'createChatInviteLink', {
+        chat_id: chatId,
+        name: source,
+      })) as Record<string, unknown>;
+      const url = result['invite_link'];
+      if (typeof url !== 'string') throw new Error('sem invite_link na resposta');
+      links[source] = url;
+      console.log(`[setup] link ${source} criado.`);
+    } catch (err) {
+      // Sem a permissão "convidar usuários via link" o bot não cria links;
+      // registra e segue para as boas-vindas (Fábio libera no app).
+      console.log(`[setup] link ${source} NÃO criado: ${err instanceof Error ? err.message : String(err)}`);
+    }
   }
-  writeFileSync(LINKS_PATH, JSON.stringify(links, null, 2) + '\n', 'utf-8');
+  if (Object.keys(links).length > 0) writeFileSync(LINKS_PATH, JSON.stringify(links, null, 2) + '\n', 'utf-8');
 
   const chat = (await callBotApi(token, 'getChat', { chat_id: chatId })) as Record<string, unknown>;
   if (chat['pinned_message']) {
