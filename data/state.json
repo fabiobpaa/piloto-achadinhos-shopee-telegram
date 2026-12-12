@@ -412,31 +412,21 @@
       "discountPct": 75,
       "rating": 4.9,
       "sold": 1049
-    }
-  },
-  "queue": [
-    {
-      "id": "shopee:20399377899",
-      "source": "shopee",
-      "itemId": "20399377899",
-      "title": "Bcaa Turbo Black Vitamin Fitness Unissex Premium",
-      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-823po-mp1kz1b5jpc2ae",
+    },
+    "20399377899": {
+      "postedAt": "2026-12-12T10:13:37.857Z",
       "price": 22.41,
+      "title": "Bcaa Turbo Black Vitamin Fitness Unissex Premium",
+      "category": "fitness",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-823po-mp1kz1b5jpc2ae",
+      "affiliateUrl": "https://s.shopee.com.br/3VmWSztfKf",
       "originalPrice": 22.41,
       "discountPct": 77,
       "rating": 4.9,
-      "sold": 58,
-      "commissionRate": 23,
-      "commission": 5.1543,
-      "affiliateUrl": "https://s.shopee.com.br/3VmWSztfKf",
-      "keyword": "fitness",
-      "category": "fitness",
-      "score": 78,
-      "firstSeenAt": "2026-12-12T03:10:04.200Z",
-      "lastPrice": 22.41,
-      "lastCheckedAt": "2026-12-12T03:10:04.200Z",
-      "sourceDetail": "api"
-    },
+      "sold": 58
+    }
+  },
+  "queue": [
     {
       "id": "shopee:40733150556",
       "source": "shopee",
@@ -508,9 +498,9 @@
   "paused": false,
   "postsToday": {
     "date": "2026-12-12",
-    "count": 0
+    "count": 1
   },
-  "lastRunAt": "2026-12-12T10:10:06.927Z",
+  "lastRunAt": "2026-12-12T10:13:37.857Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -733,7 +723,17 @@
         "price": 24.89,
         "at": "2026-12-12T00:09:58.302Z"
       }
+    ],
+    "20399377899": [
+      {
+        "price": 22.41,
+        "at": "2026-12-12T10:13:37.857Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-12T00:42:58.302Z"
+  "nextPostAfter": "2026-12-12T10:14:37.857Z",
+  "channelMembers": {
+    "count": 2,
+    "checkedAt": "2026-12-12T10:13:37.857Z"
+  }
 }
