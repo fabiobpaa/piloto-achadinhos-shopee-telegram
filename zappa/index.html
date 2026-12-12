@@ -13,12 +13,12 @@
   .brand { font-size: 15px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
   h1 { font-size: 40px; line-height: 1.05; font-weight: 900; margin: 22px 0 14px; letter-spacing: -0.01em; }
   .sub { font-size: 18px; line-height: 1.45; font-weight: 600; margin-bottom: 26px; }
-  .cta { display: block; background: #111; color: #FDDA02; font-size: 20px; font-weight: 900; text-decoration: none; padding: 18px 20px; border-radius: 999px; margin: 0 0 12px; }
-  .cta small { display: block; font-size: 13px; font-weight: 600; color: #fff; margin-top: 4px; }
-  .cta-whats { display: block; background: #25D366; color: #fff; font-size: 20px; font-weight: 900; text-decoration: none; padding: 18px 20px; border-radius: 999px; margin: 0 0 12px; }
-  .cta-whats small { display: block; font-size: 13px; font-weight: 600; color: #fff; margin-top: 4px; }
-  .cta-ig { display: block; background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: #fff; font-size: 20px; font-weight: 900; text-decoration: none; padding: 18px 20px; border-radius: 999px; margin: 0 0 12px; }
-  .cta-ig small { display: block; font-size: 13px; font-weight: 600; color: #fff; margin-top: 4px; }
+  /* Um botão dominante (Telegram): três destinos iguais diluem a decisão
+     (melhoria de 2026-12-12). WhatsApp/Instagram viram links discretos. */
+  .cta { display: block; background: #111; color: #FDDA02; font-size: 23px; font-weight: 900; text-decoration: none; padding: 24px 20px; border-radius: 999px; margin: 0 0 14px; box-shadow: 0 6px 0 rgba(0,0,0,.25); }
+  .cta small { display: block; font-size: 14px; font-weight: 600; color: #fff; margin-top: 5px; }
+  .alt { font-size: 15px; font-weight: 700; margin: 0 0 12px; }
+  .alt a { color: #111; }
   .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 10; }
   .modal-overlay.open { display: flex; }
   .modal { background: #fff; color: #111; border-radius: 16px; padding: 24px 22px; max-width: 480px; width: 100%; text-align: left; }
@@ -50,9 +50,23 @@
   <h1>O preço caiu.<br>A gente avisou primeiro.</h1>
   <p class="sub">Ofertas da Shopee com preço conferido antes de postar. Só desconto de verdade, todo dia, no Telegram ou no WhatsApp.</p>
 
-  <a class="cta" href="https://t.me/zappaoficial">Entrar no canal no Telegram<small>Grátis — é só tocar e entrar</small></a>
-  <a class="cta-whats" id="whats-btn" href="https://chat.whatsapp.com/I5bFUbSpmHbHf4riXdj11W">Entrar no grupo no WhatsApp<small>Grátis — é só tocar e entrar</small></a>
-  <a class="cta-ig" href="https://www.instagram.com/zappa.ofertas/">Seguir no Instagram<small>@zappa.ofertas</small></a>
+  <a class="cta" id="telegram-btn" href="https://t.me/zappaoficial">⚡ Entrar no canal grátis<small>20 ofertas com preço conferido, todo dia no Telegram</small></a>
+  <p class="alt">Prefere outro aplicativo? <a id="whats-btn" href="https://chat.whatsapp.com/I5bFUbSpmHbHf4riXdj11W">Grupo no WhatsApp</a> · <a href="https://www.instagram.com/zappa.ofertas/">Instagram @zappa.ofertas</a></p>
+  <script>
+  // Link de convite nomeado por anúncio (utm_content): cada entrada fica
+  // atribuível à origem. Sem utm reconhecido, mantém o link público.
+  (function () {
+    var links = {
+      anuncio_c: 'https://t.me/zappaoficial',
+      anuncio_e: 'https://t.me/zappaoficial',
+      anuncio_f: 'https://t.me/zappaoficial',
+      anuncio_g: 'https://t.me/zappaoficial',
+      organico: 'https://t.me/zappaoficial'
+    };
+    var utm = new URLSearchParams(location.search).get('utm_content');
+    if (utm && links[utm]) document.getElementById('telegram-btn').href = links[utm];
+  })();
+  </script>
   <div class="modal-overlay" id="join-modal" role="dialog" aria-modal="true" aria-labelledby="join-modal-title">
     <div class="modal">
       <h2 id="join-modal-title">Antes de entrar no grupo</h2>
