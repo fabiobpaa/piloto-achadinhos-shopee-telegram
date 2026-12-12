@@ -504,8 +504,8 @@
       "sourceDetail": "api"
     }
   ],
-  "failures": 3,
-  "paused": true,
+  "failures": 0,
+  "paused": false,
   "postsToday": {
     "date": "2026-12-12",
     "count": 0
