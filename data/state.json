@@ -400,16 +400,51 @@
       "discountPct": 53,
       "rating": 4.9,
       "sold": 480
+    },
+    "58266531896": {
+      "postedAt": "2026-12-12T00:09:58.302Z",
+      "price": 24.89,
+      "title": "Magnésio 3 em 1 L-Treonina Dimalato Quelato Sono Relaxamento - 60 Cápsulas - Envio Imediato",
+      "category": "sono",
+      "imageUrl": "https://cf.shopee.com.br/file/sg-11134201-8257s-ms3520imig3r2c",
+      "affiliateUrl": "https://s.shopee.com.br/7VIff7cdpw",
+      "originalPrice": 59.89,
+      "discountPct": 75,
+      "rating": 4.9,
+      "sold": 1049
     }
   },
-  "queue": [],
+  "queue": [
+    {
+      "id": "shopee:40733150556",
+      "source": "shopee",
+      "itemId": "40733150556",
+      "title": "Ksm-66 60 Caps – Sono, Cansaço, Estresse, Energia, Equilíbrio e Bem-Estar Natural",
+      "imageUrl": "https://cf.shopee.com.br/file/br-11134207-820lx-mraiwk12madj51",
+      "price": 42,
+      "originalPrice": 42,
+      "discountPct": 53,
+      "rating": 4.9,
+      "sold": 768,
+      "commissionRate": 12,
+      "commission": 5.04,
+      "affiliateUrl": "https://s.shopee.com.br/7KzFSodHAv",
+      "keyword": "sono",
+      "category": "sono",
+      "score": 77,
+      "firstSeenAt": "2026-12-12T00:10:02.950Z",
+      "lastPrice": 42,
+      "lastCheckedAt": "2026-12-12T00:10:02.950Z",
+      "sourceDetail": "api"
+    }
+  ],
   "failures": 0,
   "paused": false,
   "postsToday": {
     "date": "2026-12-11",
-    "count": 16
+    "count": 17
   },
-  "lastRunAt": "2026-12-11T23:40:00.170Z",
+  "lastRunAt": "2026-12-12T00:09:58.302Z",
   "priceHistory": {
     "58202078013": [
       {
@@ -626,7 +661,17 @@
         "price": 14.99,
         "at": "2026-12-11T22:40:05.164Z"
       }
+    ],
+    "58266531896": [
+      {
+        "price": 24.89,
+        "at": "2026-12-12T00:09:58.302Z"
+      }
     ]
   },
-  "nextPostAfter": "2026-12-11T23:16:05.164Z"
+  "nextPostAfter": "2026-12-12T00:42:58.302Z",
+  "channelMembers": {
+    "count": 2,
+    "checkedAt": "2026-12-12T00:09:58.302Z"
+  }
 }
